@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lamine">
+<meta name="theme-color" content="#10243a">
+<meta name="robots" content="noindex">
+<title>Lamine: il tuo maestro di snowboard</title>
+<meta name="claude:search" content="App tascabile per imparare lo snowboard: dici cosa sai fare guardando piccole animazioni e ricevi il prossimo esercizio. Dalle basi e skilift fino a carving e primi trick, con aiuto sugli errori e sicurezza.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#e9f0f6;--panel:#fff;--snow:#f7fafd;--ink:#10243a;--mute:#566c83;--line:#c9d8e6;--heel:#d9520e;--toe:#1668c7;--ok:#17794a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1824;--panel:#142334;--snow:#1a2c40;--ink:#eaf2fa;--mute:#9db2c7;--line:#2c4258;--heel:#ff8a4c;--toe:#6ab0ff;--ok:#4cc98a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:600 16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--toe);outline-offset:1px}
+a{color:var(--toe)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:10px;padding:6px 12px}
+header h1{font-size:23px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{min-height:38px}
+.screen{flex:1;min-height:0;overflow-y:auto;padding:4px 12px 14px}
+#skill{display:flex;flex-direction:column;overflow:hidden;gap:6px;padding:0 10px 8px}
+#stage{flex:1;min-height:130px;position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--snow)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#say{height:3.9em;overflow:auto;font:600 19px/1.28 'Barlow Condensed',Barlow,sans-serif;padding:2px 10px;border-left:6px solid var(--line)}
+.ctl{display:flex;gap:6px}.ctl button{flex:1;padding:4px}
+.seg{display:flex;gap:4px}.seg button{flex:1;min-height:36px;padding:2px;font-size:15px}
+.seg button[aria-pressed=true],.ctl button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+#pane{height:92px;overflow-y:auto;background:var(--panel);border-radius:10px;padding:8px 12px}
+#pane ol,#pane ul{margin:0;padding-left:20px}#pane p{margin:0 0 6px}
+.act{display:flex;gap:8px}.act button{flex:1;min-height:52px}
+.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+@media (prefers-color-scheme:dark){.yes{color:#06150d}}
+nav{display:flex;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;min-height:54px;background:none;color:var(--mute)}
+nav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--heel)}
+.big{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;min-height:56px}
+.big small{display:block;font-weight:400;color:var(--mute)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--ok)}
+.card{background:var(--panel);border-radius:12px;padding:14px;margin:8px 0}
+.card h2{font-size:30px;margin:4px 0}
+details{background:var(--panel);border-radius:10px;margin:6px 0;padding:0 12px}
+summary::-webkit-details-marker{display:none}summary::after{content:'＋';margin-left:auto;padding-left:8px;color:var(--mute)}details[open]>summary::after{content:'－'}
+summary{list-style:none;min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details>div{padding:0 0 12px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;margin:4px 0}
+.row span:last-child{color:var(--mute);font-weight:400;font-size:14px;text-align:right}
+label.c{display:flex;gap:10px;padding:7px 0;align-items:center}label.c input{width:22px;height:22px}
+@media (orientation:landscape) and (max-height:520px){
+#app{max-width:none}
+#skill{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto auto minmax(0,1fr) auto;column-gap:10px}
+#stage{grid-row:1/-1}#pane{height:auto}header{padding:2px 12px}nav button{min-height:40px}}
+</style>
+<div id="app">
+<header><button id="back" hidden>‹ Indietro</button><h1 id="h">Lamine</h1><button id="count" hidden></button></header>
+<main class="screen" id="page"></main>
+<main class="screen" id="skill" hidden>
+  <div id="stage"><canvas id="cv" role="img" aria-label="Animazione dell'esercizio. Tocca il riquadro piccolo per cambiare vista."></canvas></div>
+  <div id="say" aria-live="polite"></div>
+  <div class="ctl"><button id="prev" aria-label="Passo indietro">⏮</button><button id="play">Pausa</button><button id="next" aria-label="Passo avanti">⏭</button><button id="slow" aria-pressed="false">Lento</button><button id="voice" aria-pressed="false">Voce</button></div>
+  <div class="seg" id="seg"></div>
+  <div id="pane"></div>
+  <div class="act" id="act"></div>
+</main>
+<nav id="tabs"><button data-tab="now">Adesso</button><button data-tab="path">Percorso</button><button data-tab="help">Aiuto</button></nav>
+</div>
+<script>
+const Y='https://www.youtube.com/watch?v=';
+const S=[
+{g:'Sabato 2',id:'base',n:'Posizione base',d:10,
+ r:[{k:[[0,300,300,0,0,50,'flat','Fermo in piano: piedi larghi come le spalle, ginocchia morbide.'],[3,300,300,0,-1,50,'heel','Talloni: siediti un poco, punte su.'],[6,300,300,0,0,50,'flat','Torna piatto, solo in piano.'],[7,300,300,180,1,50,'toe','Punte (ti giri verso monte): tibie sulle linguette, bacino avanti.'],[10,300,300,180,1,50,'toe','Schiena dritta, occhi lontano.']]}],
+ do:['Ginocchia sempre molli','Braccia rilassate','Guarda lontano'],err:'Gambe dritte e busto piegato dalla pancia.',ok:'Stai 10 secondi su ogni lamina senza cadere.',v:['Corso lezione 1 (italiano)',Y+'b49liD2q_kw']},
+{g:'Sabato 2',id:'foglia-t',n:'Foglia sui talloni',d:12,
+ r:[{k:[[0,140,90,0,-1,55,'heel','Valle davanti a te. Punte su.'],[4,450,200,0,-1,65,'heel','Peso un poco a sinistra (davanti): vai a sinistra tua.'],[5,450,215,0,-1,50,'heel','Peso al centro: rallenti e ti fermi.'],[9,150,350,0,-1,35,'heel','Peso un poco a destra: torni indietro.'],[10,150,365,0,-1,50,'heel','Ferma.'],[12,300,450,0,-1,60,'heel','Ripeti, come una foglia che cade.']]}],
+ do:['Guarda dove vai','Alza di più le punte per frenare'],err:'Abbassare le punte: la lamina a valle tocca e cadi.',ok:'Ti fermi dove vuoi.',v:null},
+{g:'Sabato 2',id:'j-t',n:'J-turn talloni',d:9,
+ r:[{k:[[0,90,120,8,-1,50,'heel','Prima guarda a monte, poi parti di traverso.'],[2,200,165,35,-.6,70,'heel','Peso davanti, punte un poco più basse: la tavola punta a valle.'],[4,310,270,55,-.5,70,'heel','Scendi un attimo. Non irrigidirti.'],[6,420,335,15,-.9,55,'heel','Rialza le punte e guarda di lato.'],[8,500,325,-12,-1,50,'heel','Risali un poco e ti fermi: hai fatto una J.'],[9,505,322,-14,-1,50,'heel','Stop.']]}],
+ do:['Prima lo sguardo, poi la tavola','Ginocchio davanti sopra lo scarpone'],err:'Sederti sul piede dietro: la tavola non gira.',ok:'3 J di fila senza cadere.',v:['J-turn (inglese)',Y+'nKGfL2jdQZo']},
+{g:'Sabato 2',id:'foglia-p',n:'Foglia sulle punte',d:12,
+ r:[{k:[[0,460,90,180,1,55,'toe','Monte davanti a te. Talloni su.'],[4,160,200,180,1,65,'toe','Peso a sinistra: vai a sinistra. Pezzi corti, 3–4 metri.'],[5,160,215,180,1,50,'toe','Bacino avanti: ti fermi.'],[9,440,350,180,1,35,'toe','Peso a destra: torni.'],[10,440,365,180,1,50,'toe','Ferma. Respira.'],[12,300,450,180,1,60,'toe','Guarda dove vai. Prima di ogni pezzo controlla a valle sopra la spalla.']]}],
+ do:['Premi le tibie sulle linguette','Bacino a monte'],err:'Sedere in fuori: la lamina perde presa e scivoli.',ok:'3 passaggi di fila senza cadere.',v:['Foglia sulle punte (inglese)',Y+'vBWCgg6uY7s']},
+{g:'Sabato 2',id:'j-p',n:'J-turn punte',d:9,
+ r:[{k:[[0,510,120,172,1,50,'toe','Prima guarda a monte, poi parti di traverso.'],[2,400,165,145,.6,70,'toe','Peso davanti, talloni un poco più bassi.'],[4,290,270,125,.5,70,'toe','La punta va a valle. Resta calmo.'],[6,180,335,165,.9,55,'toe','Tibie avanti, guarda di lato.'],[8,100,325,192,1,50,'toe','Risali e ti fermi.'],[9,95,322,194,1,50,'toe','Stop.']]}],
+ do:['Tibie sulle linguette','Spalle allineate alla tavola'],err:'Guardare la neve: ti pieghi e cadi in avanti.',ok:'Ti fermi risalendo, senza mani a terra.',v:['J-turn (inglese)',Y+'nKGfL2jdQZo']},
+{g:'Sabato 2',id:'ghirlanda',n:'Ghirlanda',d:13,
+ r:[{k:[[0,60,90,6,-1,50,'heel','Traverso sui talloni.'],[2,150,140,40,-.4,70,'heel','Peso davanti, lascia puntare un poco a valle.'],[4,240,195,4,-1,55,'heel','Torna sui talloni: la tavola risale.'],[6,320,235,40,-.4,70,'heel','Di nuovo: peso davanti.'],[8,400,300,4,-1,55,'heel','Richiudi.'],[10,470,345,42,-.35,70,'heel','Ogni volta un poco più dritta a valle.'],[13,560,420,0,-1,50,'heel','Stessa lamina sempre. Poi rifai sulle punte.']]}],
+ do:['Stessa lamina dall’inizio alla fine','Il piede davanti fa da sterzo'],err:'Appiattire del tutto: l’altra lamina aggancia.',ok:'Fai 3 onde per lato senza fermarti.',v:['Ghirlande (inglese)',Y+'B2916hg4SE0']},
+{g:'Domenica 3',id:'tp',n:'Curva talloni → punte',d:12,
+ r:[{k:[[0,100,80,8,-1,50,'heel','1. Traverso sui talloni.'],[2,260,130,22,-.8,70,'heel','2. Peso sul piede davanti.'],[4,390,215,55,-.3,70,'flat','3. Allenta: la punta va verso valle.'],[5,430,300,90,0,70,'flat','4. Piatta solo un attimo. Non frenare di scatto.'],[6.5,405,395,125,.6,70,'toe','5. Tibie avanti: entra la lamina delle punte.'],[9,290,470,170,1,60,'toe','6. Bacino a monte, chiudi la curva.'],[12,90,505,184,1,50,'toe','Fatto. Traverso sulle punte.']]}],
+ do:['Sguardo, spalle, poi fianchi','Conta: peso, piatta, giro'],err:'Peso indietro per paura: la tavola accelera e non gira.',ok:'La chiudi 3 volte su 5.',v:['Fino alle curve collegate (inglese)',Y+'lpx2kH96L_A']},
+{g:'Domenica 3',id:'pt',n:'Curva punte → talloni',d:12,
+ r:[{k:[[0,500,80,172,1,50,'toe','1. Traverso sulle punte.'],[2,340,130,158,.8,70,'toe','2. Peso sul piede davanti.'],[4,210,215,125,.3,70,'flat','3. Allenta le punte: vai verso valle.'],[5,170,300,90,0,70,'flat','4. Piatta solo un attimo.'],[6.5,195,395,55,-.6,70,'heel','5. Scendi piano col sedere, alza le punte.'],[9,310,470,10,-1,60,'heel','6. Chiudi guardando dove vai.'],[12,510,505,-4,-1,50,'heel','Fatto. Traverso sui talloni.']]}],
+ do:['Piega le ginocchia, non la schiena','Sedere giù piano'],err:'Sederti di colpo: scivoli via di coda.',ok:'La chiudi 3 volte su 5.',v:['Fino alle curve collegate (inglese)',Y+'lpx2kH96L_A']},
+{g:'Domenica 3',id:'collegate',n:'Curve collegate',d:16,
+ r:[{k:[[0,150,40,10,-1,55,'heel','Talloni.'],[2,330,85,50,-.4,70,'heel','Peso avanti.'],[3,370,135,90,0,70,'flat','Piatta.'],[4,330,185,135,.6,70,'toe','Punte.'],[6,180,235,178,1,55,'toe','Traverso breve.'],[8,160,300,125,.3,70,'toe','Peso avanti.'],[9,185,345,90,0,70,'flat','Piatta.'],[10,230,385,45,-.6,70,'heel','Talloni.'],[12,400,430,2,-1,55,'heel','Traverso breve.'],[13,430,485,60,-.3,70,'heel','Peso avanti.'],[14,420,520,110,.3,70,'flat','Piatta.'],[16,270,570,178,1,55,'toe','Larghe e lente. 3–4 di fila: obiettivo raggiunto.']]}],
+ do:['Curve larghe e lente','Ritmo: piega, gira, piega'],err:'Fretta di girare col busto: ruota le spalle poco.',ok:'4 curve di fila su pista facile.',v:['Fino alle curve collegate (inglese)',Y+'lpx2kH96L_A']},
+{g:'Sempre',id:'cadute',still:1,n:'Cadere bene',d:12,
+ r:[{k:[[0,300,200,180,1,50,'toe','Stai cadendo in avanti.'],[2,300,230,180,1,70,'knees','Vai giù sulle ginocchia.'],[4,300,250,180,1,60,'front','Pugni chiusi, appoggia gli avambracci. Mani mai aperte.'],[6,300,300,0,-1,50,'heel','Ora cadi indietro.'],[8,300,330,0,-1,30,'sit','Siediti: prima il sedere.'],[10,300,350,0,-1,40,'back','Rotola sulla schiena, mento al petto.'],[12,300,350,0,-1,50,'back','Braccia vicine. Non puntare le mani dietro.']]}],
+ do:['Casco sempre','Polsiere','Prima di rialzarti guarda a monte'],err:'Mettere la mano tesa a terra: si fa male il polso.',ok:'Se polso fa male o batti la testa, fermati. Emergenze: 112.',v:null},
+{g:'Carving',id:'confronto',lean:1,n:'Derapata o carving',d:12,
+ r:[{lab:'derapata',k:[[0,60,70,20,-1,55,'heel','A sinistra derapi, a destra carvi.'],[3,230,200,100,0,60,'flat','Derapata: la tavola va di traverso e lascia una striscia larga.'],[5,160,285,170,1,60,'toe','La neve viene spazzata: rallenti.'],[7,70,375,90,0,60,'flat',''],[9,150,465,15,-1,60,'heel','Prima impara questa.'],[12,230,560,25,-1,55,'heel','']]},
+    {lab:'carving',auto:1,k:[[0,450,60,0,0,55,'flat','A sinistra derapi, a destra carvi.'],[2,410,140,0,-1,55,'carveH','Derapata: la tavola va di traverso e lascia una striscia larga.'],[4,450,230,0,0,55,'flat','Carving: corre sul filo e lascia una riga sottile.'],[6,490,320,0,1,55,'carveT','La derapata frena, il carving prende velocità.'],[8,450,410,0,0,55,'flat','Cambia lamina a curva finita, tavola in diagonale.'],[10,410,500,0,-1,55,'carveH','Il corpo di lato mostra il carving.'],[12,465,565,0,-.8,55,'carveH','Prima impara la derapata.']]}],side:1,
+ do:['Prima curve collegate sicure','Pista larga, facile, vuota','Chiedi lamine affilate al noleggio'],err:'Girare col busto: la tavola derapa.',ok:'Freni e giri quando vuoi.',v:['Che cos’è il carving (inglese)',Y+'sWRGOpxwoVc']},
+{g:'Carving',id:'binari',lean:1,n:'Binari e J in lamina',d:11,
+ r:[{auto:1,k:[[0,50,120,0,-1,50,'carveH','Guarda a monte: libero? Traverso dolce, punte su.'],[3,210,180,0,-1,55,'carveH','Guarda avanti. La riga la controlli da fermo.'],[6,370,250,0,-1,55,'carveH','Non girare la tavola. Solo inclinala.'],[8,480,285,0,-1,55,'carveH','Stai per risalire: controlla chi scende.'],[11,545,225,0,-1,50,'carveH','Ti fermi risalendo. Poi prova sulle punte.']]}],
+ do:['Inclina con caviglie e ginocchia','Busto fermo'],err:'Peso indietro: la riga si allarga.',ok:'Riga pulita su entrambe le lamine.',v:['5 esercizi di carving (inglese)',Y+'IGXAkH0xbu0']},
+{g:'Carving',id:'carve',lean:1,n:'Due curve carvate',d:14,
+ r:[{auto:1,k:[[0,300,40,0,0,60,'flat','Parti quasi dritto a valle, su pista dolce.'],[2,262,115,0,-1,60,'carveH','Talloni: inclina la tavola.'],[4,300,190,0,0,65,'flat','Curva finita, tavola in diagonale: passa piatto e cambia.'],[6,338,265,0,1,60,'carveT','Punte: fianchi verso la neve, schiena dritta.'],[8,300,340,0,0,65,'flat','Finisci la curva, poi cambia.'],[10,262,415,0,-1,60,'carveH','Talloni: tavola inclinata, busto fermo.'],[12,300,490,0,0,65,'flat','Cambio.'],[14,338,560,0,.8,55,'carveT','Due righe pulite. Per rallentare, torna a derapare.']]}],
+ do:['Cambio lamina morbido','Se vai forte, torna a derapare'],err:'Piegarsi dalla pancia per toccare la neve.',ok:'Controlli la velocità senza derapate di emergenza.',v:['Errori comuni nel carving (inglese)',Y+'-tLuNhcA6TQ']}
+];
+const P={
+ flat:[[0,16],[10,70],[-2,118],[2,184],[6,212],[20,150],[34,126]],
+ toe:[[0,16],[30,66],[18,118],[12,184],[12,212],[34,152],[52,132]],
+ heel:[[0,16],[14,66],[-34,98],[-10,160],[-6,190],[18,134],[40,128]],
+ carveT:[[0,16],[30,58],[16,108],[12,174],[12,202],[32,142],[54,126]],
+ carveH:[[0,16],[14,60],[-36,84],[-14,148],[-10,176],[16,122],[42,116]],
+ knees:[[0,16],[44,22],[34,72],[54,128],[66,154],[82,104],[96,78]],
+ front:[[0,16],[44,12],[72,40],[126,34],[154,42],[128,6],[166,8]],
+ sit:[[0,16],[6,60],[-52,34],[-58,98],[-48,126],[-30,78],[-6,70]],
+ back:[[0,16],[-8,62],[-52,22],[-116,28],[-138,50],[-86,46],[-66,58]]};
+
+const $=id=>document.getElementById(id);
+const scene=id=>S.find(s=>s.id===id);
+// testi validi anche per goofy
+const say=(id,i,txt)=>{scene(id).r[0].k[i][7]=txt};
+say('foglia-t',1,'Peso un poco sul piede davanti: vai verso la punta.');say('foglia-t',3,'Peso un poco sul piede dietro: torni indietro.');
+say('foglia-p',1,'Peso sul piede davanti: vai verso la punta. Pezzi corti, 3–4 metri.');say('foglia-p',3,'Peso sul piede dietro: torni.');
+// ---- nuove scene dall'alto: [t,x,y,direzione,lamina,peso,posa,frase]
+const T=(id,d,k,o={})=>S.push(Object.assign({id,d,r:[{k}]},o));
+T('slip-t',10,[[0,300,80,0,-1,50,'heel','Tavola di traverso, punte un poco su: stai fermo.'],[2,300,110,0,-.4,50,'heel','Abbassa piano le punte: scivoli dritto a valle.'],[4,300,240,0,-.4,50,'heel','Peso uguale sui due piedi, occhi a valle.'],[6,300,300,0,-1,50,'heel','Rialza le punte: ti fermi.'],[8,300,380,0,-.4,50,'heel','Di nuovo: poco alla volta.'],[10,300,450,0,-1,50,'heel','Fermo.']]);
+T('slip-p',10,[[0,300,80,180,1,50,'toe','Faccia a monte, tibie avanti: stai fermo.'],[2,300,110,180,.4,50,'toe','Abbassa poco i talloni: scivoli dritto.'],[4,300,240,180,.4,50,'toe','Controlla a valle sopra la spalla.'],[6,300,300,180,1,50,'toe','Più pressione sulle tibie: ti fermi.'],[8,300,380,180,.4,50,'toe','Di nuovo, poco alla volta.'],[10,300,450,180,1,50,'toe','Fermo.']]);
+S.push(Object.assign(JSON.parse(JSON.stringify(scene('collegate'))),{id:'switch',sw:1}));
+['Switch: ora guida l’altro piede. Guarda dove vai.','Peso sul nuovo piede davanti.','Piatta.','Punte.','Traverso breve, respira.'].forEach((x,i)=>say('switch',i,x));
+say('switch',11,'Pista larga e dolce. Curve grandi.');
+T('velocita',13,[[0,250,40,20,-1,55,'heel','Ti serve meno velocità? Chiudi di più la curva.'],[2,420,110,80,0,60,'flat','Gira.'],[3.5,300,195,175,1,55,'toe','Tavola di traverso: freni.'],[5,150,182,185,1,55,'toe','Sali appena a monte: rallenti ancora.'],[6.5,190,300,90,0,60,'flat','Gira.'],[8,330,385,0,-1,55,'heel','Di traverso: freni.'],[10,450,368,-10,-1,55,'heel','Curve rotonde e finite = velocità sotto controllo.'],[11.5,400,470,90,0,60,'flat','Gira.'],[13,200,540,180,1,55,'toe','Decidi tu la velocità, non la pista.']]);
+// ---- scene viste di fronte: [t,x,alto,punta su,coda su,peso(-1 coda..+1 punta),piego,rotazione,piede dietro(0 agganciato,1 libero,2 spinge),frase]
+const F=(id,d,k,o={})=>S.push(Object.assign({id,d,front:1,k},o));
+const f=(t,say,o={})=>Object.assign({t,say,x:300,air:0,n:0,tl:0,hip:0,cr:.25,yaw:0,back:0},o);
+F('attacco',10,[f(0,'Tavola di traverso alla pendenza, mai in discesa. Siediti.',{cr:2,back:1}),f(2.5,'Piede davanti nell’attacco: tallone fino in fondo.',{cr:1.8,back:1}),f(5,'Stringi la cinghia della caviglia, poi quella delle dita.',{cr:1.7,back:1}),f(7.5,'Poi il piede dietro. Per impianti e spinta: solo quello davanti.',{cr:1.6,back:0}),f(10,'Controlla di nuovo dopo qualche minuto.',{cr:.3})]);
+F('pattina',9,[f(0,'Solo il piede davanti agganciato.',{x:150,back:1}),f(1.5,'Spingi col piede libero, passi piccoli.',{x:210,back:2,hip:.6,cr:.4}),f(3,'Riportalo accanto.',{x:270,back:2,hip:.4}),f(4.5,'Spingi ancora. Peso sul piede agganciato.',{x:340,back:2,hip:.6,cr:.4}),f(7,'Piede libero sopra la tavola, contro l’attacco.',{x:420,back:1,hip:.3}),f(9,'Scivoli. Testa alta.',{x:470,back:1,hip:.3})]);
+F('scivola',10,[f(0,'Pendio minimo, con un piano in fondo.',{x:120,back:1,hip:.4}),f(2,'Piede libero sulla tavola, peso su quello davanti.',{x:200,back:1,hip:.5,cr:.45}),f(5,'Guarda lontano, braccia morbide.',{x:330,back:1,hip:.5,cr:.45}),f(7,'Per frenare piano: piede sulla tavola, tallone che sporge e striscia nella neve.',{x:420,back:1,hip:.2,cr:.55}),f(10,'Fermo. Ora impara a frenare sui talloni, al campo scuola.',{x:440,back:1,hip:.3})]);
+F('skilift',12,[f(0,'Stacca il piede dietro. Guarda indietro il piattello.',{x:140,back:1}),f(2.5,'Mettilo tra le gambe, dietro la coscia davanti.',{x:160,back:1,hip:.2}),f(4,'NON sederti. Stai in piedi e lasciati tirare.',{x:230,back:1,hip:.3,cr:.35}),f(8,'Peso centrato, ginocchia morbide, tavola dritta.',{x:370,back:1,hip:0,cr:.35}),f(10,'In cima: togli il piattello e scivola via.',{x:450,back:1,hip:.4}),f(12,'Se cadi, lascia il piattello e togliti subito di lì.',{x:480,back:1,hip:.4})],{prop:'tbar'});
+F('seggiovia',12,[f(0,'Piede dietro libero, zaino in mano. Guarda la sedia arrivare.',{back:1,x:240}),f(3,'La sedia tocca le gambe: siediti, senza saltare.',{back:1,x:260,cr:1.3}),f(6,'Barra giù (avvisa chi è con te). Tavola ferma.',{back:1,x:300,cr:1.3,air:45}),f(8,'Al cartello: su la barra, punta della tavola in alto e dritta.',{back:1,x:330,cr:1.3,air:20}),f(10,'Piede libero sulla tavola, alzati e lasciati spingere.',{back:1,x:390,cr:.45,hip:.4}),f(12,'Scivola fuori dalla zona di arrivo, poi fermati.',{back:1,x:470,hip:.4})],{prop:'chair'});
+F('rialzati',10,[f(0,'Guarda a monte: arriva qualcuno? Tavola di traverso, ginocchia al petto.',{cr:2.1}),f(3,'Lamina dei talloni piantata, tavola sotto di te.',{cr:1.9}),f(5,'Una mano a terra dietro, l’altra alla tavola.',{cr:1.5,hip:-.3}),f(7,'Spingi e porta il peso sopra i piedi.',{cr:.9}),f(10,'In piedi. Se non riesci: girati sulla pancia e alzati dalle punte.',{cr:.3})]);
+F('nose-press',9,[f(0,'Da fermo, in piano. Posizione morbida.'),f(3,'Sposta i fianchi SOPRA il piede davanti.',{hip:.9,cr:.4}),f(5,'La coda si alza. Tieni 2 secondi.',{hip:1,tl:30,cr:.45}),f(7,'Spalle allineate alla tavola.',{hip:1,tl:30,cr:.45}),f(9,'Torna al centro.')]);
+F('tail-press',9,[f(0,'Da fermo, in piano.'),f(3,'Fianchi SOPRA il piede dietro.',{hip:-.9,cr:.4}),f(5,'La punta si alza. Tieni 2 secondi.',{hip:-1,n:30,cr:.45}),f(7,'Non buttare le spalle indietro.',{hip:-1,n:30,cr:.45}),f(9,'Torna al centro.')]);
+F('ollie',8,[f(0,'Ginocchia piegate, in piano.',{x:180,cr:.5}),f(2,'Peso sul piede dietro.',{x:230,cr:.8,hip:-.7}),f(3,'Tira su il davanti: la punta si alza.',{x:270,n:35,hip:-.8,cr:.4}),f(4,'Spingi dalla coda e salta.',{x:310,air:60,n:10,cr:.6}),f(4.8,'In aria: ginocchia su, tavola piatta.',{x:350,air:70,cr:1}),f(6,'Atterra su tutti e due i piedi, assorbi.',{x:410,cr:.9}),f(8,'Guarda avanti e scivola via.',{x:470})]);
+F('nollie',8,[f(0,'Come l’ollie, ma parte dalla punta.',{x:180,cr:.5}),f(2,'Peso sul piede davanti.',{x:230,cr:.8,hip:.7}),f(3,'Tira su il dietro: la coda si alza.',{x:270,tl:35,hip:.8,cr:.4}),f(4,'Spingi dalla punta e salta.',{x:310,air:55,tl:10,cr:.6}),f(4.8,'Ginocchia su.',{x:350,air:65,cr:1}),f(6,'Atterra pari e assorbi.',{x:410,cr:.9}),f(8,'Via.',{x:470})]);
+F('fs180',9,[f(0,'Fai prima la rotazione da fermo.',{x:200,cr:.6}),f(2,'Carica: braccia e spalle indietro.',{x:240,cr:.8,yaw:-20}),f(3.5,'Pop e apri le spalle in avanti.',{x:290,air:55,cr:.7,yaw:30}),f(4.5,'La tavola segue le spalle.',{x:320,air:65,cr:1,yaw:100}),f(6,'Atterra piegato: ora vai al contrario (switch).',{x:380,cr:.9,yaw:180}),f(9,'Guarda dove vai.',{x:470,yaw:180})]);
+F('bs180',9,[f(0,'Parti su un pendio dolcissimo.',{x:200,cr:.6}),f(2,'Carica le spalle dal lato opposto.',{x:240,cr:.8,yaw:20}),f(3.5,'Pop e gira: per un momento non vedi avanti.',{x:290,air:55,cr:.7,yaw:-30}),f(4.5,'Non forzare: troppo giro è l’errore tipico.',{x:320,air:65,cr:1,yaw:-100}),f(6,'Atterra piegato, in switch.',{x:380,cr:.9,yaw:-180}),f(9,'Controlla chi hai davanti.',{x:470,yaw:-180})]);
+F('box',10,[f(0,'Box basso e largo. Guardalo prima, da fermo.',{x:80,cr:.5}),f(2.5,'Arriva dritto: le curve finiscono molto prima.',{x:170,cr:.5}),f(4,'Sali piatto, mai in lamina.',{x:250,air:34,cr:.6}),f(6.5,'Sguardo alla fine del box, ginocchia morbide.',{x:370,air:34,cr:.6}),f(7.5,'Scendi piatto.',{x:440,air:20,cr:.8}),f(10,'Via subito dalla zona di atterraggio.',{x:520,cr:.5})],{prop:'box'});
+F('salto',10,[f(0,'Salto piccolo. Casco. Guarda prima come fanno gli altri.',{x:60,cr:.5}),f(3,'Niente curve all’ultimo: dritto e piatto.',{x:180,cr:.7}),f(4,'Al bordo distendi le gambe.',{x:250,air:55,cr:.2}),f(5,'In aria: ginocchia su, occhi all’atterraggio.',{x:320,air:130,cr:1.1}),f(6.5,'Atterra piatto con le gambe che assorbono.',{x:420,cr:1}),f(10,'Libera subito l’atterraggio.',{x:520,cr:.5})],{prop:'kicker'});
+F('powder',9,[f(0,'Neve fresca: non fermarti in piano.',{x:150,cr:.5}),f(2.5,'Peso un poco indietro: la punta galleggia.',{x:230,cr:.6,hip:-.5,n:18}),f(5,'Gambe che pompano, curve larghe.',{x:330,cr:.8,hip:-.5,n:18}),f(7,'Mantieni velocità.',{x:400,cr:.45,hip:-.4,n:16}),f(9,'Solo in pista. Fuori: guida, ARTVA, pala, sonda, bollettino valanghe.',{x:470,cr:.5,hip:-.4,n:16})],{prop:'powder'});
+
+// ---- il percorso
+const LV=['Prima volta','Muoversi e impianti','Stare sulle lamine','Curvare','Padronanza','Trick'];
+const L=(id,lv,n,req,steps,err,ok,sc=id,v)=>({id,lv,n,req,steps,err,ok,sc,v});
+const K=[
+L('posizione',0,'Posizione base',[],['Piedi larghi quanto le spalle','Ginocchia morbide, schiena dritta','Guarda lontano'],'Gambe dritte e busto piegato in avanti.','Ti muovi avanti e indietro senza perdere equilibrio.','base','b49liD2q_kw'),
+L('cadere',0,'Cadere bene',['posizione'],['Avanti: ginocchia, poi avambracci, pugni chiusi','Indietro: siediti, mento al petto','Polsiere e casco'],'Appoggiare le mani aperte a braccia tese.','Cadi senza puntare le mani.','cadute'),
+L('attacco',1,'Mettere la tavola',['posizione'],['Tavola di traverso alla pendenza, di lato nella pista','Siediti e stringi: caviglia, poi punta','Tavola appoggiata a rovescio quando è sganciata'],'Lasciare la tavola libera: scivola giù e può ferire.','Ti attacchi senza che la tavola scappi.'),
+L('rialzati',1,'Rialzarsi',['attacco','cadere'],['Tavola di traverso sotto di te','Pianta la lamina','Peso sopra i piedi e su'],'Alzarti con la tavola che punta a valle.','Ti alzi 3 volte senza aiuto.'),
+L('pattina',1,'Camminare con un piede',['attacco'],['Aggancia solo il piede davanti','Spingi col piede libero, passi piccoli','Peso sul piede agganciato'],'Passi lunghi: le gambe si aprono.','Attraversi il piazzale senza cadere.'),
+L('scivola',1,'Scivolare e frenare con un piede',['pattina'],['Pendio minimo con piano in fondo','Piede libero sulla tavola, peso davanti','Frena: tallone che sporge dalla tavola e striscia'],'Peso indietro: la tavola scappa.','Scivoli dritto e ti fermi.'),
+L('slip-t',2,'Scivolata sui talloni',['rialzati','scivola'],['Al campo scuola, a piedi o col tappeto: tavola di traverso','Abbassa piano le punte','Rialzale per fermarti'],'Abbassare le punte di colpo.','Scendi 10 metri e ti fermi quando vuoi.'),
+L('slip-p',2,'Scivolata sulle punte',['slip-t'],['Faccia a monte','Tibie sulle linguette, bacino avanti','Meno pressione per scivolare, più per fermarti'],'Sedere in fuori.','Scendi 10 metri e ti fermi.'),
+L('foglia-t',2,'Foglia sui talloni',['slip-t'],['Guarda dove vai','Peso un poco sul piede di quel lato','Ferma e torna'],'Abbassare troppo le punte.','Vai a destra e sinistra fermandoti dove vuoi.','foglia-t'),
+L('skilift',1,'Skilift',['foglia-t'],['Piede dietro sganciato','Piattello tra le gambe, non sederti','In cima lascialo e spostati subito'],'Sedersi sul piattello.','Arrivi in cima due volte di fila.','skilift','cX5Lmj7qZJ8'),
+L('seggiovia',1,'Seggiovia',['foglia-t'],['Sali col piede dietro libero','Barra: avvisa, giù e su con calma','Scendi: tavola dritta, piede libero sopra. Se cadi, spostati subito'],'Scendere con la tavola di traverso.','Scendi restando in piedi. Segui sempre le regole dell’impianto.','seggiovia','5COxKMo2S_c'),
+L('foglia-p',2,'Foglia sulle punte',['slip-p','foglia-t'],['Tibie avanti','Pezzi corti di 3–4 metri','Controlla a valle sopra la spalla'],'Guardare la tavola.','3 passaggi di fila senza cadere.','foglia-p','vBWCgg6uY7s'),
+L('j-t',3,'J-turn sui talloni',['foglia-t'],['Traverso','Peso davanti, lascia puntare a valle','Rialza le punte e risali'],'Peso sul piede dietro.','3 J di fila.','j-t','nKGfL2jdQZo'),
+L('j-p',3,'J-turn sulle punte',['foglia-p'],['Traverso sulle punte','Peso davanti, talloni un poco giù','Tibie avanti e risali'],'Guardare la neve.','3 J di fila.','j-p','nKGfL2jdQZo'),
+L('ghirlanda',3,'Ghirlanda',['j-t','j-p'],['Stessa lamina','Punta un poco a valle','Richiudi e ripeti'],'Appiattire del tutto.','3 onde per lato.','ghirlanda','B2916hg4SE0'),
+L('tp',3,'Curva talloni → punte',['ghirlanda'],['Peso davanti','Piatta un attimo, punta a valle','Tibie avanti e chiudi'],'Peso indietro per paura.','Riesce 3 volte su 5.','tp','lpx2kH96L_A'),
+L('pt',3,'Curva punte → talloni',['tp'],['Peso davanti','Piatta un attimo','Scendi piano col sedere e chiudi'],'Sedersi di colpo.','Riesce 3 volte su 5.','pt','lpx2kH96L_A'),
+L('collegate',3,'Curve collegate',['pt'],['Peso, piatta, giro','Curve larghe','Ritmo costante'],'Girare forte col busto.','4 curve di fila su pista facile.','collegate','lpx2kH96L_A'),
+L('velocita',4,'Controllare la velocità',['collegate'],['Curve rotonde','Finisci ogni curva di traverso','Sali un filo a monte se serve'],'Curve a metà: prendi velocità.','Scendi una blu senza frenate di emergenza.'),
+L('confronto',4,'Capire il carving',['velocita'],['Derapata: tavola di traverso','Carving: tavola sul filo','Il carving va più veloce'],'Girare col busto pensando di carvare.','Sai dire la differenza guardando la traccia.','confronto','sWRGOpxwoVc'),
+L('binari',4,'Carving: binari e J',['confronto'],['Traverso dolce','Inclina caviglie e ginocchia','Resta in lamina finché risali'],'Peso indietro, riga larga.','Riga sottile sui due lati.','binari','IGXAkH0xbu0'),
+L('carve',4,'Carving: curve',['binari'],['Guarda a monte. Pista facile, larga, vuota','Finisci la curva, poi cambio morbido','Troppo veloce? Torna a derapare'],'Piegarsi dalla pancia.','Controlli la velocità carvando.','carve','KvU8qQQ7JEY'),
+L('switch',4,'Switch (al contrario)',['velocita'],['Pista larga e dolce','Parti da scivolate e foglie','Poi curve grandi'],'Peso sul vecchio piede davanti.','Colleghi 3 curve al contrario.'),
+L('powder',4,'Neve fresca',['velocita'],['Peso un poco indietro','Gambe morbide','Curve larghe, non fermarti in piano'],'Appoggiarsi troppo indietro fino a sedersi.','Galleggi senza affondare la punta.'),
+L('nose-press',5,'Nose press',['collegate'],['Da fermo','Fianchi sopra il piede davanti','Poi su pendio dolce'],'Piegare solo il busto. Cadere sulla punta fa più male: parti piano.','Tieni 2 secondi scivolando.'),
+L('tail-press',5,'Tail press',['collegate'],['Da fermo','Fianchi sopra il piede dietro','Poi su pendio dolce'],'Buttare indietro le spalle.','Tieni 2 secondi scivolando.'),
+L('ollie',5,'Ollie',['tail-press','velocita'],['Carica dietro','Su il davanti, poi salta','Atterra su due piedi'],'Saltare coi due piedi insieme, senza la coda.','5 ollie puliti in movimento.'),
+L('nollie',5,'Nollie',['ollie','nose-press'],['Carica davanti','Su il dietro, poi salta','Atterra pari'],'La punta si pianta.','5 nollie puliti.'),
+L('fs180',5,'180 frontside',['ollie','switch'],['Prova da fermo','Gira prima le spalle','Atterra in switch'],'Saltare prima di caricare le spalle.','3 atterraggi su 5 su piano.'),
+L('bs180',5,'180 backside',['fs180'],['Pendio dolcissimo','Pop e gira guardando indietro','Atterra piegato'],'Girare troppo.','3 atterraggi su 5.'),
+L('box',5,'Primo box 50-50',['ollie'],['Solo in snowpark, box basso','Arriva dritto e piatto','Niente curve sopra'],'Salire in lamina e scivolare via. Se sbandi, resta piatto, guarda avanti ed esci scivolando di lato. Non mettere la lamina.','Lo percorri tutto 3 volte.'),
+L('salto',5,'Primo salto',['ollie','velocita'],['Casco. Salto piccolo. Fai controllare a qualcuno che l’atterraggio sia libero','Dritto e piatto fino al bordo','Atterra piatto, gambe molli'],'Sedersi indietro allo stacco.','3 atterraggi puliti di fila.')];
+const byId=Object.fromEntries(K.map(k=>[k.id,k]));
+Object.entries({pattina:'u1IcmL1C1xY',scivola:'j6VNGv-PGqs',rialzati:'SR7WkqFRyaw',velocita:'JkybqT2a35s',switch:'78hHlx3K3YM',powder:'lD_kj-sD2dY','nose-press':'P72Q5XGMyDo','tail-press':'P72Q5XGMyDo',ollie:'D5sEJRx6QUY',nollie:'Ki1WSzpJyz0',fs180:'U7MgLEwih8I',bs180:'U7MgLEwih8I',box:'N_JczS0jDac',salto:'d3bPIhcdOhM'}).forEach(([i,v])=>byId[i].v=v);
+
+// ---- stato
+let st={done:{},stance:'regular',started:0,chk:{},weak:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('lamine2')||'{}'))}catch(e){}
+const save=()=>{if(quiz)return;try{localStorage.setItem('lamine2',JSON.stringify(st))}catch(e){}};
+const ready=k=>k.req.every(r=>st.done[r]);
+const open=()=>K.filter(k=>!st.done[k.id]&&ready(k));
+const nextSkill=()=>K.find(k=>st.weak[k.id]&&!st.done[k.id]&&ready(k))||open().find(k=>k.lv<5&&k.id!=='powder')||open().find(k=>k.id!=='powder')||open()[0];
+function mark(id){st.done[id]=1;delete st.weak[id];byId[id].req.forEach(r=>{if(!st.done[r])mark(r)});save()}
+function unmark(id){delete st.done[id];save()}
+
+// ---- disegno
+let cur=null,sc=S[0],t=0,playing=false,speed=1,voice=false,speaking=0,spoken='',last=0,swap=false,hit=null,quiz=null,tab='now',pane=0,from='now';
+let pal={};
+function palette(){const c=getComputedStyle(document.documentElement);['snow','ink','mute','line','heel','toe','panel'].forEach(n=>pal[n]=c.getPropertyValue('--'+n).trim())}
+const css=v=>pal[v.slice(2)];
+const cr=(a,b,c,d,u)=>.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u);
+function seg(k,t){let i=0;while(i<k.length-2&&t>k[i+1][0])i++;return[i,Math.min(1,Math.max(0,(t-k[i][0])/(k[i+1][0]-k[i][0])))]}
+function pos(k,t){const[i,u]=seg(k,t),a=k[Math.max(0,i-1)],b=k[i],c=k[i+1],d=k[Math.min(k.length-1,i+2)];return[cr(a[1],b[1],c[1],d[1],u),cr(a[2],b[2],c[2],d[2],u)]}
+const lead=()=>playing?.3:.01;
+function state(rd,t){
+ const k=rd.k,[i,u]=seg(k,t),b=k[i],c=k[i+1],m=u*u*(3-2*u),mix=(x,y)=>x+(y-x)*m,[x,y]=pos(k,t);
+ let h=mix(b[3],c[3]);
+ if(rd.auto){const p=pos(k,Math.max(0,t-.15)),q=pos(k,Math.min(k[k.length-1][0],t+.15));h=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI}
+ const pose=P[b[6]].map((j,n)=>[mix(j[0],P[c[6]][n][0]),mix(j[1],P[c[6]][n][1])]);
+ let text='';for(const f of k)if(f[0]-lead()<=t&&f[7])text=f[7];
+ return{x,y,h,e:mix(b[4],c[4]),w:mix(b[5],c[5]),pose,text}
+}
+const edgeCol=e=>e>.12?pal.toe:e<-.12?pal.heel:pal.mute;
+function line(g,pts,col,w){g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
+function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function txt(g,s,x,y,col,size=26,al='left'){g.fillStyle=col||pal.mute;g.font=`600 ${size}px Barlow,system-ui,sans-serif`;g.textAlign=al;g.fillText(s,x,y)}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()}
+const goofy=()=>st.stance==='goofy';
+function drawTop(g){
+ g.save();if(goofy()!==!!sc.sw){g.translate(600,0);g.scale(-1,1)}
+ for(let y=60;y<600;y+=90)for(let x=(y/90%2)*60+30;x<600;x+=120)line(g,[[x-9,y],[x,y+9],[x+9,y]],pal.line,2);
+ sc.r.forEach(rd=>{
+  const carve=rd.auto;let prev=null;
+  for(let s=0;!sc.still&&s<=t;s+=carve?.06:.05){const a=state(rd,s),r=a.h*Math.PI/180,dx=Math.cos(r)*30,dy=Math.sin(r)*30,col=edgeCol(a.e);
+   if(carve){if(prev)line(g,[[prev.x,prev.y],[a.x,a.y]],col,5)}else{g.globalAlpha=.13;line(g,[[a.x-dx,a.y-dy],[a.x+dx,a.y+dy]],col,10);g.globalAlpha=1}
+   prev=a}
+  g.setLineDash([3,10]);const fu=[];for(let s=t;s<=sc.d;s+=.15)fu.push(pos(rd.k,s));if(fu.length>1)line(g,fu,pal.mute,2);g.setLineDash([]);
+  const a=state(rd,t);g.save();g.translate(a.x,a.y);g.rotate(a.h*Math.PI/180);g.scale(1.25,1.25);
+  g.fillStyle=pal.ink;rr(g,-42,-10,84,20,10);g.fillStyle='#ffd23f';rr(g,sc.sw?-42:22,-10,20,20,9);
+  if(Math.abs(a.e)>.12){g.fillStyle=edgeCol(a.e);g.fillRect(-36,a.e>0?7:-13,72,6)}
+  dot(g,-14,0,6,pal.mute);dot(g,14,0,6,pal.mute);dot(g,0,4,11,pal.panel);dot(g,0,11,5,edgeCol(a.e));g.restore();
+ });
+ g.restore();
+ sc.r.forEach(rd=>{if(rd.lab){const x=rd.k[0][1];txt(g,rd.lab,goofy()?600-x:x,54,pal.ink,26,'center')}});
+ txt(g,'monte',14,28);txt(g,'valle',14,588);
+}
+function drawSide(g){
+ const rd=sc.r[sc.side||0],a=state(rd,t),ox=300,oy=450,m=Math.tan(a.e*16*Math.PI/180),half=62,cx=ox+a.e*half;
+ g.fillStyle=pal.line;g.beginPath();g.moveTo(0,oy+cx*m);g.lineTo(600,oy-(600-cx)*m);g.lineTo(600,600);g.lineTo(0,600);g.fill();
+ g.save();g.translate(cx,oy-7);g.rotate(a.e*(sc.lean?18:-5)*Math.PI/180);g.translate(-a.e*half,0);
+ g.fillStyle=pal.ink;rr(g,-half,-7,half*2,14,7);
+ const J=a.pose.map(p=>[p[0]*1.45,-p[1]*1.45-4]),[an,kn,hip,sh,hd,el,hn]=J,col=edgeCol(a.e);
+ line(g,[[an[0]-16,-14],[an[0]+38,-14]],pal.ink,18);line(g,[an,kn],col,27);line(g,[kn,hip],col,31);line(g,[hip,sh],pal.ink,44);line(g,[sh,el,hn],pal.mute,18);dot(g,hn[0],hn[1],13,pal.ink);
+ dot(g,hd[0],hd[1],27,pal.ink);line(g,[[hd[0]+4,hd[1]-2],[hd[0]+25,hd[1]-2]],'#ffd23f',11);dot(g,kn[0],kn[1],6,pal.panel);dot(g,hip[0],hip[1],6,pal.panel);
+ g.restore();
+ txt(g,Math.abs(a.e)>.12?(a.e>0?'lamina punte':'lamina talloni'):'tavola piatta',ox,oy+80,col,38,'center');
+}
+function fstate(){
+ const k=sc.k;let i=0;while(i<k.length-2&&t>k[i+1].t)i++;const a=k[i],b=k[i+1],u=Math.min(1,Math.max(0,(t-a.t)/(b.t-a.t))),m=u*u*(3-2*u),o={back:a.back};
+ ['x','air','n','tl','hip','cr','yaw'].forEach(n=>o[n]=a[n]+(b[n]-a[n])*m);
+ for(const f of k)if(f.t-lead()<=t)o.text=f.say;return o;
+}
+function drawFront(g){
+ const s=fstate(),gy=470,p=sc.prop;
+ g.save();if(goofy()){g.translate(600,0);g.scale(-1,1)}
+ // inquadratura ravvicinata che segue il rider
+ g.translate(300,470);g.scale(1.4,1.4);g.translate(-(300+(s.x-300)*.8),-470);g.fillStyle=pal.line;g.fillRect(-900,gy,2400,500);
+ for(let x=-240;x<900;x+=60)line(g,[[x,gy+22],[x+22,gy+22]],pal.snow,6);
+ if(p==='box'){g.fillStyle=pal.mute;rr(g,220,gy-36,190,36,5)}
+ if(p==='kicker'){g.fillStyle=pal.mute;g.beginPath();g.moveTo(170,gy);g.lineTo(260,gy-55);g.lineTo(260,gy);g.fill()}
+ if(p==='chair'){line(g,[[s.x-85,0],[s.x-85,gy-s.air-80],[s.x+55,gy-s.air-80]],pal.mute,9)}
+ const c=Math.cos(s.yaw*Math.PI/180),sx=Math.abs(c)<.15?(c<0?-.15:.15):c,by=gy-10-s.air;
+ // tavola: coda a sinistra, punta a destra
+ const lx=-85*sx,rx=85*sx,ly=by-s.tl*1.6,ry=by-s.n*1.6;
+ const yAt=u=>ly+(ry-ly)*u;
+ const fL=[s.x-48*sx,yAt(.22)-8],fR=[s.x+48*sx,yAt(.78)-8];
+ const hip=[s.x+s.hip*46*sx,by-Math.max(18,118-s.cr*46)];
+ const push=s.back===2,back=push?[s.x-25,gy+10]:s.back===1&&s.cr<1.2?[s.x-20,yAt(.4)-8]:fL;
+ line(g,[[s.x+lx*1.06,ly-9],[s.x+lx*.82,ly],[s.x+rx*.82,ry],[s.x+rx*1.06,ry-9]],pal.ink,13);
+ line(g,[[s.x+rx*.82,ry],[s.x+rx*1.06,ry-9]],'#ffd23f',13);
+ const knee=(foot,dir)=>[(foot[0]+hip[0])/2+dir*(14+s.cr*14),(foot[1]+hip[1])/2+4];
+ const kl=knee(back,-1),kR=knee(fR,1);
+ line(g,[back,kl,hip],pal.heel,23);line(g,[fR,kR,hip],pal.toe,23);
+ dot(g,back[0],back[1],13,s.back?pal.mute:pal.ink);dot(g,fR[0],fR[1],13,pal.ink);
+ const sh=[hip[0]-s.hip*8*sx,hip[1]-(s.cr>1.4?58:72)],arm=42+Math.abs(s.air)*.1;
+ line(g,[hip,sh],pal.ink,42);
+ const seat=s.cr>1.55,hl=seat?[back[0]+8,back[1]-10]:[sh[0]-arm*1.6,sh[1]+40],hr=seat?[fR[0]-8,fR[1]-10]:[sh[0]+arm*1.6,sh[1]+30];
+ line(g,[sh,[sh[0]-arm,sh[1]+28],hl],pal.mute,16);line(g,[sh,[sh[0]+arm,sh[1]+22],hr],pal.mute,16);
+ const hd=[sh[0],sh[1]-40];dot(g,hd[0],hd[1],27,pal.ink);
+ if(Math.abs(s.yaw)<100)line(g,[[hd[0]-12+sx*5,hd[1]-2],[hd[0]+14+sx*5,hd[1]-2]],'#ffd23f',11);
+ if(p==='tbar'){line(g,[[s.x+240,0],[s.x+8,hip[1]+10]],pal.mute,6);line(g,[[s.x-22,hip[1]+12],[s.x+38,hip[1]+12]],pal.ink,9)}
+ if(p==='powder'){g.fillStyle=pal.panel;for(let x=-60;x<660;x+=44)dot(g,x,gy+12,30,pal.panel)}
+ g.restore();
+ txt(g,goofy()?'← davanti':'davanti →',goofy()?20:580,576,pal.ink,26,goofy()?'left':'right');
+}
+function render(){
+ if($('skill').hidden)return;
+ const cv=$('cv'),r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);
+ if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle=pal.snow;g.fillRect(0,0,W,H);
+ const sz=Math.min(W,H),ox=(W-sz)/2,oy=(H-sz)/2;
+ const view=(fn,x,y,size,box)=>{g.save();if(box){g.beginPath();g.rect(x,y,size,size);g.clip();g.fillStyle=pal.panel;g.fillRect(x,y,size,size)}g.translate(x,y);g.scale(size/600,size/600);fn(g);g.restore()};
+ let text;
+ if(sc.front){view(drawFront,ox,oy,sz);text=fstate().text;hit=null}
+ else{const big=swap?drawSide:drawTop,small=swap?drawTop:drawSide,n=sz*.37,x=W-n-6*d,y=6*d;
+  view(big,ox,oy,sz);view(small,x,y,n,true);g.strokeStyle=pal.mute;g.lineWidth=2*d;g.strokeRect(x,y,n,n);hit=[x/d,y/d,n/d];text=state(sc.r[sc.side||0],t).text}
+ if(goofy())text=text.replace(/sinistra|destra/g,w=>w==='destra'?'sinistra':'destra');
+ if($('say').textContent!==text){$('say').textContent=text;$('say').scrollTop=0}
+ if(voice&&playing&&text!==spoken)talk(text);
+}
+function talk(text){spoken=text;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=1.05;speaking=performance.now()+7000;u.onend=u.onerror=()=>{if(u.text===spoken)speaking=0};speechSynthesis.speak(u)}catch(e){speaking=0}}
+function setPlay(p){playing=p;speaking=0;$('play').textContent=p?'Pausa':'Avvia';if(!p){spoken='';try{speechSynthesis.cancel()}catch(e){}}}
+let over=0;
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(playing&&!$('skill').hidden&&!(voice&&now<speaking)){if(t>=sc.d){over+=dt;if(over>1.4){t=0;over=0}}else t=Math.min(sc.d,t+dt*speed);render()}
+ requestAnimationFrame(tick)}
+
+// ---- schermate
+const YT=v=>`<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video vero su YouTube</a>`;
+function show(which){$('page').hidden=which!=='page';$('skill').hidden=which!=='skill';if(which!=='skill')setPlay(false)}
+function header(title,back,count){$('h').textContent=title;$('back').hidden=!back;$('count').hidden=!count;$('count').textContent=count||''}
+function page(html,title='Lamine'){show('page');header(title,false);$('page').innerHTML=html;$('page').scrollTop=0}
+function go(name){tab=name;if(quiz){Object.assign(st,quiz.prev);quiz=null}[...$('tabs').children].forEach(b=>b.setAttribute('aria-current',b.dataset.tab===name));$('tabs').hidden=false;({now:home,path:pathView,help:helpView})[name]()}
+function onclick(sel,fn){$('page').querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b))}
+function home(){
+ if(!st.started)return welcome();
+ const k=nextSkill(),n=K.filter(x=>st.done[x.id]).length,tricks=st.done.collegate?open().filter(x=>x.lv===5):[];
+ page(`<div class="prog" role="img" aria-label="${n} di ${K.length} fatti"><i style="width:${n/K.length*100}%"></i></div><p>${n} su ${K.length} abilità</p>
+ ${k?`<div class="card"><div>Il tuo prossimo esercizio · ${LV[k.lv]}</div><h2>${k.n}</h2><p><strong>Ci riesci quando:</strong> ${k.ok}</p><button class="big yes" data-k="${k.id}">▶ Fammi vedere</button></div>`:'<div class="card"><h2>Hai fatto tutto</h2><p>Ora consolida, o fai una lezione di perfezionamento.</p></div>'}
+ ${tricks.length?`<h3>Ti va un trick?</h3>${tricks.map(x=>`<button class="row" data-k="${x.id}"><span>${x.n}</span><span>sbloccato</span></button>`).join('')}`:''}
+ <button class="big" data-quiz>Rifai il controllo del livello<small>Guardi le animazioni e dici cosa ti riesce</small></button>`);
+ onclick('[data-k]',b=>openSkill(b.dataset.k));onclick('[data-quiz]',()=>welcome());
+}
+function welcome(){
+ page(`<h2 style="font-size:32px;margin:10px 0">Quanta neve hai fatto?</h2><p>Poi ti mostro dei movimenti e mi dici se ti riescono.</p>
+ <button class="big" data-s="0">Mai salito su una tavola<small>Si parte da zero</small></button>
+ <button class="big" data-s="slip-t">Uno o pochi giorni<small>Parto dalla scivolata sui talloni</small></button>
+ <button class="big" data-s="j-t">Più uscite o stagioni<small>Parto dalle curve</small></button>
+ <h3 style="margin-top:14px">Quale piede tieni davanti?</h3>
+ <div class="seg"><button data-st="regular" aria-pressed="${!goofy()}">Sinistro (regular)</button><button data-st="goofy" aria-pressed="${goofy()}">Destro (goofy)</button></div>`);
+ onclick('[data-st]',b=>{st.stance=b.dataset.st;save();welcome()});
+ let sure=0;
+ onclick('[data-s]',b=>{const s=b.dataset.s;
+  if(s==='0'&&Object.keys(st.done).length&&!sure){sure=1;b.innerHTML='Tocca ancora: azzera i progressi<small>Perdi quello che hai segnato</small>';return}
+  const prev={done:st.done,weak:st.weak,started:st.started};st.started=1;st.done={};st.weak={};
+  if(s==='0'){save();return go('now')}
+  quiz={prev,asked:{},miss:0,first:true};openSkill(s)});
+}
+function answer(v){
+ const k=cur,q=quiz;q.asked[k.id]=1;
+ if(v===2){mark(k.id);q.first=false}
+ else{if(v===1)st.weak[k.id]=1;
+  if(q.first&&k.id==='j-t')return openSkill('slip-t');
+  if(q.first)q.first=false;else q.miss++}
+ const n=q.miss<3&&K.find(x=>!q.asked[x.id]&&!st.done[x.id]&&ready(x));
+ if(n)return openSkill(n.id);
+ quiz=null;save();go('now');
+}
+function setPane(i){pane=i;const k=cur;[...$('seg').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ $('pane').innerHTML=[`<ol>${k.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`,`<p>${k.err}</p>`,`<p>${k.ok}</p>`,`${k.v?`<p>${YT(k.v)} (serve rete)</p>`:'<p>Qui basta l’animazione.</p>'}<p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('snowboard '+k.n+' tutorial')}" target="_blank" rel="noopener">Cerca altri video</a></p>`][i];$('pane').scrollTop=0}
+function openSkill(id){
+ cur=byId[id];sc=scene(cur.sc);speed=1;$('slow').setAttribute('aria-pressed',false);try{if(!history.state)history.pushState({s:1},'')}catch(err){}
+ t=0;over=0;spoken='';swap=false;show('skill');
+ header(cur.n,true,quiz?'':st.done[id]?'✓ fatto':'');
+ $('seg').innerHTML=['Come fare','Errore','Ci riesci se','Video'].map((x,i)=>`<button>${x}</button>`).join('');
+ [...$('seg').children].forEach((b,i)=>b.onclick=()=>setPane(i));setPane(quiz?2:0);
+ $('tabs').hidden=!!quiz;
+ if(quiz){header('Ti riesce? '+cur.n,true);$('act').innerHTML='<button data-a="0">No</button><button data-a="1">A volte</button><button class="yes" data-a="2">Sì, sicuro</button>';[...$('act').children].forEach(b=>b.onclick=()=>answer(+b.dataset.a))}
+ else{const miss=cur.req.filter(r=>!st.done[r]).map(r=>byId[r]);
+  if(st.done[id]){$('act').innerHTML='<button id="a1">Segna da rifare</button><button class="yes" id="a2">Prossimo</button>';$('a1').onclick=()=>{unmark(id);st.weak[id]=1;save();openSkill(id)};$('a2').onclick=nextOrHome}
+  else if(miss.length){$('act').innerHTML=`<button id="a1">Prima: ${miss[0].n}</button>`;$('a1').onclick=()=>openSkill(miss[0].id)}
+  else{$('act').innerHTML='<button id="a1">Non ancora</button><button class="yes" id="a2">Ci riesco ✓</button>';$('a2').onclick=()=>{mark(id);nextOrHome()};
+   $('a1').onclick=()=>{st.weak[id]=1;save();setPane(1);speed=.5;$('slow').setAttribute('aria-pressed',true);t=0;setPlay(true);const p=byId[cur.req[cur.req.length-1]];$('pane').innerHTML=`<p><strong>Rallento.</strong> Errore tipico: ${cur.err}</p>${p?`<p><button id="rip">Ripassa: ${p.n}</button></p>`:''}`;if(p)$('rip').onclick=()=>openSkill(p.id)}}
+ }
+ setPlay(!matchMedia('(prefers-reduced-motion:reduce)').matches);if(!playing)t=0;requestAnimationFrame(render);
+}
+function nextOrHome(){go('now')}
+function pathView(){
+ page(LV.map((n,l)=>{const ks=K.filter(k=>k.lv===l),d=ks.filter(k=>st.done[k.id]).length,nx=nextSkill();
+  return `<details ${nx&&nx.lv===l?'open':''}><summary>${n} · ${d}/${ks.length}</summary><div>${ks.map(k=>`<button class="row" data-k="${k.id}"><span>${st.done[k.id]?'✓ ':ready(k)?'':'🔒 '}${k.n}</span><span>${st.done[k.id]?'fatto':ready(k)?'da fare':'prima: '+byId[k.req.find(r=>!st.done[r])].n}</span></button>`).join('')}</div></details>`}).join(''),'Il percorso');
+ onclick('[data-k]',b=>openSkill(b.dataset.k));
+}
+const FIX=[
+['La tavola scappa dritta','Il peso è sul piede dietro. Porta il ginocchio davanti sopra lo scarpone.','j-t'],
+['Sulle punte scivolo o cado','Sedere in fuori. Bacino a monte, tibie sulle linguette, occhi lontano.','slip-p'],
+['Cado di colpo quando cambio','La lamina a valle ha toccato. Piatta solo un attimo, poi usa la lamina a monte.','tp'],
+['Non riesco a girare','Guarda dove vuoi andare e metti peso davanti. Non remare col piede dietro.','ghirlanda'],
+['Vado troppo forte','Chiudi la curva fino a traverso. Se serve, fermati sulla lamina a monte.','velocita'],
+['Mi bruciano le gambe','Stai rigido o sei stanco. Ginocchia morbide, pausa, acqua.','posizione'],
+['Mi fermo nei piani','Guarda avanti, tavola piatta, prendi velocità prima. Se ti fermi, sgancia il piede dietro e spingi.','pattina'],
+['Cado sullo skilift','Non sederti sul piattello, gambe morbide, tavola dritta. Se cadi lascialo e spostati.','skilift']];
+function helpView(){
+ const chk=(k,x)=>`<label class="c"><input type="checkbox" data-c="${k}" ${st.chk[k]?'checked':''}><span>${x}</span></label>`,d=(s,x)=>`<details><summary>${s}</summary><div>${x}</div></details>`;
+ page(`<h3 style="margin:6px 0">Cosa ti succede?</h3>${FIX.map(f=>d(f[0],`<p>${f[1]}</p><button data-k="${f[2]}">▶ Guarda: ${byId[f[2]].n}</button>`)).join('')}
+ <h3 style="margin:14px 0 6px">Da sapere</h3>
+ ${d('Emergenza in pista','<p>Chiama <strong>112</strong>. Segnala il punto piantando tavola o sci a X più a monte. Aiuta, resta, lascia i tuoi dati. Polso dolorante o colpo in testa: fermati e fatti vedere.</p>')}
+ ${d('Regole in pista (FIS)','<ul><li>Rispetta gli altri e controlla la velocità</li><li>Chi è davanti e a valle ha precedenza</li><li>Sorpassa con spazio</li><li>Prima di partire o risalire guarda a monte e a valle</li><li>Fermati solo al bordo, dove ti vedono. Se cadi, libera subito la pista</li><li>Non fermarti in strettoie o dietro un dosso</li><li>Incidente: soccorso e dati personali sono obbligatori</li><li>Vietato sciare ubriachi o drogati</li><li>A piedi solo ai bordi</li><li>Rispetta i cartelli</li></ul>')}
+ ${d('Colori delle piste','<p>Campo scuola (spesso verde o segnato a parte), poi <strong>blu</strong> facile, <strong>rossa</strong> media-difficile, <strong>nera</strong> molto difficile. Il colore non dice com’è la neve.</p>')}
+ ${d('Prima di salire',chk('casco','Casco (obbligatorio anche da adulto)')+chk('rc','Assicurazione danni a terzi (obbligatoria)')+chk('polsi','Polsiere')+chk('imb','Pantaloncini imbottiti, ginocchiere')+chk('abb','Guanti, maschera, crema, acqua')+chk('warm','Riscaldamento 8 minuti'))}
+ ${d('Al noleggio','<ul><li>Attacchi: circa +15° davanti e -12° dietro (o +12/-9)</li><li>Distanza: circa la larghezza delle spalle</li><li>Scarponi stretti, tallone fermo</li><li>Di’ quale piede va davanti</li></ul>')}
+ ${d('Snowpark: etichetta',"<ul><li>Guarda la struttura prima di provarla</li><li>Parti dal piccolo</li><li>Aspetta il turno e annuncia la partenza</li><li>Mai fermo su stacco o atterraggio</li></ul>")}
+ ${d('Impostazioni',`<p>Piede davanti: ${goofy()?'destro (goofy)':'sinistro (regular)'}</p><button id="stance">Cambia piede</button> <button id="reset">Azzera i progressi</button>`)}
+ <p style="color:var(--mute)">Questa guida non sostituisce un maestro. Per trick e salti chiedine uno.</p>`,'Aiuto');
+ onclick('[data-k]',b=>openSkill(b.dataset.k));
+ $('page').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{st.chk[c.dataset.c]=c.checked;save()});
+ $('stance').onclick=()=>{st.stance=goofy()?'regular':'goofy';save();helpView()};
+ let armed=0;$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='Tocca ancora per azzerare';return}st.done={};st.weak={};st.started=0;save();go('now')};
+}
+// ---- comandi
+$('back').onclick=()=>go(tab);
+addEventListener('popstate',()=>go(tab));
+[...$('tabs').children].forEach(b=>b.onclick=()=>go(b.dataset.tab));
+$('play').onclick=()=>{setPlay(!playing);render()};
+function step(d){const k=sc.front?sc.k.map(f=>f.t):sc.r[sc.side||0].k.map(f=>f[0]);setPlay(false);const n=d>0?k.find(x=>x>t+.05):[...k].reverse().find(x=>x<t-.05);t=n===undefined?(d>0?sc.d:0):n;over=0;render()}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('slow').onclick=()=>{speed=speed===1?.5:1;$('slow').setAttribute('aria-pressed',speed<1)};
+if(!('speechSynthesis'in window))$('voice').hidden=true;
+$('voice').onclick=()=>{voice=!voice;spoken='';speaking=0;$('voice').setAttribute('aria-pressed',voice);try{if(!voice)speechSynthesis.cancel()}catch(e){}render();if(voice&&!playing)talk($('say').textContent)};
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(hit&&x>=hit[0]&&y<=hit[1]+hit[2]){swap=!swap;render()}};
+addEventListener('resize',()=>{palette();render()});
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{palette();render()});
+palette();go('now');requestAnimationFrame(tick);
+
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
