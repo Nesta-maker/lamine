@@ -1838,7 +1838,8 @@ function home(){
  ${tricks.length?`<h3>Ti va un trick?</h3><div class="trail">${tricks.map(row).join('')}</div>`:''}
  ${moves.length?`<details class="mv"><summary>Per spostarti con la tavola<small class="note">${moves.length}</small></summary><div><p>Facoltativi: spinte, saltelli, salite con un piede.</p><div class="trail">${moves.map(row).join('')}</div></div></details>`:''}
  ${installCard()}
- <button class="big" data-quiz>Rifai il controllo del livello<small>Guardi le animazioni e dici cosa ti riesce</small></button>`);
+ <button class="big" data-quiz>Rifai il controllo del livello<small>Guardi le animazioni e dici cosa ti riesce</small></button>
+ <p class="note">Lamine non è un istruttore e non sostituisce un maestro. Casco sempre.</p>`);
  onclick('[data-k]',b=>openSkill(b.dataset.k));onclick('[data-skip]',b=>{st.skip[b.dataset.skip]=1;delete st.weak[b.dataset.skip];save();go('now')});onclick('[data-quiz]',()=>welcome());bindInstall();
 }
 const row=k=>{const d=st.done[k.id],r=ready(k);return `<button class="row ${d?'done':r?'':'lock'}" style="--c:${LC[k.lv]}" data-k="${k.id}"><i>${d?ICON.ok:r?'':ICON.lock}</i><b>${k.n}${!d&&!r?`<small>Prima: ${byId[k.req.find(x=>!st.done[x])].n}</small>`:!d&&k.extra?'<small>Facoltativo</small>':''}</b></button>`};
@@ -1855,7 +1856,7 @@ function chooseSport(){
  <button class="big sport" data-sp="ski">${SKI_ICON}<span>Sci<small>Due sci e due bastoncini</small></span></button>
  <button class="big sport" data-sp="snow">${SNOW_ICON}<span>Snowboard<small>Una tavola, di traverso</small></span></button>
  ${installCard()}
- <p class="note">Aiuto allo studio, non sostituisce un maestro. Casco sempre.</p>`);
+ <p class="note">Lamine non è un istruttore e non sostituisce un maestro. Casco sempre.</p>`);
  $('tabs').hidden=true;$('sport').hidden=true;bindInstall();
  onclick('[data-sp]',b=>{st.sport=b.dataset.sp;save();useSport();go('now')});
 }
@@ -1870,7 +1871,7 @@ function welcome(ask){
  <button class="big lvl" data-s="${SP().START[0]}"><i class="pin" style="--c:${LC[2]}"></i><span>Uno o pochi giorni<small>${ski()?'Parto dallo spazzaneve':'Parto dalla scivolata sui talloni'}</small></span></button>
  <button class="big lvl" data-s="${SP().START[1]}"><i class="pin" style="--c:${LC[3]}"></i><span>Più uscite o stagioni<small>${ski()?'Parto dalla diagonale':'Parto dalle curve'}</small></span></button>
  ${installCard()}
- <p class="note">Aiuto allo studio, non sostituisce un maestro. Casco sempre.</p>`);
+ <p class="note">Lamine non è un istruttore e non sostituisce un maestro. Casco sempre.</p>`);
  if(started()){pushBack();$('back').hidden=false;$('net').hidden=true}
  onclick('[data-test]',()=>footTest(welcome));bindInstall();
  onclick('[data-st]',b=>{st.stance=b.dataset.st;save();$('page').querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('qfoot').textContent='Quale piede tieni davanti?';$('qfoot').style.color=''});
@@ -1967,7 +1968,7 @@ function helpView(){
  ${d('Snowpark: etichetta',"<ul><li>Guarda la struttura prima di provarla</li><li>Parti dal piccolo</li><li>Aspetta il turno e annuncia la partenza</li><li>Mai fermo su stacco o atterraggio</li></ul>")}
  ${d('Schermo',`<p>Col sole usa “Chiaro”.</p><div class="seg">${[['','Auto'],['light','Chiaro'],['dark','Scuro']].map(([v,l])=>`<button data-th="${v}" aria-pressed="${(st.theme||'')===v}">${l}</button>`).join('')}</div>`)}
  ${d('Impostazioni',`${ski()?'':`<p id="stx">Piede davanti: ${stTxt()}</p><div class="set"><button id="stance">Cambia piede</button><button id="ftest">Non lo so: fai le prove</button></div>`}<div class="set" style="margin-top:10px"><button id="reset">Azzera i progressi di ${SP().nome}</button></div>`)}
- <p style="color:var(--mute)">Questa guida non sostituisce un maestro. Per trick e salti chiedine uno.</p>`,'Aiuto');
+ <p style="color:var(--mute)">Lamine non è un istruttore e non sostituisce un maestro. I testi non sono stati controllati da un maestro. Per trick e salti chiedine uno.</p>`,'Aiuto');
  onclick('[data-k]',b=>openSkill(b.dataset.k));onclick('[data-cmp]',b=>{const[a,i]=b.dataset.cmp.split(':');compare(a,+i,'help')});
  $('page').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{st.chk[c.dataset.c]=c.checked;save()});
  onclick('[data-th]',b=>{st.theme=b.dataset.th;save();theme();$('page').querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
