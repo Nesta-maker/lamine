@@ -2062,15 +2062,18 @@ function renderSkiView(){
 }
 function theme(){const h=document.documentElement;if(st.theme)h.dataset.theme=st.theme;else h.removeAttribute('data-theme');palette()}
 $('seek').oninput=()=>{setPlay(false);t=$('seek').value/1000*sc.d;over=0;render()};
-if(window.PWA&&'serviceWorker'in navigator){const ok=()=>navigator.serviceWorker.ready.then(()=>caches.match('index.html')).then(r=>{if(r)$('net').textContent=IOS&&!installed()?'Aggiungi alla Home':'✓ senza rete'});ok();setTimeout(ok,2500)}
+if(window.PWA&&'serviceWorker'in navigator){let n=0;
+const net=async()=>{const me=++n;let on=false;if(navigator.onLine!==false){try{const c=window.AbortController?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),5000);on=(await fetch('sw.js?ping='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined})).ok;clearTimeout(tm)}catch(e){}}
+ if(me!==n)return;if(on){$('net').textContent='✓ Rete';navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}else caches.match('index.html').then(r=>{if(r&&me===n)$('net').textContent='✓ senza rete'})};
+net();addEventListener('online',net);addEventListener('offline',net);document.addEventListener('visibilitychange',()=>{if(!document.hidden)net()})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{if(history.state)history.replaceState(null,'')}catch(e){}
 theme();setPlay(false);go('now');requestAnimationFrame(tick);
 
 </script>
-<script>if('serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller,neu=false;
-navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})).catch(()=>{});
-navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)neu=true;had=true});
+<script>if('serviceWorker'in navigator){let had=!!navigator.serviceWorker.controller,neu=false,used=false;const t0=Date.now();['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>used=true,{capture:true,passive:true}));
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>{}).catch(()=>{});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){neu=true;if(!used&&!quiz&&Date.now()-t0<15000)location.reload()}had=true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&neu&&!quiz)location.reload()})}</script>
 </body>
 </html>
