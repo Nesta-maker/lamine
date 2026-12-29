@@ -2,9 +2,9 @@
 
 **Apri l'app: https://nesta-maker.github.io/lamine/**
 
-Un aiuto gratuito per imparare sci e snowboard, un esercizio alla volta, con animazioni. Pensata per il telefono, sulle piste.
+Impara sci e snowboard dal primo giorno: un percorso passo passo con animazioni, pensato per il telefono. Gratis, per iPhone e Android, funziona anche senza rete.
 
-> ⚠️ **Lamine non è un istruttore e non sostituisce un maestro di sci o snowboard.**
+> ⚠️ **Lamine non è un istruttore e non sostituisce un maestro di sci o snowboard. Un maestro è sempre consigliato.**
 > I testi e le animazioni non sono stati controllati da un maestro. Usala per ripassare, a tuo rischio, rispettando le regole della pista. Casco sempre. Per salti, trick e fuori pista rivolgiti a un professionista.
 
 ## Cosa fa
