@@ -609,7 +609,8 @@ const DOVE=(()=>{
  put('Campo scuola, pendio minimo',C,'rialzati scivola slip-t slip-p sci-cadere sci-salita sci-scivolare sci-spazza');
  put('Campo scuola',C,'foglia-t foglia-p j-t j-p sci-curve-spazza');
  put('Tappeto del campo scuola',C,'sci-tappeto');
- put('Skilift facile, di solito al campo scuola',C,'skilift sci-skilift');
+ put('Skilift facile, di solito al campo scuola',C,'sci-skilift');
+ put('Se c’è il tappeto, usa prima quello. Skilift solo facile: con la tavola è scomodo',C,'skilift');
  put('Seggiovia con pista blu in cima. Mai se sopra c’è solo rossa o nera',B,'seggiovia sci-seggiovia');
  put('Campo scuola o blu facile e larga',C,'ghirlanda tp pt sci-diagonale sci-derapata sci-cristiania');
  put('Blu facile',B,'collegate velocita sci-parallelo sci-stop sci-bastone');
@@ -675,9 +676,9 @@ L('foglia-p',2,'Foglia sulle punte',['slip-p','foglia-t'],['Tibie avanti','Pezzi
 L('j-t',3,'J-turn sui talloni',['foglia-t'],['Traverso','Peso davanti, lascia puntare a valle','Rialza le punte e risali'],'Peso sul piede dietro.','3 J di fila.','j-t','nKGfL2jdQZo'),
 L('j-p',3,'J-turn sulle punte',['foglia-p'],['Traverso sulle punte','Peso davanti, talloni un poco giù','Tibie avanti e risali'],'Guardare la neve.','3 J di fila.','j-p','nKGfL2jdQZo'),
 L('ghirlanda',3,'Ghirlanda',['j-t','j-p'],['Stessa lamina','Punta un poco a valle','Richiudi e ripeti'],'Appiattire del tutto.','3 onde per lato.','ghirlanda','B2916hg4SE0'),
-L('tp',3,'Curva talloni → punte',['ghirlanda'],['Peso davanti','Piatta un attimo, punta a valle','Tibie avanti e chiudi'],'Peso indietro per paura.','Riesce 3 volte su 5.','tp','lpx2kH96L_A'),
-L('pt',3,'Curva punte → talloni',['tp'],['Peso davanti','Piatta un attimo','Scendi piano col sedere e chiudi'],'Sedersi di colpo.','Riesce 3 volte su 5.','pt','lpx2kH96L_A'),
-L('collegate',3,'Curve collegate',['pt'],['Peso, piatta, giro','Curve larghe','Ritmo costante'],'Girare forte col busto.','4 curve di fila su pista facile.','collegate','lpx2kH96L_A'),
+L('pt',3,'Curva punte → talloni',['ghirlanda'],['Peso davanti','Piatta un attimo','Scendi piano col sedere e chiudi'],'Sedersi di colpo.','Riesce 3 volte su 5.','pt','lpx2kH96L_A'),
+L('tp',3,'Curva talloni → punte',['pt'],['Peso davanti','Piatta un attimo, punta a valle','Tibie avanti e chiudi'],'Peso indietro per paura.','Riesce 3 volte su 5.','tp','lpx2kH96L_A'),
+L('collegate',3,'Curve collegate',['tp'],['Peso, piatta, giro','Curve larghe','Ritmo costante'],'Girare forte col busto.','4 curve di fila su pista facile.','collegate','lpx2kH96L_A'),
 L('velocita',4,'Controllare la velocità',['collegate'],['Curve rotonde','Finisci ogni curva di traverso','Sali un filo a monte se serve'],'Curve a metà: prendi velocità.','Scendi una blu senza frenate di emergenza.'),
 L('confronto',4,'Capire il carving',['velocita'],['Derapata: tavola di traverso','Carving: tavola sul filo','Il carving va più veloce'],'Girare col busto pensando di carvare.','Sai dire la differenza guardando la traccia.','confronto','sWRGOpxwoVc'),
 L('binari',4,'Carving: binari e J',['confronto'],['Traverso dolce','Inclina caviglie e ginocchia','Resta in lamina finché risali'],'Peso indietro, riga larga.','Riga sottile sui due lati.','binari','IGXAkH0xbu0'),
