@@ -12,7 +12,6 @@
 <meta name="robots" content="noindex">
 <title>Lamine: il tuo maestro di snowboard</title>
 <meta name="claude:search" content="App tascabile per imparare lo snowboard: dici cosa sai fare guardando piccole animazioni e ricevi il prossimo esercizio. Dalle basi e skilift fino a carving e primi trick, con aiuto sugli errori e sicurezza.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#e9f0f6;--panel:#fff;--snow:#f7fafd;--ink:#10243a;--mute:#566c83;--line:#c9d8e6;--heel:#d9520e;--toe:#1668c7;--ok:#17794a;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1824;--panel:#142334;--snow:#1a2c40;--ink:#eaf2fa;--mute:#9db2c7;--line:#2c4258;--heel:#ff8a4c;--toe:#6ab0ff;--ok:#4cc98a}}
@@ -207,7 +206,7 @@ const byId=Object.fromEntries(K.map(k=>[k.id,k]));
 Object.entries({pattina:'u1IcmL1C1xY',scivola:'j6VNGv-PGqs',rialzati:'SR7WkqFRyaw',velocita:'JkybqT2a35s',switch:'78hHlx3K3YM',powder:'lD_kj-sD2dY','nose-press':'P72Q5XGMyDo','tail-press':'P72Q5XGMyDo',ollie:'D5sEJRx6QUY',nollie:'Ki1WSzpJyz0',fs180:'U7MgLEwih8I',bs180:'U7MgLEwih8I',box:'N_JczS0jDac',salto:'d3bPIhcdOhM'}).forEach(([i,v])=>byId[i].v=v);
 
 // ---- stato
-let st={done:{},stance:'regular',started:0,chk:{},weak:{}};
+let st={done:{},stance:'',started:0,chk:{},weak:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('lamine2')||'{}'))}catch(e){}
 const save=()=>{if(quiz)return;try{localStorage.setItem('lamine2',JSON.stringify(st))}catch(e){}};
 const ready=k=>k.req.every(r=>st.done[r]);
@@ -344,18 +343,20 @@ function home(){
  <button class="big" data-quiz>Rifai il controllo del livello<small>Guardi le animazioni e dici cosa ti riesce</small></button>`);
  onclick('[data-k]',b=>openSkill(b.dataset.k));onclick('[data-quiz]',()=>welcome());
 }
-function welcome(){
- page(`<h2 style="font-size:32px;margin:10px 0">Quanta neve hai fatto?</h2><p>Poi ti mostro dei movimenti e mi dici se ti riescono.</p>
- <button class="big" data-s="0">Mai salito su una tavola<small>Si parte da zero</small></button>
+function welcome(ask){
+ page(`<h2 style="font-size:28px;margin:2px 0 8px">Iniziamo</h2>
+ <h3 id="qfoot"${ask?' style="color:var(--heel)"':''}>${ask?'Prima scegli: quale':'Quale'} piede tieni davanti?</h3>
+ <div class="seg"><button data-st="regular" aria-pressed="${st.stance==='regular'}">Sinistro (regular)</button><button data-st="goofy" aria-pressed="${goofy()}">Destro (goofy)</button></div>
+ <button class="big" data-test style="margin:8px 0 14px">Non lo so<small>Tre prove animate per capirlo</small></button>
+ <h3>Quanta neve hai fatto?</h3>
+ <button class="big" data-s="0">Mai fatto snowboard<small>Si parte da zero</small></button>
  <button class="big" data-s="slip-t">Uno o pochi giorni<small>Parto dalla scivolata sui talloni</small></button>
  <button class="big" data-s="j-t">Più uscite o stagioni<small>Parto dalle curve</small></button>
- <h3 style="margin-top:14px">Quale piede tieni davanti?</h3>
- <div class="seg"><button data-st="regular" aria-pressed="${!goofy()}">Sinistro (regular)</button><button data-st="goofy" aria-pressed="${goofy()}">Destro (goofy)</button></div>
- <button class="big" data-test style="margin-top:8px">Non lo so<small>Tre prove animate per capirlo</small></button>`);
+ <p style="color:var(--mute);font-size:14px">Aiuto allo studio, non sostituisce un maestro. Casco sempre.</p>`);
  onclick('[data-test]',()=>footTest(welcome));
  onclick('[data-st]',b=>{st.stance=b.dataset.st;save();welcome()});
  let sure=0;
- onclick('[data-s]',b=>{const s=b.dataset.s;
+ onclick('[data-s]',b=>{const s=b.dataset.s;if(!st.stance)return welcome(true);
   if(s==='0'&&Object.keys(st.done).length&&!sure){sure=1;b.innerHTML='Tocca ancora: azzera i progressi<small>Perdi quello che hai segnato</small>';return}
   const prev={done:st.done,weak:st.weak,started:st.started};st.started=1;st.done={};st.weak={};
   if(s==='0'){save();return go('now')}
@@ -414,7 +415,7 @@ function helpView(){
  ${d('Prima di salire',chk('casco','Casco (obbligatorio anche da adulto)')+chk('rc','Assicurazione danni a terzi (obbligatoria)')+chk('polsi','Polsiere')+chk('imb','Pantaloncini imbottiti, ginocchiere')+chk('abb','Guanti, maschera, crema, acqua')+chk('warm','Riscaldamento 8 minuti'))}
  ${d('Al noleggio','<ul><li>Attacchi: circa +15° davanti e -12° dietro (o +12/-9)</li><li>Distanza: circa la larghezza delle spalle</li><li>Scarponi stretti, tallone fermo</li><li>Di’ quale piede va davanti</li></ul>')}
  ${d('Snowpark: etichetta',"<ul><li>Guarda la struttura prima di provarla</li><li>Parti dal piccolo</li><li>Aspetta il turno e annuncia la partenza</li><li>Mai fermo su stacco o atterraggio</li></ul>")}
- ${d('Impostazioni',`<p>Piede davanti: ${goofy()?'destro (goofy)':'sinistro (regular)'}</p><button id="stance">Cambia piede</button> <button id="ftest">Non lo so: fai le prove</button> <button id="reset">Azzera i progressi</button>`)}
+ ${d('Impostazioni',`<p>Piede davanti: ${!st.stance?'da scegliere':goofy()?'destro (goofy)':'sinistro (regular)'}</p><button id="stance">Cambia piede</button> <button id="ftest">Non lo so: fai le prove</button> <button id="reset">Azzera i progressi</button>`)}
  <p style="color:var(--mute)">Questa guida non sostituisce un maestro. Per trick e salti chiedine uno.</p>`,'Aiuto');
  onclick('[data-k]',b=>openSkill(b.dataset.k));
  $('page').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{st.chk[c.dataset.c]=c.checked;save()});
