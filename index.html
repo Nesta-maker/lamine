@@ -41,9 +41,10 @@ header button{min-height:44px}
 .big.sport{display:flex;align-items:center;gap:18px;min-height:96px;font-size:26px}.big.sport svg{width:48px;height:48px;color:var(--go);stroke-width:3}
 .screen{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 14px calc(18px + env(safe-area-inset-bottom))}
 #skill{display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;gap:7px;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
-#stage{flex:1;min-height:120px;position:relative;border-radius:18px;overflow:hidden;background:var(--snow);box-shadow:var(--shadow)}
+#stage{flex:1 1 0;min-height:260px;display:flex;flex-direction:column;position:relative;border-radius:18px;overflow:hidden;background:var(--snow);box-shadow:var(--shadow)}
+.view{flex:1;min-height:0;position:relative}.bar{flex:none;padding:0 6px 6px;background:var(--panel)}.bar .ctl button{background:var(--bg);min-height:44px}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#seek{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-14px 0 -15px;background:transparent;flex:none;position:relative;z-index:1}
+#seek{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-6px 0 -8px;display:block;background:transparent;flex:none;position:relative;z-index:1}
 #seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--go);border:3px solid var(--panel)}
 #seek::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--go);border:3px solid var(--panel)}
@@ -57,7 +58,7 @@ header button{min-height:44px}
 :root[data-theme=dark] .ctl #play{background:var(--toe);border-color:var(--toe);color:#08131f}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ctl #play{background:var(--toe);border-color:var(--toe);color:#08131f}}
 .ctl button[aria-pressed=true]{background:var(--toe);border-color:var(--toe);color:#fff}
-#pane{height:min(calc(50vh - 215px),calc(14vh + 26px));height:min(calc(50dvh - 215px),calc(14dvh + 26px));max-height:160px;min-height:74px;flex:none;overflow-y:auto;background:var(--panel);border-radius:14px;padding:8px 14px;font-size:16px;line-height:1.36}
+#pane{flex:0 1 auto;min-height:74px;max-height:36vh;max-height:36dvh;overflow-y:auto;background:var(--panel);border-radius:14px;padding:8px 14px;font-size:16px;line-height:1.36}
 #pane.more::after{content:'▾';display:block;position:sticky;bottom:-8px;height:30px;margin:-30px -6px 0 0;text-align:right;line-height:34px;font-size:20px;color:var(--go);background:linear-gradient(to bottom,transparent,var(--panel) 75%);pointer-events:none}
 #pane a{display:inline-flex;align-items:center;min-height:44px}.vid{display:flex;gap:8px}#pane .vid a{flex:1 1 auto;justify-content:center;padding:0 10px;border:1.5px solid var(--toe);border-radius:12px;font-weight:600;text-decoration:none}#pane li+li{margin-top:2px}#pane ol+.dove{margin-top:7px}
 #pane ol,#pane ul{margin:0;padding-left:20px}#pane p{margin:0 0 6px}
@@ -100,21 +101,21 @@ a.call{display:flex;align-items:center;justify-content:center;min-height:56px;bo
 .set{display:flex;flex-direction:column;gap:10px}
 #net{font-size:13px;color:var(--ok);font-weight:600;white-space:nowrap}
 label.c{display:flex;gap:12px;padding:10px 0;align-items:center}label.c input{width:28px;height:28px;margin:0;flex:none;accent-color:var(--ok)}
-@media (max-height:600px){#pane{height:74px;padding-top:6px}#say{height:2.6em;font-size:18px}.act button{min-height:50px}header{min-height:48px;padding-top:4px}.ctl button{min-height:44px}}
+@media (max-height:600px){#stage{min-height:236px}#pane{padding-top:6px}#say{height:2.6em;font-size:18px}.act button{min-height:50px}header{min-height:48px;padding-top:4px}.ctl button{min-height:44px}}
 @media (max-height:480px){#pane{min-height:64px}#act{position:sticky;bottom:0;z-index:2}}
 /* orizzontale: animazione e risposta a sinistra, comandi e testo a destra */
 @media (orientation:landscape) and (max-height:520px){
 #app{max-width:none}header{padding:2px 12px;min-height:46px}header button{min-height:44px}
 nav button{min-height:46px;flex-direction:row}
-#skill{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;gap:6px 10px}
-#stage{grid-area:1/1/6/2;min-height:0}#act{grid-area:6/1}#pane{grid-area:5/2/7/3;height:auto;max-height:none;min-height:56px}
-#seek,#say,.ctl,#seg{grid-column:2}#seek{margin:-10px 0 -14px}#say{font-size:18px;height:2.6em}
+#skill{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px 10px}
+#stage{grid-area:1/1/4/2;min-height:0}#act{grid-area:4/1}#pane{grid-area:3/2/5/3;max-height:none;min-height:56px}
+#say,#seg{grid-column:2}#say{font-size:18px;height:2.6em}
 #act button{min-height:48px}
 .hero{padding-bottom:40px}.hero svg.ridge{height:34px}
 .ft{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.ft h2{grid-column:1/-1}.ft canvas{grid-area:2/1/6/2;max-height:none!important}}
 @media (orientation:landscape) and (max-width:600px){#skill{grid-template-columns:1fr 1fr}.seg button{font-size:14px;padding:2px 1px}.ctl{gap:4px}#say{font-size:17px}}
 /* testo molto ingrandito (zoom 200%): tutto a capo e si scorre */
-@media (max-width:280px){#say{height:auto;min-height:2.6em}.ctl,.seg,.act{flex-wrap:wrap}.ctl button{min-width:44px}.act button{white-space:normal}#act{position:static}#pane{height:auto;max-height:none}#stage{flex:none;height:46vw;min-height:120px}
+@media (max-width:280px){#say{height:auto;min-height:2.6em}.ctl,.seg,.act{flex-wrap:wrap}.ctl button{min-width:44px}.act button{white-space:normal}#act{position:static}#pane{height:auto;max-height:none}#stage{flex:none;min-height:0}.view{flex:none;height:46vw;min-height:120px}
 header{flex-wrap:wrap}header h1{white-space:normal;overflow-wrap:anywhere}.lvl{gap:8px}.row b,.hero h2,.big{overflow-wrap:anywhere}#page .seg{flex-wrap:wrap}.seg button{white-space:normal}#net{display:none}.hero h2{font-size:29px}summary{gap:8px}details{padding:0 10px}nav button{font-size:12px}}
 :root[data-theme=dark] .ctl button[aria-pressed=true]{color:#08131f}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ctl button[aria-pressed=true]{color:#08131f}}
@@ -129,11 +130,11 @@ header{flex-wrap:wrap}header h1{white-space:normal;overflow-wrap:anywhere}.lvl{g
 #pane .tip{border-left:4px solid var(--ok);padding-left:9px}
 .hero p.rem{margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff}
 .skip{width:100%;background:none;border-color:transparent;color:var(--mute);min-height:44px;margin:-2px 0 6px;text-decoration:underline;text-underline-offset:3px}
-#skill.cmp #say{display:none}#skill.cmp #pane{height:auto;max-height:34vh;min-height:64px}#skill.cmp #pane p:last-child{margin:0}#skill.cmp #stage{min-height:150px;background:none;box-shadow:none;border-radius:14px}
-@media (max-height:600px){#skill.cmp{gap:6px}#skill.cmp #pane{font-size:15px;line-height:1.32;padding:7px 12px}#skill.cmp .seg button{min-height:44px}}
+#skill.cmp #say{display:none}#skill.cmp #pane{max-height:34vh;min-height:64px}#skill.cmp #pane p:last-child{margin:0}#skill.cmp #stage{min-height:250px;background:none;box-shadow:none;border-radius:14px}
+@media (max-height:600px){#skill.cmp{gap:6px}#skill.cmp #stage{min-height:220px}#skill.cmp #pane{font-size:15px;line-height:1.32;padding:7px 12px}#skill.cmp .seg button{min-height:44px}}
 @media (orientation:landscape) and (max-height:520px){#ask{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-content:start}#ask[hidden]{display:none!important}.askn{grid-column:1/-1;margin:0 4px 6px}.pb canvas{width:78px;height:70px}.pb b{font-size:17px}#ask .big{margin:0 0 9px;font-size:17px}
 #skill.cmp{grid-template-columns:1.45fr 1fr}#skill.cmp #pane{max-height:none}#skill.cmp #prev,#skill.cmp #next{display:none}#skill.cmp .seg button{font-size:13px}#skill.cmp #stage{min-height:0}}
-@media (max-width:280px){.pb canvas,.pb svg{display:none}#skill.cmp #pane{max-height:none}#skill.cmp #stage{height:135vw}}
+@media (max-width:280px){.pb canvas,.pb svg{display:none}#skill.cmp #pane{max-height:none}#skill.cmp .view{height:135vw}}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
@@ -143,10 +144,10 @@ header{flex-wrap:wrap}header h1{white-space:normal;overflow-wrap:anywhere}.lvl{g
 <main class="screen" id="page"></main>
 <main class="screen" id="ask" hidden></main>
 <main class="screen" id="skill" hidden>
-  <div id="stage"><canvas id="cv" role="img" aria-label="Animazione dell'esercizio. Tocca il riquadro piccolo per cambiare vista."></canvas></div>
-  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Scorri l'animazione">
+  <div id="stage"><div class="view"><canvas id="cv" role="img" aria-label="Animazione dell'esercizio. Tocca il riquadro piccolo per cambiare vista."></canvas></div>
+    <div class="bar"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Scorri l'animazione">
+      <div class="ctl"><button id="prev" aria-label="Passo indietro"><svg viewBox="0 0 24 24" aria-hidden="true" class=f><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button><button id="play" aria-label="Pausa"></button><button id="next" aria-label="Passo avanti"><svg viewBox="0 0 24 24" aria-hidden="true" class=f><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button><button id="slow" aria-pressed="false">Lento</button><button id="voice" aria-pressed="false">Voce</button></div></div></div>
   <div id="say" aria-live="polite"></div>
-  <div class="ctl"><button id="prev" aria-label="Passo indietro"><svg viewBox="0 0 24 24" aria-hidden="true" class=f><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button><button id="play" aria-label="Pausa"></button><button id="next" aria-label="Passo avanti"><svg viewBox="0 0 24 24" aria-hidden="true" class=f><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button><button id="slow" aria-pressed="false">Lento</button><button id="voice" aria-pressed="false">Voce</button></div>
   <div class="seg" id="seg"></div>
   <div id="pane"></div>
   <div class="act" id="act"></div>
@@ -1893,7 +1894,7 @@ function answer(v){
  quiz=null;save();go('now');
 }
 function setPane(i){pane=i;const k=cur;$('cv').setAttribute('aria-label','Animazione dell’esercizio. Tocca il riquadro piccolo per cambiare vista.');[...$('seg').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
- $('pane').innerHTML=[`<ol>${k.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${doveHtml(k.id)}`,`${probs(k.id).length?'<button class="why" id="why">Cosa è andato storto?<span>✗ e ✓ a confronto ›</span></button>':''}<p>${k.err}</p>`,`<p>${k.ok}</p>`,`<div class="vid">${k.v?YT(k.v):''}<a href="https://www.youtube.com/results?search_query=${encodeURIComponent((ski()?'sci ':'snowboard ')+k.n+' tutorial')}" target="_blank" rel="noopener">${k.v?'Cerca altri':'Cerca video su YouTube'}</a></div><p class="note" style="margin:4px 0 0">${k.v?'':'Qui basta l’animazione. '}Per i video serve rete.</p>`][i];if($('why'))$('why').onclick=()=>ask(k.id);$('pane').scrollTop=0;more()}
+ $('pane').innerHTML=[`<ol>${k.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${doveHtml(k.id)}`,`${probs(k.id).length?'<button class="why" id="why">Cosa è andato storto?<span>✗ e ✓ a confronto ›</span></button>':''}<p>${k.err}</p>`,`<p>${k.ok}</p>`,`<div class="vid">${k.v?YT(k.v):''}<a href="https://www.youtube.com/results?search_query=${encodeURIComponent((ski()?'sci ':'snowboard ')+k.n+' tutorial')}" target="_blank" rel="noopener">${k.v?'Cerca altri':'Cerca video su YouTube'}</a></div><p class="note" style="margin:4px 0 0">${k.v?'':'Qui basta l’animazione. '}Per i video serve rete.</p>`][i];if($('why'))$('why').onclick=()=>ask(k.id);$('pane').scrollTop=0;more();requestAnimationFrame(()=>{render();more()})}
 function more(){const p=$('pane');p.classList.remove('more');p.classList.toggle('more',p.scrollHeight-p.clientHeight-p.scrollTop>6)}
 $('pane').onscroll=more;
 let opened=0,touched=0;
