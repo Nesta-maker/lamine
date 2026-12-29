@@ -31,7 +31,7 @@ a{color:var(--toe)}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 svg.f{fill:currentColor;stroke-width:1.5}
 [hidden]{display:none!important}
-#app{display:flex;flex-direction:column;height:100%;height:100dvh;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#app{position:fixed;top:0;left:0;right:0;display:flex;flex-direction:column;height:100%;height:var(--h,100%);max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 header{display:flex;align-items:center;gap:10px;padding:8px 12px 6px;min-height:56px}
 header h1{font-size:26px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header button{min-height:44px}
@@ -144,6 +144,7 @@ textarea{display:block;width:100%;font:600 16px/1.45 ui-monospace,Menlo,Consolas
 #skill.cmp{grid-template-columns:1.45fr 1fr}#skill.cmp #pane{max-height:none}#skill.cmp #prev,#skill.cmp #next{display:none}#skill.cmp .seg button{font-size:13px}#skill.cmp #stage{min-height:0}}
 @media (max-width:280px){.pb canvas,.pb svg{display:none}#skill.cmp #pane{max-height:none}#skill.cmp .view{height:135vw}}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
+@media (orientation:portrait) and (min-width:281px){#stage{max-height:52vh;max-height:52dvh;max-height:calc(var(--h,100vh)*.52)}}
 </style>
 </head>
 <body>
@@ -2211,6 +2212,8 @@ $('voice').onclick=()=>{if(voice)return voiceOff();if(!('speechSynthesis'in wind
  voice=true;heard=false;spoken='';speaking=0;$('voice').setAttribute('aria-pressed',true);render();talk(cmp?cmp.q+'. '+cmp.why+' '+cmp.fix:$('say').textContent);voiceCheck()};
 const turn=()=>{if(!hit||cmp)return;swap=!swap;vbk='';render()};$('vista').onclick=turn;
 $('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(cmp){if(quick())return;return cmp.mode(prMode?0:prHit&&(prHit.st?y>prHit.h:x>prHit.w)?2:1)}if(hit&&x>=hit[0]&&x<=hit[0]+hit[2]&&y>=hit[1]&&y<=hit[1]+hit[2])turn()};
+function fitH(){const v=window.visualViewport;if(v&&v.scale>1.01)return;const h=Math.min(innerHeight||1e5,v?v.height:1e5,document.documentElement.clientHeight||1e5);if(h>200&&h<1e5)document.documentElement.style.setProperty('--h',Math.floor(h)+'px')}
+fitH();addEventListener('resize',fitH);addEventListener('pageshow',fitH);addEventListener('load',fitH);if(window.visualViewport)visualViewport.addEventListener('resize',fitH);setTimeout(fitH,500);
 addEventListener('resize',()=>{palette();render();thumbs();if(!$('skill').hidden)more()});
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{palette();render();thumbs()});
 function renderSkiView(){
