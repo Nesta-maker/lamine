@@ -128,6 +128,14 @@ header{flex-wrap:wrap}header h1{white-space:normal;overflow-wrap:anywhere}.lvl{g
 .pb canvas{width:96px;height:84px;flex:none;border-radius:10px;background:var(--snow)}.pb span{flex:1;min-width:0}.pb b{display:block;font-size:19px;line-height:1.2}.pb small{display:block;font-weight:400;font-size:15px;line-height:1.3;color:var(--mute);margin-top:3px}.pb svg{color:var(--go)}
 #pane .why{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;width:100%;margin:0 0 7px;padding:4px 12px;min-height:46px;border-color:var(--go);border-width:1.5px;text-align:left}#pane .why span{font-weight:400;font-size:14px;color:var(--mute)}
 #pane .tip{border-left:4px solid var(--ok);padding-left:9px}
+#vista{position:absolute;left:0;top:0;width:116px;height:30px;min-height:0;padding:0 8px 0 6px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;line-height:1;white-space:nowrap;border-radius:15px;border:1.5px solid var(--ink);background:var(--panel);z-index:1}#vista svg{width:16px;height:16px}#vista::after{content:'';position:absolute;inset:-8px -4px}
+.undo{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:6px 6px 6px 14px;border-radius:14px;background:var(--panel);border:1.5px solid var(--ok)}.undo span{flex:1;min-width:0;line-height:1.25}.undo button{border-width:1.5px;border-color:var(--ink)}
+.look{display:flex;gap:9px;align-items:center;margin:4px 2px 10px;color:var(--mute);font-weight:600;font-size:16px;line-height:1.3}
+.pre{display:flex;gap:8px;align-items:center;flex:1 1 0;min-width:0;margin:0;font-size:15px;line-height:1.2}.pre svg{color:var(--mute)}.act .pre+button{flex:0 0 auto}
+#icard{position:relative}#icard h3{padding-right:36px}.x{position:absolute;right:4px;top:4px;width:46px;min-height:46px;padding:0;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--mute)}
+#toast{position:fixed;z-index:9;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 56px);max-width:536px;margin:0 auto;padding:12px 52px 12px 16px;border-radius:14px;background:var(--night);color:#fff;border:1.5px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:16px;line-height:1.35}#toast .x{color:#fff}
+textarea{display:block;width:100%;font:600 16px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1.5px solid var(--edge);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere;touch-action:auto}textarea:focus-visible{outline:3px solid var(--toe);outline-offset:1px}
+.two{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.two button{flex:1 1 120px}.msg:empty{display:none}.msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--bg);border-left:4px solid var(--edge)}.msg.no{border-color:#c4132f}.msg.si{border-color:var(--ok)}.msg p{margin:0 0 6px}details h4{font-size:17px;margin:14px 0 4px}
 .hero p.rem{margin-top:8px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff}
 .skip{width:100%;background:none;border-color:transparent;color:var(--mute);min-height:44px;margin:-2px 0 6px;text-decoration:underline;text-underline-offset:3px}
 #skill.cmp #say{display:none}#skill.cmp #pane{max-height:34vh;min-height:64px}#skill.cmp #pane p:last-child{margin:0}#skill.cmp #stage{min-height:250px;background:none;box-shadow:none;border-radius:14px}
@@ -144,7 +152,7 @@ header{flex-wrap:wrap}header h1{white-space:normal;overflow-wrap:anywhere}.lvl{g
 <main class="screen" id="page"></main>
 <main class="screen" id="ask" hidden></main>
 <main class="screen" id="skill" hidden>
-  <div id="stage"><div class="view"><canvas id="cv" role="img" aria-label="Animazione dell'esercizio. Tocca il riquadro piccolo per cambiare vista."></canvas></div>
+  <div id="stage"><div class="view"><canvas id="cv" role="img" aria-label="Animazione dell'esercizio."></canvas><button id="vista" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0114-3l2 2M20 3v5h-5M20 15a8 8 0 01-14 3l-2-2M4 21v-5h5"/></svg>Cambia vista</button></div>
     <div class="bar"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Scorri l'animazione">
       <div class="ctl"><button id="prev" aria-label="Passo indietro"><svg viewBox="0 0 24 24" aria-hidden="true" class=f><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button><button id="play" aria-label="Pausa"></button><button id="next" aria-label="Passo avanti"><svg viewBox="0 0 24 24" aria-hidden="true" class=f><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button><button id="slow" aria-pressed="false">Lento</button><button id="voice" aria-pressed="false">Voce</button></div></div></div>
   <div id="say" aria-live="polite"></div>
@@ -153,6 +161,7 @@ header{flex-wrap:wrap}header h1{white-space:normal;overflow-wrap:anywhere}.lvl{g
   <div class="act" id="act"></div>
 </main>
 <nav id="tabs"><button data-tab="now"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M3 20l6-11 4 7 3-4 5 8z"/></svg>Adesso</button><button data-tab="path"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 21h7a3.5 3.5 0 000-7H8a3.5 3.5 0 010-7h4M16 14V3l5 2.7L16 8.5"/></svg>Percorso</button><button data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01"/></svg>Aiuto</button></nav>
+<div id="toast" role="alert" hidden></div>
 </div>
 <script>
 const Y='https://www.youtube.com/watch?v=';
@@ -217,25 +226,25 @@ KS('sci-attacco',0,'Mettere e togliere gli sci',['sci-posizione'],['Sci di trave
 KS('sci-cadere',0,'Cadere e rialzarsi',['sci-attacco'],['Lasciati andare di lato, verso monte, mani avanti','Da fermo: guarda a monte, poi sci di traverso, sotto di te a valle','Spingi su. Se non riesci, sgancia uno sci'],'Alzarsi con gli sci puntati a valle: ripartono.','Ti rialzi 3 volte senza aiuto.'),
 KS('sci-camminare',1,'Camminare e girarsi',['sci-attacco'],['Passi piccoli, scivolando, coi bastoncini','Per girarti: piccoli passi a ventaglio','Non incrociare le code'],'Sollevare gli sci come camminando a piedi.','Fai un giro completo sul posto.'),
 KS('sci-salita',1,'Salire a scaletta e a spina',['sci-camminare'],['Scaletta: sci di traverso, passi di lato a monte','Spina: punte aperte, pesta sulle lamine interne','Passi piccoli'],'Sci piatti: scivolano via.','Sali 10 metri senza scivolare.'),
-KS('sci-scivolare',1,'Prima scivolata',['sci-salita','sci-cadere'],['Pendio minimo, con un piano in fondo','Sci paralleli, posizione base','Lasciati andare fino a fermarti in piano'],'Peso indietro: gli sci scappano.','Scivoli dritto 3 volte senza cadere.'),
+KS('sci-scivolare',1,'Prima scivolata',['sci-salita','sci-cadere'],['Pendio minimo, con un piano in fondo','Sci paralleli, posizione base','Lasciati andare fino a fermarti in piano'],'Peso indietro: gli sci scappano.','Scivoli dritto 3 volte senza cadere.','yWYPKWHmhAM'),
 KS('sci-spazza',2,'Frenare a spazzaneve',['sci-scivolare'],['Spingi i talloni in fuori: punte vicine, mai sovrapposte','Ginocchia morbide, peso uguale sui due sci','V più larga = freni di più'],'Punte incrociate.','Ti fermi dove decidi tu.','FvLQVECmoJw'),
-KS('sci-tappeto',2,'Tappeto',['sci-spazza'],['Sci paralleli, punte avanti','Stai fermo: ti porta lui','In cima scivola avanti e libera l’uscita'],'Camminare sul tappeto.','Sali e scendi senza fermare il tappeto.'),
+KS('sci-tappeto',2,'Tappeto',['sci-spazza'],['Sci paralleli, punte avanti','Stai fermo: ti porta lui','In cima scivola avanti e libera l’uscita'],'Camminare sul tappeto.','Sali e scendi senza fermare il tappeto.','GR0AEr5osD4'),
 KS('sci-curve-spazza',2,'Curve a spazzaneve',['sci-spazza'],['Tieni la V e guarda dove vuoi andare','Premi sullo sci esterno: per girare a sinistra, sul destro','Esci piano dalla curva e cambia lato'],'Buttare il busto dentro la curva.','4 curve di fila, controllando la velocità.','KgY0DGoSu6o'),
 KS('sci-skilift',2,'Skilift',['sci-curve-spazza'],['Bastoncini in una mano, mai col laccio al polso','Piattello tra le gambe, dietro le cosce: non sederti','Sci paralleli nella traccia; in cima spostati subito'],'Sedersi sul piattello. Se cadi, lascialo e togliti subito dalla traccia.','Arrivi in cima due volte di fila.'),
-KS('sci-seggiovia',2,'Seggiovia',['sci-curve-spazza'],['Bastoncini in una mano, mai col laccio al polso','Siediti quando la sedia tocca le gambe, abbassa la barra','In arrivo: su la barra, punte su, alzati e scivola via'],'Alzarsi tardi e restare sulla sedia.','Scendi in piedi. Segui sempre le regole dell’impianto.'),
-KS('sci-diagonale',3,'Diagonale',['sci-curve-spazza'],['Attraversa la pista con sci paralleli','Più peso sullo sci a valle','Busto un filo verso valle, lamine a monte'],'Appoggiarsi col corpo verso monte.','Attraversi da un lato all’altro a sci paralleli.'),
+KS('sci-seggiovia',2,'Seggiovia',['sci-curve-spazza'],['Bastoncini in una mano, mai col laccio al polso','Siediti quando la sedia tocca le gambe, abbassa la barra','In arrivo: su la barra, punte su, alzati e scivola via'],'Alzarsi tardi e restare sulla sedia.','Scendi in piedi. Segui sempre le regole dell’impianto.','yjpb5BT6pBc'),
+KS('sci-diagonale',3,'Diagonale',['sci-curve-spazza'],['Attraversa la pista con sci paralleli','Più peso sullo sci a valle','Busto un filo verso valle, lamine a monte'],'Appoggiarsi col corpo verso monte.','Attraversi da un lato all’altro a sci paralleli.','0Ca14XAIzoc'),
 KS('sci-derapata',3,'Derapata laterale',['sci-diagonale'],['Fermo di traverso, sulle lamine','Ginocchia un poco verso valle: sci più piatti, scivoli','Ginocchia verso monte: ti fermi'],'Appiattire di colpo.','Scivoli 5 metri e ti fermi quando vuoi.'),
 KS('sci-cristiania',3,'Curva semi-parallela',['sci-derapata'],['Inizia la curva a spazzaneve','Peso sullo sci esterno, alleggerisci quello interno','Avvicina lo sci interno e finisci parallelo'],'Sci interno che resta in lamina e blocca.','Finisci le curve parallele da entrambi i lati.','VB3Nbyyi1yg'),
 KS('sci-parallelo',4,'Curve parallele',['sci-cristiania'],['Sci paralleli per tutta la curva','Distenditi per cambiare lamina, poi piegati in curva','Busto verso valle, premi sullo sci esterno'],'Girare con le spalle.','6 curve parallele di fila su blu.','BXXITFujhkc'),
-KS('sci-stop',4,'Frenata a sci paralleli',['sci-parallelo'],['Vai dritto, poco veloce','Gira insieme i due sci di traverso','Lamine a monte, busto verso valle'],'Girare solo col busto.','Ti fermi in pochi metri, da entrambi i lati.'),
-KS('sci-bastone',4,'Appoggio del bastoncino',['sci-parallelo'],['Tocca la neve prima di girare','Bastoncino interno alla curva che arriva','Solo un tocco: le mani restano avanti'],'Portare il braccio indietro dopo il tocco.','Il ritmo tocco-curva viene da solo.'),
-KS('sci-corte',4,'Curve corte',['sci-bastone','sci-stop'],['Busto fermo verso valle','Gambe che girano rapide sotto di te','Un tocco a ogni curva'],'Il busto che segue gli sci.','10 curve regolari in un corridoio.'),
-KS('sci-carving',4,'Carving',['sci-parallelo'],['Pista larga, facile e vuota; guarda a monte prima','Inclina gambe e fianchi: lo sci sciancrato gira da solo','Due righe pulite; troppo veloce, torna a derapare'],'Ruotare gli sci coi talloni.','Lasci due righe sottili nella neve.'),
-KS('sci-gobbe',4,'Gobbe',['sci-corte'],['Parti da gobbe basse e rade','Gambe come ammortizzatori: piegale sulla gobba','Gira sopra, sguardo due gobbe avanti'],'Gambe rigide e peso indietro.','Scendi 5 gobbe di fila senza fermarti.'),
+KS('sci-stop',4,'Frenata a sci paralleli',['sci-parallelo'],['Vai dritto, poco veloce','Gira insieme i due sci di traverso','Lamine a monte, busto verso valle'],'Girare solo col busto.','Ti fermi in pochi metri, da entrambi i lati.','C2Ts5BS3VX4'),
+KS('sci-bastone',4,'Appoggio del bastoncino',['sci-parallelo'],['Tocca la neve prima di girare','Bastoncino interno alla curva che arriva','Solo un tocco: le mani restano avanti'],'Portare il braccio indietro dopo il tocco.','Il ritmo tocco-curva viene da solo.','qzDMHfZclg8'),
+KS('sci-corte',4,'Curve corte',['sci-bastone','sci-stop'],['Busto fermo verso valle','Gambe che girano rapide sotto di te','Un tocco a ogni curva'],'Il busto che segue gli sci.','10 curve regolari in un corridoio.','hSKiVO01Kb4'),
+KS('sci-carving',4,'Carving',['sci-parallelo'],['Pista larga, facile e vuota; guarda a monte prima','Inclina gambe e fianchi: lo sci sciancrato gira da solo','Due righe pulite; troppo veloce, torna a derapare'],'Ruotare gli sci coi talloni.','Lasci due righe sottili nella neve.','_qWwclkSwns'),
+KS('sci-gobbe',4,'Gobbe',['sci-corte'],['Parti da gobbe basse e rade','Gambe come ammortizzatori: piegale sulla gobba','Gira sopra, sguardo due gobbe avanti'],'Gambe rigide e peso indietro.','Scendi 5 gobbe di fila senza fermarti.','tQDkwbXlilQ'),
 KS('sci-fresca',4,'Neve fresca',['sci-corte'],['Sci un poco più vicini, peso sui due','Velocità costante, curve rotonde','Molleggia: affonda e risali'],'Sedersi indietro.','Galleggi senza affondare le punte.'),
 KS('sci-salto',5,'Primo salto',['sci-corte'],['Casco; salto piccolo, atterraggio libero e controllato','Arriva dritto, distendi sul bordo','Atterra sui due sci, gambe morbide'],'Restare indietro allo stacco.','3 atterraggi puliti di fila.'),
-KS('sci-indietro',5,'Sciare all’indietro',['sci-parallelo'],['Pendio dolcissimo e vuoto','Spazzaneve al contrario: code vicine, punte aperte','Guarda sopra la spalla'],'Guardare le punte.','Fai 3 curve all’indietro controllando chi c’è.'),
-KS('sci-180',5,'180',['sci-salto','sci-indietro'],['Prova da fermo, poi su un dosso minimo','Gira prima testa e spalle','Atterra all’indietro, gambe morbide'],'Partire senza guardare l’atterraggio.','3 atterraggi su 5.'),
+KS('sci-indietro',5,'Sciare all’indietro',['sci-parallelo'],['Pendio dolcissimo e vuoto','Spazzaneve al contrario: code vicine, punte aperte','Guarda sopra la spalla'],'Guardare le punte.','Fai 3 curve all’indietro controllando chi c’è.','tHantorlJAA'),
+KS('sci-180',5,'180',['sci-salto','sci-indietro'],['Prova da fermo, poi su un dosso minimo','Gira prima testa e spalle','Atterra all’indietro, gambe morbide'],'Partire senza guardare l’atterraggio.','3 atterraggi su 5.','kcQRL_vVer0'),
 KS('sci-box',5,'Primo box',['sci-salto'],['Solo in snowpark, box basso e largo','Arriva dritto, sci piatti e paralleli','Guarda la fine del box'],'Mettere le lamine sul box.','Lo percorri tutto 3 volte.')];
 const FIX_SKI=[
 ['Le punte si incrociano','V meno stretta davanti: spingi i talloni in fuori, non le punte in dentro.','sci-spazza',0],
@@ -269,6 +278,7 @@ function skChan(i){const c=sc.skc||(sc.skc=[]);if(c[i])return c[i];const k=sc.ta
 function skBump(q,a,b,c,d){return S01(a,b,q)-S01(c,d,q)}
 function skPos(q,i){const rd=sc.path?sc.r[0]:sc.r[i],k=rd.k,a=kin(rd,clamp(q,k[0][0],k[k.length-1][0]));if(q>k[k.length-1][0]&&!sc.path)a.vx=a.vy=0;return a}
 function skState(q){
+ if(sc.from)return skDress(...v2State(q),q,0);
  if(sc.tr)return skDress(...trState(q),q,0);
  const n=skTake(q),c=skChan(n),T=c.T,s={t:q,take:n};let i=0;while(i<T.length-2&&q>T[i+1])i++;
  const h=(T[i+1]-T[i])||1,u=clamp((q-T[i])/h,0,1);c.n.forEach(k=>{const[V,m]=c[k];s[k]=V.length>1?herm(V[i],V[i+1],m[i],m[i+1],h,u):V[0]});
@@ -387,9 +397,9 @@ function skSpray(g,C,B){ // neve che parte dallo sci che striscia, dal lato vers
 function skArrow(g,x,y,c){const a=[[x,y-34],[x,y]],h=[[x-13,y-14],[x,y+1],[x+13,y-14]];line(g,a,pal.panel,16);line(g,h,pal.panel,16);line(g,a,c,8.5);line(g,h,c,8.5)}
 // ---- terreno
 function skSnow(g,C,s,w,h){ // w,h: mezza larghezza e altezza visibili nelle unità del disegno
- const o=C.P([s.cu,s.cv,s.ch||0]),Df=C.far;
+ const ter=C.fg?0:sc.ter,Z=C.fg?sc.ter(s.v):0,o=C.P([s.cu,s.cv,C.fg?Z:s.ch||0]),Df=C.far; // fg: visto di fronte il profilo non si legge, la neve è un piano sotto di te
  if(C.plan){g.fillStyle=pal.snow;g.fillRect(o[0]-w*2,o[1]-h*2,w*4,h*4)}
- else if(sc.ter){ // profilo: strisce chiare e scure secondo la pendenza
+ else if(ter){ // profilo: strisce chiare e scure secondo la pendenza
   const dir=C.sa<0?1:-1,a=s.cv-w*1.15,n=Math.ceil(w*2.3/20),far=s.cu*C.sa-Df,U=(d,v)=>{const x=(d-v*C.ca)/(C.sa||1e-6);return x},A=[],E=[];
   for(let i=0;i<=n;i++){const v=a+i*20,hh=sc.ter(v);A.push(C.P([s.cu+dir*Df,v,hh]));E.push(C.P([s.cu-dir*900,v,hh]))}
   const gr=g.createLinearGradient(0,o[1]-90,0,o[1]+170);gr.addColorStop(0,fig.far);gr.addColorStop(.4,fig.ground);gr.addColorStop(1,fig.dark?'#1b3558':'#e4eef9');g.fillStyle=gr;g.beginPath();A.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineTo(A[n][0],o[1]+1400);g.lineTo(A[0][0],o[1]+1400);g.closePath();g.fill();
@@ -399,14 +409,14 @@ function skSnow(g,C,s,w,h){ // w,h: mezza larghezza e altezza visibili nelle uni
  // segni della battitura: V che puntano a valle, fermi sulla neve
  g.strokeStyle=C.plan?(fig.dark?'#2d4c78':'#d3e0ef'):fig.track;g.globalAlpha=C.plan?1:.7;g.lineWidth=C.plan?4:3.4;g.lineCap='butt';g.lineJoin='bevel';g.beginPath();
  const cu=74,cv=96,ru=C.plan?w*1.1:Math.min(560,w*(Math.abs(C.ca))+Df),rv=C.plan?h*1.2:Math.min(620,w*Math.abs(C.sa)+Df),i0=Math.floor((s.cu-ru)/cu),i1=Math.ceil((s.cu+ru)/cu),j0=Math.floor((s.cv-rv)/cv),j1=Math.ceil((s.cv+rv)/cv);
- for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if((i*7+j*3&3)!==0&&!C.plan&&(i+j&1))continue;const u=i*cu+(j&1)*37,v=j*cv;if(!C.plan&&(u-s.cu)*C.sa+(v-s.cv)*C.ca<-Df+14)continue;const h0=sc.ter?sc.ter(v):0,q=sc.flat?[C.P([u,v-13,h0]),C.P([u,v+13,h0])]:[C.P([u-9,v,h0]),C.P([u,v+9,h0]),C.P([u+9,v,h0])];if(Math.abs(q[0][0]-o[0])>w*1.2||Math.abs(q[0][1]-o[1])>h+60)continue;q.forEach((p,n)=>n?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))}
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if((i*7+j*3&3)!==0&&!C.plan&&(i+j&1))continue;const u=i*cu+(j&1)*37,v=j*cv;if(!C.plan&&(u-s.cu)*C.sa+(v-s.cv)*C.ca<-Df+14)continue;const h0=ter?ter(v):Z,q=sc.flat?[C.P([u,v-13,h0]),C.P([u,v+13,h0])]:[C.P([u-9,v,h0]),C.P([u,v+9,h0]),C.P([u+9,v,h0])];if(Math.abs(q[0][0]-o[0])>w*1.2||Math.abs(q[0][1]-o[1])>h+60)continue;q.forEach((p,n)=>n?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))}
  g.stroke();g.globalAlpha=1;
  // pini ai bordi: passano davvero mentre scendi
  if(!C.plan&&!sc.ter&&!C.small){const Q=layer('pn',150,190,q=>pine(q,68,128,2.6)),tr=[];for(let j=Math.floor((s.cv-520)/170);j<=(s.cv+420)/170;j++)[-1,1].forEach(k=>{const r=((j*37+k*11)%17+17)%17/17,u=300+k*(330+r*170),v=j*170+r*90,d=(u-s.cu)*C.sa+(v-s.cv)*C.ca,x=C.P([u,v,0]);if(d<-Df+20||d>130||Math.abs(x[0]-o[0])<215||Math.abs(x[0]-o[0])>w*1.3||x[1]-o[1]>h+190||x[1]-o[1]<-h-40)return;tr.push([d,x,.62+.0009*(d+Df)])});
   tr.sort((a,b)=>a[0]-b[0]).forEach(([d,x,k])=>{const q=k*1.35;g.drawImage(Q,x[0]-68*q,x[1]-150*q,150*q,190*q)})}}
 // ---- composizione
 function skFrame(g,x,y,W,H,c,s,small){ // una vista: c = {az,el,z,y}
- const sz=Math.min(W,H),plan=c.top,C=plan?skPlan():skCam((c.follow?90-s.h+(c.follow===1?0:c.follow)*Math.cos(s.h*D2R):0)+(c.follow?0:c.az===undefined?s.caz:c.az),c.el===undefined?s.cel:c.el,sc.slope);C.small=small;C.far=c.far||(sc.ter?210:330);
+ const sz=Math.min(W,H),plan=c.top,C=plan?skPlan():skCam((c.follow?90-s.h+(c.follow===1?0:c.follow)*Math.cos(s.h*D2R):0)+(c.follow?0:c.az===undefined?s.caz:c.az),c.el===undefined?s.cel:c.el,sc.slope);C.small=small;C.fg=!plan&&c.fg&&!!sc.ter;C.far=c.far||(sc.ter?210:330);
  const z=sz/600*(c.z||1.32)*(small?1:s.cz),ax=x+W*(c.x===undefined?.5:c.x),ay=y+H*(c.y||.8)+(H-sz)*(plan?0:.06),B=skBody(s),mir=sc.sb&&goofy();
  s.cu=s.u;s.cv=s.v;if(sc.cen){sc.cen(s,B);if(sc.pr&&!sc.free){const m=W*.17/z,n=H/z/Math.max(.35,C.se),x=(B.pel[0]-s.cu)*C.ca-(B.pel[1]-s.cv)*C.sa,e=x-clamp(x,-m,m);s.cu+=C.ca*e;s.cv-=C.sa*e;s.cv=clamp(s.cv,s.v-n*.12*(plan?2:1),s.v+n*.5)}}else if(sc.pr){const k=sc.sb?.62*Math.max(s.sit,s.kn,s.P?clamp((Math.hypot(B.pel[0]-s.u,B.pel[1]-s.v)-45)/40,0,1):0):.5*clamp((s.cr-1)/1.2,0,1);s.cu+=(B.pel[0]-s.u)*k;s.cv+=(B.pel[1]-s.v)*k}s.ch=sc.camh?sc.camh(s):sc.ter?sc.ter(s.v)*.8:0;if(plan){s.ch=0}else if(!sc.ter&&s.z>40)s.ch=(s.z-40)*.7;
  g.save();g.beginPath();g.rect(x,y,W,H);if(small)g.clip();
@@ -446,7 +456,8 @@ function skGauge(g,x,y,w,h,s,order,size){
  g.fillStyle=fg;g.textBaseline='middle';g.textAlign='center';const wd=(i,W_)=>{const nm=n[i];for(const v of[[(sb?'peso ':'preme ')+nm,size],[nm,size],[sb?nm:nm.slice(0,3),sb?size*.86:size],[sb?nm:nm.slice(0,3),size*(sb?.76:.85)]]){if(v[0].length>nm.length&&(i?s.L:-s.L)<.24)continue;g.font=`700 ${v[1]}px Barlow,system-ui,sans-serif`;if(g.measureText(v[0]).width<W_-size*.7)return v[0]}return''};
  [[first,X,q],[1-first,X+q,w-q]].forEach(([i,b,W_])=>{const l=wd(i,W_);if(l)g.fillText(l,b+W_/2+(b===X?1:-1)*size*.08,y+size*.06)});g.textBaseline='alphabetic';g.restore()}
 function skSign(g,V,W,H,d,s,left){ // dov'è valle, dove si va
- if(V.C.plan||sc.nosign)return;const a=(sc.sb&&goofy()?-1:1)*V.C.sa,f=13.5*d,lab=sc.flat?'avanti':'valle',ar=sc.flat?(a<0?3:4):Math.abs(a)<.5?2:a<0?3:4;if(sc.flat&&(Math.abs(a)<.5||t>(sc.flatTo||1e3)))return;pill(g,lab,ar===3?W-10*d:ar===4?10*d+(left||0):W-10*d,H-17*d,f,{al:ar===3||ar===2?'right':'left',arrow:ar})}
+ if(V.C.plan||sc.nosign)return;const a=(sc.sb&&goofy()?-1:1)*V.C.sa,f=13.5*d,lab=sc.flat?'avanti':'valle',ar=sc.flat?(a<0?3:4):Math.abs(a)<.5?(V.C.ca<0?1:2):a<0?3:4;if(sc.flat&&(Math.abs(a)<.5||t>(sc.flatTo||1e3)))return;pill(g,lab,ar===3?W-10*d:ar===4?10*d+(left||0):W-10*d,H-17*d,f,{al:ar===4?'left':'right',arrow:ar})}
+function skOrd(c,s){const S_=Math.sin(s.h*D2R),K_=Math.cos(s.h*D2R),x=sc.sb?-(goofy()?-1:1)*(K_*c.ca-S_*c.sa):S_*c.ca+K_*c.sa;return Math.abs(x)<.15?-1:x>0?-1:1}
 function renderSki(g,W,H,d){
  const s=skState(t),m=8*d,sz=Math.min(W,H);let text='',bad=0;for(const f of sc.k)if(f.say&&f.t-lead()<=t){text=f.say;bad=f.bad||0}
  if(sc.inset===null)swap=false;
@@ -457,7 +468,7 @@ function renderSki(g,W,H,d){
  const wide=W/H,shift=x=>ins&&!map&&!swap&&wide<1.75?Object.assign({},x,{x:(x.x===undefined?.5:x.x)-n/W*.3}):x;
  if(map!==swap&&map)skMap(g,W,H,d,s);
  else if(map)V=skFrame(g,0,0,W,H,Object.assign({x:.56,y:.8,z:1.32},ins),s);
- else V=skFrame(g,0,0,W,H,swap?{top:1,z:1.3,y:.52,x:.56}:shift(main),s);
+ else V=skFrame(g,0,0,W,H,swap?(!ins||ins.top?{top:1,z:1.3,y:.52,x:.56}:Object.assign({},ins,{x:.56,z:ins.zb||main.z||1.32,y:main.y||.8})):shift(main),s);
  const big=V&&V.C;if(V&&sc.notes&&!swap)sc.notes(g,V,d,W,H,n);
  if(map&&!swap)L.lab.forEach(l=>pill(g,l[0],l[1],l[2],14*d,{arrow:l[3]}));else if(V)skSign(g,V,W,H,d,s,swap?n+8*d:0);
  let C2=big;
@@ -466,13 +477,13 @@ function renderSki(g,W,H,d){
   else{const c=swap?Object.assign({},main,{x:.5,y:.84,z:1.5}):ins;C2=skFrame(g,x,y,n,n,c.top?Object.assign({},c,{z:(c.z||1.6)*1.14,y:.45-.05*Math.sin(s.h*D2R)+(c.dy||0)}):Object.assign({z:1.5},c,swap?{y:.84}:{y:.72,z:(c.z||1.5)*.98}),s,1).C}
   g.restore();rrp(g,x,y,n,n,R);g.strokeStyle=pal.panel;g.lineWidth=3*d;g.stroke()}
  // legenda del peso
- const cam=big||C2,ls=Math.sin(s.h*D2R),lc=-Math.cos(s.h*D2R),ord=c=>{const x=sc.sb?-(goofy()?-1:1)*(Math.cos(s.h*D2R)*c.ca-Math.sin(s.h*D2R)*c.sa):ls*c.ca-lc*c.sa;return Math.abs(x)<.15?-1:x>0?-1:1};
+ const cam=big||C2,ord=c=>skOrd(c,s);
  if(sc.nogauge);else if(box&&!swap)skGauge(g,box[0]+n/2,box[1]+n-13*d,n-12*d,17*d,s,ord(C2),clamp(n/8.6,10*d,12.5*d));
  else if(box){const w=Math.min(170*d,W*.5);skGauge(g,box?Math.min(W-w/2-m,W*.62):m+w/2,m+11*d,w,21*d,s,ord(cam),13.5*d)}
  if(bad){const c=box&&!swap?Math.min(W*.5,(W-n)/2):W/2;pill(g,bad>0?'✗ errore':'✓ così',box&&!swap?m:W-m,box&&!swap?m+13*d:m+42*d,16*d,{al:box&&!swap?'left':'right',bg:bad>0?'#c4132f':pal.ok||'#0f7a55',fg:'#fff'})}
  // stacco tra due prove
  for(let i=1;i<sc.takes.length;i++){const a=1-Math.abs(t-sc.takes[i][0].t)/.32;if(a>0){g.globalAlpha=Math.min(1,a*1.25);g.fillStyle=pal.snow;g.fillRect(0,0,W,H);g.globalAlpha=1}}
- return{text,hit:box?[box[0],box[1],n]:null}}
+ return{text,hit:box?[box[0],box[1],n]:null,btn:map&&!swap?L.btn:null}}
 /*SCENE*/
 // ---- aiuti per le scene
 function skAt(B,X,F,H){return B.W(X,F,H)}
@@ -561,10 +572,10 @@ SK('sci-skilift',17,[
  under(g,C){const T=(u,v)=>C.P([300+u,v,sc.ter(v)+1]);[-15,15].forEach(u=>{const p=[];for(let v=-560;v<=340;v+=30)p.push(T(u,v));line(g,p,fig.track,13*Math.max(.5,C.se))})}});
 SK('sci-seggiovia',19,[
  {t:0,say:'Bastoncini in una mano, mai col laccio al polso. Guarda arrivare la sedia.',y:0,caz:-64,cel:11,cr:.26,lf:16},{t:4.2,say:'Tocca le gambe: siediti e abbassa la barra.',y:0,stop:1},{t:5.2,y:40,cr:1.42,pf:-46,lf:4},{t:7.6,say:'Sci fermi, schiena appoggiata.',y:220,z:52},{t:10.4,z:60},{t:11.4,say:'Vicino all’arrivo: su la barra, punte su.',y:640,z:44,pl:0,pr:0},{t:12.4,pl:9,pr:9,z:22},{t:13.6,say:'Sci a terra: alzati e scivola via.',y:850,z:3,pl:7,pr:7,cr:1.42,pf:-46,lf:8},{t:14,z:0,pl:0,pr:0},{t:15,y:985,cr:.5,pf:-6,lf:30,z:0},{t:16.4,say:'Libera subito la zona d’arrivo.',y:1200},{t:19,y:1470,cr:.38}],
- {ter:v=>-150*skBump(v,30,300,560,790)-110*S01(930,1500,v),cam:{z:1.12,y:.8},inset:null,nosign:1,
+ {ter:v=>-150*skBump(v,30,300,560,790)-110*S01(930,1500,v),cam:{z:1.12,y:.8},inset:{az:-20,el:16,z:1.36,zb:1.16,fg:1},nosign:1,nogauge:1,
  fix(s,q){s.one=2;const c=skBump(q,4.4,5.2,13.6,14.6);s.gh=q<14?0:s.gh;s.gp=q<14?0:s.gp;s.seat=c>.5;s.lk=-120*skBump(q,2,2.7,3.9,4.6);s.tw=-24*skBump(q,2,2.7,3.9,4.6);s.hd=[[26,2,112,c*.9],[-34,14,96,.85]];s.notrack=q<14;s.noShadow=q>5.4&&q<13;s.cu=300},
  camh:s=>s.gh+s.z*.75,
- mid(g,C,B,ph){const s=B.s,q=s.t,i=S01(1.6,4.3,q),o=q>14?q-14:0,P0=skState(Math.min(q,14)),y=P0.v+mixN(-330,0,i)+(o?o*48:0),z=(q<14?s.z:0)+mixN(26,0,i)+o*o*26,W=(u,F,H)=>C.P([300+u,y+F,z+H]);if(o>3.4||C.plan)return;
+ mid(g,C,B,ph){const s=B.s,q=s.t,i=S01(1.6,4.3,q),o=q>14?q-14:0,P0=skState(Math.min(q,14)),y=P0.v+mixN(-330,0,i)+(o?o*48:0),z=(q<14?s.z:0)+mixN(26,0,i)+o*o*26,W=(u,F,H)=>C.P([300+u,y+F+(sc.chY||0),z+H]);if(o>3.4||C.plan)return;
   const m=pal.mute,dk=fig.mute2,far=62,nr=-62,bar=(skBump(q,5.4,6.6,11.6,12.8))*1.52-1.3,arm=u=>{const a=[u,-66,132],r=88;return[W(...a),W(u,-66+Math.cos(bar)*r,132-Math.sin(bar)*r)]};
   if(ph===0){line(g,[W(0,-62,640),W(0,-62,250)],dk,9);line(g,[W(nr,-74,70),W(nr,-74,226),W(0,-62,250),W(far,-74,226),W(far,-74,70)],m,7);
    poly(g,[W(nr,-76,64),W(nr,-82,142),W(far,-82,142),W(far,-76,64)],m);line(g,[W(nr,-82,142),W(far,-82,142)],dk,6);poly(g,[W(nr,-74,54),W(far,-74,54),W(far,-16,50),W(nr,-16,50)],dk);line(g,[W(nr,-16,48),W(far,-16,48)],fig.jk2,9);line(g,arm(far),fig.dark?'#fff':'#0a1a2f',6)}
@@ -618,7 +629,7 @@ SK('sci-fresca',16,[
 function skPuff(g,C,B,s){plume(g,40,(i,ph)=>{const p=C.P([s.u+((i*37%60)-30)*(1+ph),s.v+104-ph*(150+i%5*26),s.gh+12+Math.sin(Math.PI*Math.sqrt(ph))*(16+i%7*9)*(.5+.6*s.sink)]);return[p[0],p[1],(1-ph*.35)*(2+i%4*1.4)]})}
 SK('sci-salto',15,[
  {t:0,say:'Casco. Salto piccolo, atterraggio libero e controllato.',y:-60,caz:-76,cel:11,cr:.42},{t:3,say:'Arriva dritto, sci paralleli.',y:380},{t:4.8,cr:.62},{t:5.4,say:'Sul bordo distendi le gambe.',cr:.6,y:760},{t:5.95,cr:.12,lf:24,y:850},{t:6.6,say:'In aria: ginocchia su, occhi all’atterraggio.',cr:.55,lf:36,y:930},{t:7.6,cr:.72,y:1050},{t:8.3,cr:.3,lf:32,y:1130},{t:8.5,say:'Atterra sui due sci, gambe morbide.',y:1154},{t:9,cr:.95,lf:42,y:1216},{t:10.2,cr:.42,lf:30,y:1370},{t:11.4,say:'Libera subito l’atterraggio.',y:1530},{t:15,y:1960}],
- {ter:v=>-.1*v,obj:v=>v<680?0:v<=850?68*Math.pow((v-680)/170,1.7):v<=1020?46:46*(1-S01(1020,1330,v)),cam:{z:1.12,y:.8},inset:null,far:1,
+ {ter:v=>-.1*v,obj:v=>v<680?0:v<=850?68*Math.pow((v-680)/170,1.7):v<=1020?46:46*(1-S01(1020,1330,v)),cam:{z:1.12,y:.8},inset:{top:1,z:1.3},far:1,
  camh:s=>skAirBase(s),
  fix(s){skFly(s,850,1140,.56)},
  under(g,C){const o=skPrism(g,C,sc.obj,1020,1330,95,fig.slope,fig.track,sc.ter);skPrism(g,C,()=>46,852,1020,95,fig.ground,fig.track,sc.ter);skPrism(g,C,sc.obj,680,850,95,fig.slope,fig.track,sc.ter);const e=[C.P([205,850,sc.ter(850)+68]),C.P([395,850,sc.ter(850)+68])];line(g,e,pal.go,7)}});
@@ -674,7 +685,7 @@ function sbRig(s){
  const at=(F,X_,H)=>W(...loc(F,-X_,H)),c=at(0,0,0),f0=at(10,0,0),dir=a=>{const l=len3(a)||1;return a.map(v=>v/l)},f=dir(v3(f0,c,-1)),up=dir(v3(at(0,0,10),c,-1)),side=dir(v3(at(0,10,0),c,-1));
  const board={i:0,c,f,side,up,roll:-ro,psi:R,at,loc};
  // scarponi: aperti a papera, il dietro può essere libero
- const foot=[-1,1].map((k,i)=>{const o=!i&&s.ft,w=(o&&o[3]!==undefined?o[3]:k*13)*D2R,cw=Math.cos(w),sw=Math.sin(w);
+ const foot=[-1,1].map((k,i)=>{const o=i?s.ff:s.ft,w=(o&&o[3]!==undefined?o[3]:k*13)*D2R,cw=Math.cos(w),sw=Math.sin(w);
   const L=o?(F,X_,H)=>{const p=(o[4]||0)*D2R,F2=F*Math.cos(p)-H*Math.sin(p),H2=F*Math.sin(p)+H*Math.cos(p);return[o[0]+F2*sw-X_*cw,o[1]+F2*cw+X_*sw,o[2]+H2]}:(F,X_,H)=>{const p=(s.hl||0)*(s.hl1&&!i?0:1)*D2R,F1=(F-16)*Math.cos(p)+H*Math.sin(p)+16,H1=H*Math.cos(p)-(F-16)*Math.sin(p);return loc(k*X+F1*sw-X_*cw,-3+F1*cw+X_*sw,H1+3+(s.fz||0)*(i?1:0))};
   const a=(F,X_,H)=>W(...L(F,X_,H)),p=a(0,0,0);return{i,c:p,L,at:a,f:dir(v3(a(10,0,0),p,-1)),free:!!o}});
  const ank=foot.map(q=>q.L(-3,0,20)),mid=[(ank[0][0]+ank[1][0])/2,(ank[0][1]+ank[1][1])/2,Math.min(ank[0][2],ank[1][2])-20];
@@ -834,7 +845,7 @@ function prPane(g,x,y,W,H,d,clip,ok,cap,o){
  g.fillStyle=pal.bg;[[0,0],[1,0],[1,1],[0,1]].forEach(([i,j])=>{const X=x+i*W,Y=y+j*H,a=i?-1:1,b=j?-1:1;g.beginPath();g.moveTo(X-a,Y-b);g.lineTo(X+a*R,Y-b);g.lineTo(X+a*R,Y);g.arcTo(X,Y,X,Y+b*R,R);g.lineTo(X-a,Y+b*R);g.closePath();g.fill()});
  g.restore();rrp(g,x+d,y+d,W-2*d,H-2*d,R-d);g.strokeStyle=c[0];g.lineWidth=2.5*d;g.stroke();sc=keep;return V}
 function prSign(g,V,W,h,d){ // freccia piccola: dove sta valle
- if(sc.flat)return;const a=(sc.sb&&goofy()?-1:1)*V.C.sa,ar=V.C.plan||Math.abs(a)<.5?2:a<0?3:4;pill(g,'valle',ar===3?5*d:W-5*d,h-11*d,11.5*d,{al:ar===3?'left':'right',arrow:ar})}
+ if(sc.flat)return;const a=(sc.sb&&goofy()?-1:1)*V.C.sa,ar=V.C.plan||Math.abs(a)<.5?(V.C.ca<0?1:2):a<0?3:4;pill(g,'valle',ar===3?5*d:W-5*d,h-11*d,11.5*d,{al:ar===3?'left':'right',arrow:ar})}
 let prMode=0; // 0 insieme, 1 solo sbagliato, 2 solo giusto
 let prHit=null;
 function renderPair(g,W,H,d){
@@ -1291,6 +1302,52 @@ PB('sci-box','Gli sci scappano di lato','Metti le lamine: sulla plastica non mor
 PB('sci-box','Mi siedo appena salgo','Hai paura della plastica e vai indietro.','Prima del box piega le caviglie, mani avanti. Guarda la fine, non le punte.','seduto indietro','centrato, guardi la fine',BX,'bacino',
  {pf:[1.2,-5,2.4,-52,3.3,-66],cr:[1.2,.5,2.4,1.1,3.3,2.25],lf:[1.2,30,2.4,42,3.3,14],sp:[0,170,2.6,190,3.6,50,4.4,0]},{},{},{fix(s,q){s.notrack=1;if(q>2.9)maniGiu(2.9)(s,q);else maniSu(1.7,2.4)(s,q)}},{fix(s){s.notrack=1;s.hd=[[36,58,112,.6],[-36,58,112,.6]]}});
 }
+// ---- SECONDA VISTA delle scene di fronte: gli stessi fotogrammi (fkin) comandano un rider 3D visto da un altro punto. Le due viste sono sempre allo stesso istante.
+// ins = riquadro, big = a tutto schermo · h0 direzione della tavola · lab etichetta (se manca: peso dietro/davanti)
+const V2={},v2Of=f=>V2[f.id]?f.v2||(f.v2=Object.assign({sb:1,d:f.d,from:f,takes:[0],r:[],k:[],big:Object.assign({},V2[f.id].ins,{x:.56},V2[f.id].ins.top?{z:1.3,y:.52}:{z:1.35,y:.8})},V2[f.id])):null;
+function v2State(q){
+ const two=sc,f=two.from,s=Object.assign(sbDef(),{t:q,take:0});sc=f;const a=fkin(q),b=fkin(Math.min(f.d,q+.05)),c=fkin(Math.max(0,q-.05)),dir=Math.sign(f.k[f.k.length-1].yaw);sc=two;
+ const vx=(b.x-c.x)/.1*(b===a?2:1),yb=dir?dir*Math.max(0,dir*a.yaw):0,ys=dir?a.yaw+dir*20*Math.sin(Math.PI*clamp(Math.abs(yb)/180,0,1))-(dir*a.yaw<0?dir*14*clamp(-dir*a.yaw/20,0,1):0):0;
+ const h=two.h0===undefined?90:two.h0,k=h===90?1:h===-90?-1:0,seat=S01(.95,1.6,a.cr);
+ Object.assign(s,{h:h-yb,tw:dir?ys-yb:6,cr:Math.min(a.cr,1.1),wt:a.hip*1.1,L:clamp(a.hip*1.1,-1,1),n:a.n,tl:a.tl,z:Math.max(0,a.air),sit:seat,lk:dir?46-116*Math.abs(yb)/180:66,lf:12,g:1});
+ s.gp=Math.atan(a.tilt);s.ar=.35*clamp(a.air/60,0,1);s.nospray=!k||Math.abs(vx)<12;s.va=0;
+ return[s,{x:300,y:k?300+k*(a.x-300):300,vx:0,vy:k*vx}]}
+const v2Edge=s=>[s.e<-3?'lamina talloni':s.e>3?'lamina punte':'tavola piatta',s.e<-3?pal.heel:s.e>3?pal.toe:0];
+const FT=[-50,30,-9,18],FB=[-46,-3,3,-13]; // piede dietro: sulla neve accanto alla tavola, nell'attacco
+V2.attacco={h0:0,slope:14,ins:{top:1,z:1.62,y:.5},nospin:1,lab:s=>['di traverso',0],
+ fix(s,q){const st_=S01(.95,1.6,s.crF=fc('cr',q)),u=S01(2.4,3.6,q),b=q<7.3?0:S01(7.3,8.4,q);s.e=-mixN(10,20,st_);s.notrack=1;s.nospray=1;s.tw=0;s.lk=10;s.nod=.6*st_;s.z=0;s.loose1=q<3.4;
+  s.ff=u<1?[mixN(50,46,u),mixN(30,-3,u),mixN(-6,3,u)+Math.sin(Math.PI*u)*14,mixN(18,13,u)]:0;s.ft=b<1?[mixN(-50,-46,b),mixN(30,-3,b),mixN(-6,3,b)+Math.sin(Math.PI*b)*16,-14]:0;s.free=0;s.loose=q<8.2;
+  const j=Math.sin(q*5)*1.6,w1=skBump(q,2.2,2.8,6.9,7.5),w2=skBump(q,7.4,7.9,8.9,9.4),R=[[-34,-8,38],[34,-8,38]],H=[-9,9].map((o,i)=>{let p=R[i];p=mix3(p,[46+o,12,26+(i?-j:j)],w1);return mix3(p,[-46+o,12,26+(i?-j:j)],w2)});s.hd=H.map(p=>[...p,Math.max(st_,w1,w2)])}};
+V2.rialzati={h0:0,slope:14,ins:{az:70,el:12,z:1.8,y:.84,x:.6},lab:v2Edge,
+ fix(s,q){const st_=S01(.95,1.6,fc('cr',q)),w=skBump(q,4.1,4.9,6.1,6.9),rest=st_*(1-S01(4,4.8,q));s.e=-mixN(12,20,st_);s.notrack=1;s.nospray=1;s.tw=0;s.z=0;s.lk=mixN(118,18,S01(1.6,2.6,q));s.back=0;
+  s.pb=-6*skBump(q,5,6.4,7.4,9);s.hd=[-1,1].map((k,i)=>{const p=mix3([k*30,-14,46],i?[38,22,16]:[-34,-104,6],w);return[...p,Math.max(rest,w)]})}};
+V2.skilift={h0:-90,slope:8,up:1,ins:{az:152,el:24,z:1.62,y:.8},under:v2Rut,lab:s=>t>10.4?['lascia e spostati',0]:['tavola dritta',0],
+ fix(s,q){s.ft=SB_ON;const i=S01(.2,2.6,q),o=S01(10,11.6,q);s.tow2=[i,o];s.lk=mixN(-70,66,S01(1.8,2.7,q));s.tw=mixN(-16,4,S01(1.8,2.7,q));s.hd=[0,[30,18,s.cr<9?112:0,S01(2,2.7,q)-S01(10,10.6,q)]]},
+ mid(g,C,B,ph){const[i,o]=B.s.tow2,A=mixN(mixN(-150,9,i),190,o),H=mixN(118+26*Math.sin(Math.PI*i),150,o),on=i>=1&&o<=0,W=(a,b,h)=>C.P(B.W(a,b,h)),a=W(A,-4,H),b=W(A+92,-4,H+104),c=W(A+430,-4,H+470);
+  if(ph===0){line(g,[W(A,-20,H-2),W(A,12,H-2)],fig.jk2,17);line(g,[W(A,-20,H-2),W(A,12,H-2)],pal.go,11)}if(ph===(on?2:0)){line(g,[a,b],fig.mute2,6);line(g,[b,c],pal.mute,4)}}};
+V2['nose-press']=V2['tail-press']={flat:1,nosign:1,ins:{top:1,z:1.6,y:.5}};
+V2.ollie=V2.nollie={flat:1,nosign:1,ins:{top:1,z:1.5,y:.5}};
+V2.fs180=V2.bs180={slope:5,ins:{top:1,z:1.55,y:.5},lab:s=>{const y=Math.abs(90-s.h);return[t<.8?'dritto':y<4?'carica le spalle':y<60?'prima le spalle':y<172?'poi la tavola':'ora sei switch',0]}};
+V2.box={flat:1,nosign:1,ins:{top:1,z:1.45,y:.5},lab:v2Edge,fix(s){s.notrack=s.z>1},
+ under(g,C){const z0=()=>0;skPrism(g,C,v=>terrain('box',v),200,290,40,fig.slope,fig.track,z0);v2Slab(g,C,290,510,32,34)}};
+V2.salto={flat:1,nosign:1,ins:{top:1,z:1.35,y:.5},lab:s=>[s.v<330?'dritto e piatto':t<5.8?'occhi avanti':'atterri pari',0],fix(s){s.notrack=s.z>1},
+ under(g,C){skPrism(g,C,v=>terrain('kicker',v),150,330,72,fig.slope,fig.track,()=>0);line(g,[C.P([228,330,62]),C.P([372,330,62])],pal.go,7);const w=C.P([228,330,62]),x=C.P([372,330,62]),y=C.P([372,330,0]),z=C.P([228,330,0]);poly(g,[w,x,y,z],fig.track)}};
+function fc(n,q){const k=sc;sc=k.from||k;const v=fkin(q)[n];sc=k;return v}
+function v2Rut(g,C){[-20,20].forEach(u=>line(g,[C.P([300+u,-900,0]),C.P([300+u,900,0])],fig.track,7))}
+function v2Slab(g,C,a,b,w,h){const P=(u,v,z)=>C.P([300+u,v,z]),s=[P(-w,a,h),P(w,a,h),P(w,b,h),P(-w,b,h)];g.fillStyle=fig.shadow;const q=P(-w+9,b,0),r=P(w+9,b,0);poly(g,[P(w,a,h),P(w+10,a+8,0),P(w+10,b+8,0),P(-w+8,b+8,0),P(-w,b,h)],fig.shadow);poly(g,s,fig.dark?'#c9d8ec':'#9fb4cf');poly(g,[P(-w,b,h),P(w,b,h),P(w,b,0),P(-w,b,0)],shade(pal.mute,-.2));[[0,3],[1,2]].forEach(([i,j])=>line(g,[s[i],s[j]],fig.dark?'#fff':'#e9f1fa',5))}
+// ---- seggiovia: ora tutta in 3D, con la sedia rivolta nel senso di marcia e la tavola dritta davanti
+SB('seggiovia',19,[0,'Piede dietro libero, zaino in mano. Guarda la sedia arrivare.',3.7,'La sedia tocca le gambe: siediti, senza saltare.',6.2,'Barra giù (avvisa chi è con te). Tavola ferma.',11,'Al cartello: su la barra, punta della tavola in alto e dritta.',13.4,'Piede libero sulla tavola, alzati e lasciati spingere.',16.2,'Scivola fuori dalla zona di arrivo, poi fermati.'],
+ {h:90,y:[0,0,4.2,0,5.2,40,7.6,220,11.4,640,13.6,850,15,985,16.4,1190,19,1420],z:[0,0,5.2,0,7.6,52,10.4,60,11.4,44,12.4,22,13.6,3,14,0],cr:[0,.3,4.2,.34,5.2,1.25,13.8,1.25,15,.5,19,.36],bp2:[11.4,0,12.4,7,13.5,5,14,0],lf:[0,10,4.2,10,5.2,2,13.6,8,15,14],wt:[0,.12,13.9,0,15,.24,19,.15],lk:72,caz:-60,cel:12},
+ {ter:v=>-150*skBump(v,30,300,560,790)-110*S01(930,1500,v),chY:42,nosign:1,nogauge:1,cam:{z:1.16,y:.8},inset:{az:-18,el:18,z:1.36,zb:1.18,fg:1},camh:s=>s.gh+s.z*.75,
+ fix(s,q){const k=skBump(q,4.4,5.2,13.6,14.7);if(q<14){s.gh=0;s.gp=0}s.kup=S01(.1,.9,k);s.P=[-4,2,64,k];s.T=[-.1,.05,1,k];s.kz=k;s.lk=mixN(72,-118,skBump(q,1.4,2.2,3.7,4.5));s.tw=mixN(6,-20,skBump(q,1.4,2.2,3.7,4.5))+34*k;
+  s.ft=q<4.3?[-24,30,-1,64]:sbHop([-24,30,-1,64],SB_ON,(q-4.3)/.8,12);s.hd=[[-14,30,84,k*.95],[26,30,84,k*.95]];s.notrack=q<14;s.nospray=q<14.4;s.noShadow=q>5.4&&q<13;s.cu=300},
+ mid:(...a)=>scene('sci-seggiovia').mid(...a),notes(g,V,d){if(t>14.2&&t<16.4)skNote(g,V,V.B.foot[0].at(0,0,-26),'piede sulla tavola',d)}});
+// ---- neve fresca: curve larghe vere, così dall'alto si vede la traccia
+SB('powder',13,[0,'Neve fresca: non fermarti in piano.',2.5,'Peso un poco indietro: la punta galleggia.',5,'Gambe che pompano, curve larghe.',7.6,'Mantieni velocità.',9.8,'Solo in pista. Fuori: guida, ARTVA, pala, sonda, bollettino valanghe.'],
+ {x:300,y:0,sp:165,go:[0,88,1.6,88,3.8,118,6.2,62,8.6,118,11,62,13,88],e:[0,0,1.6,0,2.7,10,3.8,0,5,-10,6.2,0,7.4,10,8.6,0,9.8,-10,11,0,12,8,13,2],inc:[0,0,1.6,0,2.7,9,3.8,0,5,-9,6.2,0,7.4,9,8.6,0,9.8,-9,11,0,12,7,13,2],cr:[0,.45,1.6,.5,2.7,.8,3.8,.35,5,.8,6.2,.35,7.4,.8,8.6,.35,9.8,.8,11,.35,12,.7,13,.45],wt:[0,-.05,2,-.1,3,-.4,13,-.36],n:[0,6,3,11],bp2:[0,3,3,5],z:2,lf:12,lk:72,caz:-68,cel:14},
+ {slope:11,cam:{z:1.32,y:.78},inset:{top:1,z:1.2,y:.55},fix(s){s.L=s.wt*1.4},over(g,C,B){if(!C.plan)return prPow(g,C,B);const s=B.s;plume(g,26,(i,ph)=>{const a=s.h*D2R,f=70-ph*(90+i%5*18),l=((i*37%50)-25)*(1+ph*1.3),p=C.P([s.u+Math.cos(a)*f-Math.sin(a)*l,s.v+Math.sin(a)*f+Math.cos(a)*l,8]);return[p[0],p[1],(1-ph*.4)*(2.2+i%4*1.3)]})}});
+// scritto da cmp_times.py: per ogni confronto [da, a, momento in cui si vede di più]
+const PR_T={"posizione":[[1.8,5.2,2.8],[1.5,5.2,3.1],[1.5,5.2,3.1]],"cadere":[[2.6,5.2,3.4],[1.5,5.2,1.5],[1.9,5.2,3.3]],"attacco":[[1.5,5.2,3.3],[1.5,5.2,3.7],[2.9,4.5,3.2]],"rialzati":[[1.5,5.2,4.4],[1.5,5.2,4.0],[2.5,5.2,3.3]],"rotola":[[3.2,6,3.7],[1.5,5.2,5.1],[2.0,5.2,4.2]],"pattina":[[1.6,5.2,3.8],[1.5,5.2,5.2],[2.1,5.2,2.7]],"giro-piede":[[1.5,5.2,4.2],[1.7,5.2,3.1]],"sali-piede":[[2.3,5.2,2.7],[1.5,5.2,1.5],[1.5,4.4,3.8]],"scivola":[[1.6,5.2,2.5],[2.4,5.2,4.0],[2.0,5.2,2.4]],"curva-piede":[[2.0,5.2,3.5],[2.2,5.2,2.9],[1.9,5.2,4.1]],"pinguino":[[1.5,5.2,4.3],[1.5,5.2,2.2]],"saltelli":[[1.5,5.2,4.3],[1.5,5.2,4.4],[1.8,5.2,4.4]],"saltelli-giro":[[1.5,5.2,2.9],[1.5,5.2,2.9],[1.5,5.2,2.6]],"skilift":[[1.9,5.2,3.5],[2.7,5.2,5.0],[2.1,5.2,2.8]],"seggiovia":[[1.7,5.2,2.4],[2.2,5.2,4.6],[2.9,5.2,4.4]],"slip-t":[[1.5,5.2,3.9],[2.3,5.2,2.7],[3.3,5.2,5.1]],"slip-p":[[1.6,5.2,4.3],[2.2,5.2,2.4],[1.5,5.2,4.3]],"foglia-t":[[1.7,5.2,5.0],[1.7,5.2,3.6],[2.2,5.2,3.6]],"foglia-p":[[1.7,3.3,2.3],[1.7,5.2,4.0],[1.9,5.2,5.1]],"j-t":[[2.1,5.2,4.9],[2.7,5.2,2.9],[2.1,5.2,5.2]],"j-p":[[2.7,5.2,4.7],[3.0,5.2,3.8]],"ghirlanda":[[1.9,5.2,4.0],[2.1,5.2,5.0],[2.1,5.2,2.7]],"pt":[[1.9,5.2,2.2],[2.9,5.2,5.2],[3.2,5.2,4.6]],"tp":[[1.9,5.2,2.2],[3.1,5.2,4.9],[3.3,5.2,4.1]],"collegate":[[1.9,5.6,2.8],[3.1,5.6,5.1]],"velocita":[[1.9,5.6,2.3],[2.1,5.2,2.1],[1.5,5.2,3.6]],"confronto":[[1.9,5.2,3.4],[1.9,5.2,5.1]],"binari":[[1.9,5.2,5.2],[1.9,5.2,2.3]],"carve":[[1.9,5.2,3.8],[1.9,5.2,5.2],[2.1,5.2,5.1]],"switch":[[1.5,5.2,2.2],[2.4,5.2,3.2]],"powder":[[1.7,5.2,2.5],[1.7,5.2,4.9],[1.7,5.2,4.9]],"nose-press":[[1.5,5.2,3.5],[1.6,5.2,3.7]],"tail-press":[[1.5,5.2,3.7],[1.7,5.2,3.5]],"ollie":[[1.6,2.9,2.6],[2.7,5.2,3.2]],"nollie":[[1.6,5.2,2.4],[1.6,2.9,2.6]],"fs180":[[2.6,5.2,4.3],[2.4,5.2,4.4]],"bs180":[[2.6,5.2,4.4],[2.8,5.2,3.6]],"box":[[2.8,5.2,4.8],[2.3,5.2,2.3],[2.3,5.2,3.2]],"salto":[[2.2,5.2,2.2],[2.9,5.2,3.4],[2.2,5.2,3.1]],"sci-posizione":[[1.9,5.2,4.6],[1.5,5.2,3.1],[1.5,5.2,3.6]],"sci-attacco":[[1.5,5.2,3.5],[1.3,5.2,1.3],[1.5,5.2,3.1]],"sci-cadere":[[1.5,5.2,4.9],[1.7,5.2,3.6],[2.1,5.2,2.4]],"sci-camminare":[[1.7,5.2,4.3],[1.5,5.2,3.0]],"sci-salita":[[1.5,5.2,3.8],[1.5,5.2,3.2]],"sci-scivolare":[[1.8,5.2,3.9],[1.7,5.2,4.1]],"sci-spazza":[[1.5,5.2,2.3],[1.5,5.2,3.8],[2.5,5.2,4.0]],"sci-tappeto":[[1.9,5.2,3.8],[2.2,5.2,3.8]],"sci-curve-spazza":[[2.3,5.2,4.2],[1.5,5.2,4.5],[2.2,5.2,4.0]],"sci-skilift":[[2.0,5.2,3.7],[2.0,5.2,4.0],[2.3,5.2,5.2]],"sci-seggiovia":[[2.4,4.6,4.4],[2.9,4.6,4.6]],"sci-diagonale":[[2.2,5.2,3.8],[1.5,5.2,3.5]],"sci-derapata":[[1.9,5.2,4.1],[1.5,5.2,3.3]],"sci-cristiania":[[1.9,5.2,3.5],[1.9,5.2,3.6]],"sci-parallelo":[[1.2,5.2,2.1],[1.9,5.2,3.3],[1.7,5.2,5.2]],"sci-stop":[[1.5,5.2,4.0],[1.5,5.2,2.2],[2.1,5.2,3.8]],"sci-bastone":[[2.0,5.2,3.0],[2.1,5.2,3.5]],"sci-corte":[[1.4,5.2,2.6],[1.4,5.2,4.0]],"sci-carving":[[1.9,5.2,2.8],[1.7,5.2,5.1],[2.3,5.2,4.2]],"sci-gobbe":[[2.6,5.2,3.1],[1.6,5.2,3.8]],"sci-fresca":[[1.5,5.2,3.9],[1.5,5.2,4.0]],"sci-salto":[[2.2,5.2,5.1],[2.9,5.2,3.3]],"sci-indietro":[[1.5,5.2,1.5],[1.6,5.2,3.8]],"sci-180":[[2.5,5.2,3.4],[3.8,5.2,4.9]],"sci-box":[[3.0,5.2,5.2],[2.4,5.2,5.2]]};
 // dove fare ogni esercizio: [luogo, colore del bollino]
 const DOVE=(()=>{
  const P='#7d8fa8',C='#2e9e5b',B='#1f6fd0',S='#e8650f',o={};
@@ -1314,6 +1371,51 @@ const DOVE=(()=>{
  return o;
 })();
 const doveHtml=id=>`<span class="dove" style="--c:${DOVE[id][1]}"><i></i>Dove: ${DOVE[id][0]}</span>`;
+// ---- CODICE DEI PROGRESSI: si copia, si manda, si incolla su un altro telefono. Dentro ci sono solo esercizi e scelte, niente dati personali.
+// Elenco fisso: i nuovi esercizi si aggiungono SOLO in fondo, altrimenti i codici vecchi cambiano significato.
+const BK_IDS='posizione cadere attacco rialzati rotola pattina giro-piede sali-piede scivola curva-piede slip-t slip-p foglia-t pinguino saltelli saltelli-giro skilift seggiovia foglia-p j-t j-p ghirlanda pt tp collegate velocita confronto binari carve switch powder nose-press tail-press ollie nollie fs180 bs180 box salto sci-posizione sci-attacco sci-cadere sci-camminare sci-salita sci-scivolare sci-spazza sci-tappeto sci-curve-spazza sci-skilift sci-seggiovia sci-diagonale sci-derapata sci-cristiania sci-parallelo sci-stop sci-bastone sci-corte sci-carving sci-gobbe sci-fresca sci-salto sci-indietro sci-180 sci-box'.split(' ');
+const BK_CHK=['casco','rc','polsi','imb','din','lacci','abb','warm'],BK_A='0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // senza I L O U: non si confondono
+const bkSum=b=>{let h=2166136261;b.forEach(v=>{h^=v;h=Math.imul(h,16777619)>>>0});h^=h>>>15;return[h&255,h>>>8&255,h>>>16&255]};
+// byte: scelte · lista di sicurezza · lunghezza n · fatti (n) · da rifare (n) · saltati (n) · quanti "perché" · [esercizio, perché]… · controllo (3)
+function bkMake(o){
+ const mask=m=>{const b=[];BK_IDS.forEach((id,i)=>{if(m&&m[id])b[i>>3]=(b[i>>3]||0)|1<<(i&7)});return b},D=mask(o.done),W=mask(o.weak),K=mask(o.skip),n=Math.max(D.length,W.length,K.length),out=b=>Array.from({length:n},(_,i)=>b[i]||0),why=BK_IDS.map((id,i)=>[i,o.why&&o.why[id]]).filter(([,v])=>Number.isInteger(v)&&v>=0&&v<8);
+ const b=[(o.sport==='snow'?1:o.sport==='ski'?2:0)|(o.stance==='regular'?1:o.stance==='goofy'?2:0)<<2|(o.started?16:0)|(o.startedSki?32:0)|(o.theme==='light'?1:o.theme==='dark'?2:0)<<6,BK_CHK.reduce((a,k,i)=>a|(o.chk&&o.chk[k]?1<<i:0),0),n,...out(D),...out(W),...out(K),why.length,...why.flat()];
+ b.push(...bkSum(b));let s='',v=0,c=0;b.forEach(x=>{v=v<<8|x;c+=8;while(c>=5){c-=5;s+=BK_A[v>>>c&31];v&=(1<<c)-1}});if(c)s+=BK_A[v<<5-c&31];
+ return'LAM1-'+s.match(/.{1,4}/g).join('-')}
+// legge un codice anche dentro un messaggio, con spazi, a capo o minuscole. Ritorna {o} oppure {err}
+function bkRead(text){
+ const t=String(text||'').replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g,'').toUpperCase();if(!t.trim())return{err:'Incolla prima il codice.'};let err='';
+ for(const m of t.matchAll(/LAM([0-9IL])\s*[-–—]/g)){if(/[2-9]/.test(m[1])){err='Questo codice viene da una versione più nuova. Apri l’app con rete per aggiornarla, poi riprova.';continue}
+  const r=bkBody(t.slice(m.index+m[0].length));if(r)return{o:r};err=err||'Il codice è incompleto o ha un errore. Copialo di nuovo, tutto intero.'}
+ return{err:err||'Questo non è un codice di Lamine. Comincia con LAM1.'}}
+function bkBody(t){
+ const b=[];let v=0,c=0;for(const ch of t){if(/[\s\-–—]/.test(ch))continue;const x=BK_A.indexOf({I:'1',L:'1',O:'0'}[ch]||ch);if(x<0)break;v=v<<5|x;c+=5;if(c>=8){c-=8;b.push(v>>>c&255);v&=(1<<c)-1}if(b.length>200)break}
+ const n=b[2],w=3+3*n;if(!(n<=32)||b.length<w+1)return null;const N=w+1+2*b[w];if(!(b.length>=N+3)||bkSum(b.slice(0,N)).some((x,i)=>x!==b[N+i]))return null;
+ const f=b[0];if((f&3)===3||(f>>2&3)===3||f>>6===3)return null;const get=a=>{const m={};for(let i=0;i<n*8;i++)if(b[a+(i>>3)]>>(i&7)&1){if(!BK_IDS[i])return null;m[BK_IDS[i]]=1}return m},done=get(3),weak=get(3+n),skip=get(3+2*n),why={},chk={};if(!done||!weak||!skip)return null;
+ for(let i=0;i<b[w];i++){const id=BK_IDS[b[w+1+2*i]],x=b[w+2+2*i];if(!id)return null;if(PAIRS[id]&&PAIRS[id][x])why[id]=x}
+ BK_CHK.forEach((k,i)=>{if(b[1]>>i&1)chk[k]=true});
+ return{done,weak,skip,why,chk,sport:['','snow','ski'][f&3],stance:['','regular','goofy'][f>>2&3],started:f>>4&1,startedSki:f>>5&1,theme:['','light','dark'][f>>6]}}
+const bkCount=(o,k)=>k.filter(x=>o.done[x.id]).length;
+const bkText=o=>`Snowboard: <b>${bkCount(o,K_SNOW)} di ${K_SNOW.length}</b><br>Sci: <b>${bkCount(o,K_SKI)} di ${K_SKI.length}</b>${o.stance?`<br>Piede davanti: ${o.stance==='goofy'?'destro (goofy)':'sinistro (regular)'}`:''}`;
+const bkAny=o=>K_SNOW.concat(K_SKI).some(k=>o.done[k.id])||Object.keys(o.weak||{}).length>0;
+// ---- parti di pagina
+const bkSaveHtml=()=>`<p>${bkAny(st)?bkText(st):'Per ora non hai segnato niente. Il codice salva solo le tue scelte.'}</p><textarea id="bk" readonly rows="3" aria-label="Il tuo codice" spellcheck="false">${bkMake(st)}</textarea><div class="two"><button id="bkc">Copia</button>${navigator.share?'<button id="bks">Condividi</button>':''}</div><p class="note">Mandalo a te stesso, per esempio in un messaggio. Cambia ogni volta che segni un esercizio: rifallo prima di cambiare telefono.</p>`;
+const bkLoadHtml=()=>'<textarea id="bki" rows="3" aria-label="Incolla qui il codice" placeholder="Incolla qui: LAM1-…" spellcheck="false" autocapitalize="characters" autocomplete="off" autocorrect="off"></textarea><div class="two"><button id="bkg">Controlla il codice</button></div><div class="msg" id="bkm" role="status"></div>';
+function bkBind(){
+ const c=$('bkc'),box=$('bk'),s=$('bks'),g=$('bkg');
+ if(c){box.onclick=()=>box.select();c.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(box.value);ok=true}catch(e){try{box.focus();box.select();box.setSelectionRange(0,box.value.length);ok=document.execCommand('copy')}catch(e){}}
+  c.textContent=ok?'Copiato ✓':'Tieni premuto sul codice e copia';setTimeout(()=>{if(c.isConnected)c.textContent='Copia'},4000)}}
+ if(s)s.onclick=async()=>{try{await navigator.share({title:'Lamine',text:'Il mio codice dei progressi di Lamine:\n'+box.value})}catch(e){if(!e||e.name!=='AbortError')toast('Condivisione non riuscita. Usa Copia.')}};
+ if(g)g.onclick=()=>{const m=$('bkm'),r=bkRead($('bki').value);m.className='msg '+(r.err?'no':'si');if(r.err){m.textContent=r.err;return}
+  const o=r.o,all=K_SNOW.concat(K_SKI),lost=all.filter(k=>st.done[k.id]&&!o.done[k.id]),any=bkAny(st);
+  m.innerHTML=`<p><strong>Codice valido. Contiene:</strong><br>${bkText(o)}</p>${any?`<p><strong>Ora su questo telefono:</strong><br>${bkText(st)}</p>`:''}${lost.length?`<p><strong>Attenzione:</strong> ${lost.length===1?'perdi 1 esercizio segnato solo qui':`perdi ${lost.length} esercizi segnati solo qui`}: ${lost.slice(0,3).map(k=>k.n).join(', ')}${lost.length>3?'…':''}</p>`:''}<div class="two"><button class="yes" id="bky">${any?'Sì, sostituisci':'Sì, usa questi'}</button><button id="bkn">No, lascia tutto com’è</button></div>`;
+  $('bkn').onclick=()=>{m.innerHTML='';m.className='msg'};$('bky').onclick=()=>bkApply(o);m.scrollIntoView({block:'nearest'})}}
+function bkApply(o){ // prima si prova a scrivere, poi si cambia: se la memoria non funziona resta tutto com'era
+ const old=JSON.stringify(st),n=Object.assign(JSON.parse(old),o);if(!n.sport)n.sport=st.sport;if(!o.stance)n.stance=st.stance;
+ ['snow','ski'].forEach(sp=>{if((sp==='ski'?K_SKI:K_SNOW).some(k=>o.done[k.id]))n[sp==='ski'?'startedSki':'started']=1});
+ const s=JSON.stringify(n);let ok=false;try{localStorage.setItem('lamine2',s);ok=localStorage.getItem('lamine2')===s}catch(e){}
+ if(!ok){try{localStorage.setItem('lamine2',old)}catch(e){}toast('Il telefono non lascia salvare. Non ho cambiato niente.');return}
+ undo={s:old,tab,txt:'✓ Progressi ripresi dal codice'};putBack(s);go('now')}
 
 const $=id=>document.getElementById(id);
 const scene=id=>S.find(s=>s.id===id);
@@ -1337,7 +1439,6 @@ const F=(id,d,k,o={})=>S.push(Object.assign({id,d,front:1,k},o));
 const f=(t,say,o={})=>Object.assign({t,say,x:300,air:0,n:0,tl:0,hip:0,cr:.25,yaw:0,back:0},o);
 F('attacco',10,[f(0,'Tavola di traverso alla pendenza, mai in discesa. Siediti.',{cr:2,back:1}),f(2.5,'Piede davanti nell’attacco: tallone fino in fondo.',{cr:1.8,back:1}),f(5,'Stringi la cinghia della caviglia, poi quella delle dita.',{cr:1.7,back:1}),f(7.5,'Poi il piede dietro. Per impianti e spinta: solo quello davanti.',{cr:1.6,back:0}),f(10,'Controlla di nuovo dopo qualche minuto.',{cr:.3})]);
 F('skilift',12,[f(0,'Stacca il piede dietro. Guarda indietro il piattello.',{x:140,back:1}),f(2.5,'Mettilo tra le gambe, dietro la coscia davanti.',{x:160,back:1,hip:.2}),f(4,'NON sederti. Stai in piedi e lasciati tirare.',{x:230,back:1,hip:.3,cr:.35}),f(8,'Peso centrato, ginocchia morbide, tavola dritta.',{x:370,back:1,hip:0,cr:.35}),f(10,'In cima: togli il piattello e scivola via.',{x:450,back:1,hip:.4}),f(12,'Se cadi, lascia il piattello e togliti subito di lì.',{x:480,back:1,hip:.4})],{prop:'tbar'});
-F('seggiovia',12,[f(0,'Piede dietro libero, zaino in mano. Guarda la sedia arrivare.',{back:1,x:240}),f(3,'La sedia tocca le gambe: siediti, senza saltare.',{back:1,x:260,cr:1.3}),f(6,'Barra giù (avvisa chi è con te). Tavola ferma.',{back:1,x:300,cr:1.3,air:45}),f(8,'Al cartello: su la barra, punta della tavola in alto e dritta.',{back:1,x:330,cr:1.3,air:20}),f(10,'Piede libero sulla tavola, alzati e lasciati spingere.',{back:1,x:390,cr:.45,hip:.4}),f(12,'Scivola fuori dalla zona di arrivo, poi fermati.',{back:1,x:470,hip:.4})],{prop:'chair'});
 F('rialzati',10,[f(0,'Guarda a monte: arriva qualcuno? Tavola di traverso, ginocchia al petto.',{cr:2.1}),f(3,'Lamina dei talloni piantata, tavola sotto di te.',{cr:1.9}),f(5,'Una mano a terra dietro, l’altra alla tavola.',{cr:1.5,hip:-.3}),f(7,'Spingi e porta il peso sopra i piedi.',{cr:.9}),f(10,'In piedi. Se non riesci: girati sulla pancia e alzati dalle punte.',{cr:.3})]);
 F('nose-press',9,[f(0,'Da fermo, in piano. Posizione morbida.'),f(3,'Sposta i fianchi SOPRA il piede davanti.',{hip:.9,cr:.4}),f(5,'La coda si alza. Tieni 2 secondi.',{hip:1,tl:30,cr:.45}),f(7,'Spalle allineate alla tavola.',{hip:1,tl:30,cr:.45}),f(9,'Torna al centro.')]);
 F('tail-press',9,[f(0,'Da fermo, in piano.'),f(3,'Fianchi SOPRA il piede dietro.',{hip:-.9,cr:.4}),f(5,'La punta si alza. Tieni 2 secondi.',{hip:-1,n:30,cr:.45}),f(7,'Non buttare le spalle indietro.',{hip:-1,n:30,cr:.45}),f(9,'Torna al centro.')]);
@@ -1347,7 +1448,6 @@ F('fs180',9,[f(0,'Fai prima la rotazione da fermo.',{x:200,cr:.6}),f(2,'Carica: 
 F('bs180',9,[f(0,'Parti su un pendio dolcissimo.',{x:200,cr:.6}),f(2,'Carica le spalle dal lato opposto.',{x:240,cr:.8,yaw:20}),f(3.5,'Pop e gira: per un momento non vedi avanti.',{x:290,air:55,cr:.7,yaw:-30}),f(4.5,'Non forzare: troppo giro è l’errore tipico.',{x:320,air:65,cr:1,yaw:-100}),f(6,'Atterra piegato, in switch.',{x:380,cr:.9,yaw:-180}),f(9,'Controlla chi hai davanti.',{x:470,yaw:-180})]);
 F('box',10,[f(0,'Box basso e largo. Guardalo prima, da fermo.',{x:60,cr:.5}),f(2.5,'Arriva dritto: le curve finiscono molto prima.',{x:170,cr:.5}),f(4,'Sali piatto, mai in lamina.',{x:300,air:34,cr:.6}),f(6.5,'Sguardo alla fine del box, ginocchia morbide.',{x:480,air:34,cr:.6}),f(7.5,'Scendi piatto.',{x:560,air:20,cr:.8}),f(10,'Via subito dalla zona di atterraggio.',{x:740,cr:.5})],{prop:'box'});
 F('salto',10,[f(0,'Salto piccolo. Casco. Guarda prima come fanno gli altri.',{x:20,cr:.5}),f(3,'Niente curve all’ultimo: dritto e piatto.',{x:210,cr:.7}),f(4,'Al bordo distendi le gambe.',{x:330,air:62,cr:.2}),f(5,'In aria: ginocchia su, occhi all’atterraggio.',{x:450,air:130,cr:1.1}),f(6.5,'Atterra piatto con le gambe che assorbono.',{x:600,cr:1}),f(10,'Libera subito l’atterraggio.',{x:760,cr:.5})],{prop:'kicker'});
-F('powder',9,[f(0,'Neve fresca: non fermarti in piano.',{x:150,cr:.5}),f(2.5,'Peso un poco indietro: la punta galleggia.',{x:230,cr:.6,hip:-.5,n:18}),f(5,'Gambe che pompano, curve larghe.',{x:330,cr:.8,hip:-.5,n:18}),f(7,'Mantieni velocità.',{x:400,cr:.45,hip:-.4,n:16}),f(9,'Solo in pista. Fuori: guida, ARTVA, pala, sonda, bollettino valanghe.',{x:470,cr:.5,hip:-.4,n:16})],{prop:'powder'});
 
 // ---- il percorso
 const LV_SNOW=['Prima volta','Muoversi e impianti','Stare sulle lamine','Curvare','Padronanza','Trick'];
@@ -1760,6 +1860,11 @@ function pill(g,s,x,y,size,o={}){ // etichetta sempre leggibile: misura in pixel
 // telefono lento: se i fotogrammi arrivano tardi si abbassa la risoluzione, non la fluidità
 let DPR=2,late=0;
 function pace(dt){late=clamp(late+(dt>.04?1:-.5),0,40);if(late>=40&&DPR>1.25){DPR-=.25;late=0}}
+// pulsante "Cambia vista": attaccato al riquadro piccolo, mai sopra le altre scritte
+let hitBtn=null,vbk='';
+const VB=[116,30];
+function vrect(x,y,n,W,H,d){const w=VB[0]*d,h=VB[1]*d,g=5*d,c=x+n/2-W/2,X=Math.abs(c)<2*d?x+n/2-w/2:c>0?x+n-w:x,Y=y+n+g+h<=H-3*d?y+n+g:y-g-h;return[clamp(X,3*d,Math.max(3*d,W-w-3*d)),Math.max(3*d,Y),w,h]}
+function vista(W,H){const b=$('vista');if(!hit||cmp){if(!b.hidden)b.hidden=true;vbk='';return}const q=hitBtn||vrect(...hit,W,H,1),k=q.map(Math.round).join();if(k===vbk)return;vbk=k;b.hidden=false;b.style.left=Math.round(q[0])+'px';b.style.top=Math.round(q[1])+'px'}
 let LAY=null;
 function layout(W,H,d){ // dove stanno pista, riquadro e scritte: mai sopra il rider
  const key=[sc.id,W,H,goofy()].join();if(LAY&&LAY.key===key)return LAY;
@@ -1767,10 +1872,25 @@ function layout(W,H,d){ // dove stanno pista, riquadro e scritte: mai sopra il r
  const m=8*d,two=sc.r.length>1,n0=two?sz*.27:Math.min(H*.5,Math.max(sz*.36,Math.min(W-sz-m,sz*.46))),oy=(H-sz)/2,cs=[];let best=null;
  if(two)cs.push([W/2-n0/2,oy+sz*.5,(W-sz)/2,n0,0]);
  else[1,.9,.8,.72].forEach((f,j)=>[1,0].forEach(c=>[0,1,.18,.34,.5,.66,.82].forEach((q,i)=>{const n=n0*f;cs.push([c?W-n-m:m,m+(H-n-2*m)*q,c?Math.max(0,(W-sz)/2-n*.55):Math.min(W-sz,(W-sz)/2+n*.55),n,j*40*d+(i>1?55:i*6)*d+(c?0:3*d)])})));
- cs.forEach(([x,y,ox,n,pen])=>{const q=raw.map(p=>[ox+p[0]*sz/600,oy+p[1]*sz/600]),R=sz*.12,last=q.length-3,k=pen+q.reduce((a,p,i)=>a+(i<2||i>last?8:1)*Math.max(0,R-Math.hypot(Math.max(x-p[0],0,p[0]-x-n),Math.max(y-p[1],0,p[1]-y-n))),0);if(!best||k<best.k)best={k,x,y,ox,n,pts:q}});
- const b=best,n=b.n,L={key,sz,ox:b.ox,oy,n,x:b.x,y:b.y,pts:b.pts,d,lab:[]},w=74*d,h=22*d,box=[[L.x,L.y,n,n]];
- [[m,'monte'],[H-h-m,'valle']].forEach(([y,s],i)=>{let r=null;[0,1,.5,.15,.3,.7,.85].forEach(q=>{const x=m+(W-w-2*m)*q,R=sz*.13,k=b.pts.reduce((a,p,j)=>a+Math.max(0,R-Math.hypot(Math.max(x-p[0],0,p[0]-x-w),Math.max(y-p[1],0,p[1]-y-h)))*(j<3?6:1),0)+(x<L.x+n+4&&x+w>L.x-4&&y<L.y+n+4&&y+h>L.y-4?999:0);if(!r||k<r.k)r={k,x}});L.lab.push([s,r.x+w/2,y+h/2,i+1]);box.push([r.x,y,w,h])});
+ cs.forEach(([x,y,ox,n,pen])=>{const q=raw.map(p=>[ox+p[0]*sz/600,oy+p[1]*sz/600]),last=q.length-3,near=(x,y,w,h,R)=>q.reduce((a,p,i)=>a+(i<2||i>last?8:1)*Math.max(0,R-Math.hypot(Math.max(x-p[0],0,p[0]-x-w),Math.max(y-p[1],0,p[1]-y-h))),0),bs=[vrect(x,y,n,W,H,d)];
+  if(two||n<VB[0]*d){const w=VB[0]*d,h=VB[1]*d;[[m,H-h-m],[W-w-m,H-h-m],[m,m],[W-w-m,m]].forEach(([X,Y])=>{if(X>x+n||X+w<x||Y>y+n||Y+h<y)bs.push([X,Y,w,h])})}
+  const lb=sc.r.map((rd,i)=>{if(!rd.lab)return;const p=[[58,200],[545,150]][i],X=clamp(ox+(goofy()?600-p[0]:p[0])*sz/600,46*d,W-46*d);return[X-46*d,oy+p[1]*sz/600-13*d]}).filter(Boolean),b=bs.map((v,i)=>[near(...v,sz*.09)+(i?9*d:0)+(lb.some(l=>v[0]<l[0]+92*d&&v[0]+v[2]>l[0]&&v[1]<l[1]+26*d&&v[1]+v[3]>l[1])?9999:0),v]).sort((a,b)=>a[0]-b[0])[0],k=pen+near(x,y,n,n,sz*.12)+b[0];if(!best||k<best.k)best={k,x,y,ox,n,pts:q,btn:b[1]}});
+ const b=best,n=b.n,L={key,sz,ox:b.ox,oy,n,x:b.x,y:b.y,pts:b.pts,d,lab:[]},w=74*d,h=22*d,B=b.btn,box=[[L.x,L.y,n,n],B];L.btn=B;
+ [[m,'monte'],[H-h-m,'valle']].forEach(([y,s],i)=>{let r=null;[0,1,.5,.15,.3,.7,.85].forEach(q=>{const x=m+(W-w-2*m)*q,R=sz*.13,k=b.pts.reduce((a,p,j)=>a+Math.max(0,R-Math.hypot(Math.max(x-p[0],0,p[0]-x-w),Math.max(y-p[1],0,p[1]-y-h)))*(j<3?6:1),0)+(x<L.x+n+4&&x+w>L.x-4&&y<L.y+n+4&&y+h>L.y-4?999:0)+(x<B[0]+B[2]+4&&x+w>B[0]-4&&y<B[1]+B[3]+4&&y+h>B[1]-4?999:0);if(!r||k<r.k)r={k,x}});L.lab.push([s,r.x+w/2,y+h/2,i+1]);box.push([r.x,y,w,h])});
  L.boxes=box;return LAY=L}
+function renderFront(g,W,H,d){ // scena di fronte e, dove serve, la stessa scena 3D da un altro punto (views.js)
+ const f=sc,two=v2Of(f),s=fstate(),m=8*d,gf=goofy(),front=(x,y,w,h,k)=>{const sz=Math.min(w,h);g.save();if(x||y||k)g.translate(x,y);backdrop(g,w,h,sz,Object.assign({},s,{x:gf?600-s.x:s.x}),panOf(s)*sz/600);g.translate((w-sz)/2+(k||0),h-sz*.99);g.scale(sz/600,sz/600);drawFront(g);g.restore()},
+  sz=Math.min(W,H),n=two?clamp(sz*.4,Math.min(74*d,H*.5),150*d):0,box=!two?null:swap?[m,H-n-m,n]:[gf?W-n-m:m,m,n];
+ if(!two||!swap){front(0,0,W,H,two&&W/H<1.75?(gf?-1:1)*n*.22:two?(gf?-1:1)*n*.12:0);pill(g,'davanti',gf?12*d:W-12*d,H-19*d,14*d,{al:gf?'left':'right',arrow:gf?4:3})}
+ if(two){sc=two;const q=skState(t);let V=null;if(swap){V=skFrame(g,0,0,W,H,two.big,q);if(V.C.plan&&two.slope>9)pill(g,'valle',W-10*d,H-17*d,13.5*d,{al:'right',arrow:2});else skSign(g,V,W,H,d,q,n+8*d)}
+  const R=14*d,[x,y]=box;g.fillStyle=fig.shadow;rr(g,x-d,y+2*d,n+2*d,n+d,R);g.save();rrp(g,x,y,n,n,R);g.clip();
+  if(swap){sc=f;front(x,y,n,n,0);sc=two}else V=skFrame(g,x,y,n,n,two.ins,q,1);
+  g.restore();rrp(g,x,y,n,n,R);g.strokeStyle=pal.panel;g.lineWidth=3*d;g.stroke();
+  const l=two.lab&&two.lab(q);if(l){const o={bg:l[1]||pal.panel,fg:l[1]?(fig.dark?'#08131f':'#fff'):pal.ink};if(swap)pill(g,l[0],W-m,m+13*d,16*d,Object.assign({al:'right'},o));else pill(g,l[0],x+n/2,y+n-13*d,clamp(n/8.6,10*d,13*d),o)}
+  else if(!two.nogauge){const k=skOrd(V.C,q);if(swap)skGauge(g,W-m-Math.min(170*d,W*.5)/2,m+11*d,Math.min(170*d,W*.5),21*d,q,k,13.5*d);else skGauge(g,x+n/2,y+n-13*d,n-12*d,17*d,q,k,clamp(n/8.6,10*d,12.5*d))}
+  if(!swap&&two.slope>9){const a=(gf?-1:1)*V.C.sa,ar=V.C.plan||Math.abs(a)<.5?2:a<0?3:4;pill(g,'valle',ar===3?x+n-5*d:x+5*d,y+13*d,clamp(n/9,9.5*d,12*d),{al:ar===3?'right':'left',arrow:ar})}
+  sc=f}
+ hit=box?box.map(v=>v/d):null;hitBtn=null;return s.text}
 function render(){
  if(sc.ski)return renderSkiView();
  if($('skill').hidden)return;
@@ -1779,10 +1899,8 @@ function render(){
  const g=cv.getContext('2d',{alpha:false});g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
  $('seek').value=Math.round(t/sc.d*1000);
  let text;
- if(sc.front){const sz=Math.min(W,H),ox=(W-sz)/2,s=fstate();backdrop(g,W,H,sz,Object.assign({},s,{x:goofy()?600-s.x:s.x}),panOf(s)*sz/600);
-  g.save();g.translate(ox,H-sz*.99);g.scale(sz/600,sz/600);drawFront(g);g.restore();
-  const gf=goofy(),fs=14*d;pill(g,'davanti',gf?12*d:W-12*d,H-19*d,fs,{al:gf?'left':'right',arrow:gf?4:3});text=s.text;hit=null}
- else{const L=layout(W,H,d),sz=L.sz,n=swap?Math.min(sz*.28,H*.4):L.n,x=swap?8*d:L.x,y=swap?H-n-8*d:L.y,rd=sc.r[sc.side||0],a=state(rd,t),ed=Math.abs(a.e)>.12,lb=ed?(a.e>0?'lamina punte':'lamina talloni'):'tavola piatta',bg=ed?edgeCol(a.e):pal.panel,fg=ed?(fig.dark?'#08131f':'#fff'):pal.ink;
+ if(sc.front)text=renderFront(g,W,H,d);
+ else{const L=layout(W,H,d),sz=L.sz,n=swap?Math.min(Math.max(sz*.28,64*d),H*.42):L.n,x=swap?8*d:L.x,y=swap?H-n-8*d:L.y,rd=sc.r[sc.side||0],a=state(rd,t),ed=Math.abs(a.e)>.12,lb=ed?(a.e>0?'lamina punte':'lamina talloni'):'tavola piatta',bg=ed?edgeCol(a.e):pal.panel,fg=ed?(fig.dark?'#08131f':'#fff'):pal.ink;
   const view=(fn,x,y,size)=>{g.save();g.translate(x,y);g.scale(size/600,size/600);fn(g);g.restore()};
   if(swap){g.fillStyle=pal.snow;g.fillRect(0,0,W,H);view(drawSide,(W-sz)/2,(H-sz)/2,sz)}
   else{g.drawImage(layer('s'+L.key,W,H,q=>snowTop(q,W,H,L)),0,0);view(drawTop,L.ox,L.oy,sz);
@@ -1793,24 +1911,42 @@ function render(){
   if(swap){g.fillStyle=pal.snow;g.fillRect(x,y,n,n);view(drawTop,x,y,n)}else view(drawSide,x,y,n);
   g.restore();rrp(g,x,y,n,n,R);g.strokeStyle=pal.panel;g.lineWidth=3*d;g.stroke();
   if(swap)pill(g,lb,(W+n+8*d)/2,H-24*d,18*d,{bg,fg});else pill(g,lb,x+n/2,y+n-13*d,clamp(n/8.2,10.5*d,13*d),{bg,fg});
-  hit=[x/d,y/d,n/d];text=a.text}
+  hit=[x/d,y/d,n/d];hitBtn=swap?null:L.btn.map(v=>v/d);text=a.text}
+ vista(W/d,H/d);
  if(goofy())text=text.replace(/sinistra|destra/g,w=>w==='destra'?'sinistra':'destra');
  if($('say').textContent!==text){$('say').textContent=text;$('say').scrollTop=0}
  if(voice&&playing&&text!==spoken)talk(text);
 }
-function talk(text){spoken=text;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=1.05;speaking=performance.now()+(cmp?0:7000);u.onend=u.onerror=()=>{if(u.text===spoken)speaking=0};speechSynthesis.speak(u)}catch(e){speaking=0}}
-function setPlay(p){playing=p;speaking=0;$('play').innerHTML=p?ICON.pause:ICON.play;$('play').setAttribute('aria-label',p?'Pausa':'Avvia');if(!p){spoken='';try{speechSynthesis.cancel()}catch(e){}}}
-let over=0;
+// ---- voce: se il telefono non parla, lo si dice (l'elenco delle voci arriva in ritardo: si aspetta prima di avvisare)
+let heard=false,vTimer=0,vWait=0;
+const voices=()=>{try{return speechSynthesis.getVoices()||[]}catch(e){return[]}},itVoice=()=>{const l=voices().filter(v=>/^it([-_]|$)/i.test(v.lang||''));return l.find(v=>v.localService)||l[0]};
+const VOICE_HOW=()=>IOS?'Impostazioni, Accessibilità, Contenuto letto (o Contenuto pronunciato), Voci, Italiano':'Impostazioni, cerca “sintesi vocale”, poi scarica l’italiano';
+const VOICE_NO={none:()=>'Questo telefono non sa leggere ad alta voce da qui. Leggi le frasi sotto il video.',lang:()=>`Manca la voce italiana. Aggiungila da: ${VOICE_HOW()}.`,mute:()=>`La voce non parte. Controlla il volume e la voce italiana: ${VOICE_HOW()}.`};
+function voiceOff(why){voice=false;spoken='';speaking=0;clearTimeout(vTimer);clearTimeout(vWait);$('voice').setAttribute('aria-pressed',false);try{speechSynthesis.cancel()}catch(e){}if(why)toast(VOICE_NO[why](),12000)}
+function voiceCheck(n=0){ // si riprova per circa 3 secondi: su molti telefoni l'elenco all'inizio è vuoto o parziale
+ clearTimeout(vWait);if(!voice||itVoice())return;
+ if(n<6)return vWait=setTimeout(()=>voiceCheck(n+1),500);
+ if(voices().length)heard?toast('Manca la voce italiana: la lettura può suonare strana. Aggiungila da: '+VOICE_HOW()+'.',12000):voiceOff('lang')} // elenco vuoto: decide il fatto che parli o no
+function talk(text){spoken=text;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=itVoice();u.lang='it-IT';if(v)u.voice=v;u.rate=1.05;speaking=performance.now()+(cmp?0:7000);
+ u.onstart=()=>{heard=true;clearTimeout(vTimer)};u.onend=()=>{heard=true;clearTimeout(vTimer);if(u.text===spoken)speaking=0};
+ u.onerror=e=>{if(u.text!==spoken)return;speaking=0;const x=e&&e.error||'';if(/interrupted|cancell?ed/.test(x))return;clearTimeout(vTimer);if(voice)voiceOff(/language|voice-un/.test(x)?'lang':'mute')};
+ if(!heard){clearTimeout(vTimer);vTimer=setTimeout(()=>{if(voice&&!heard&&!document.hidden)voiceOff(voices().length&&!itVoice()?'lang':'mute')},4500)}
+ speechSynthesis.speak(u);try{speechSynthesis.resume()}catch(e){}}catch(e){speaking=0;if(voice)voiceOff('none')}}
+// avviso breve in alto: si chiude da solo o con la X
+let tT=0;
+function toast(s,ms=6000){const b=$('toast');clearTimeout(tT);b.innerHTML=`<span></span><button class="x" aria-label="Chiudi">${ICON.x}</button>`;b.firstChild.textContent=s;b.hidden=false;b.lastChild.onclick=()=>b.hidden=true;tT=setTimeout(()=>b.hidden=true,ms)}
+function setPlay(p){playing=p;speaking=0;$('play').innerHTML=p?ICON.pause:ICON.play;$('play').setAttribute('aria-label',p?'Pausa':'Avvia');if(!p){spoken='';clearTimeout(vTimer);try{speechSynthesis.cancel()}catch(e){}}}
+let over=0,hold=0; // fermo immagine a fine giro e all'inizio di un confronto
 const svg=(d,f)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${f?' class="f"':''}><path d="${d}"/></svg>`;
-const ICON={play:svg('M7 5l12 7-12 7z',1),pause:svg('M8 5h2v14H8zM14 5h2v14h-2z',1),ok:svg('M5 12l5 5 9-10'),lock:svg('M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z')};
+const ICON={play:svg('M7 5l12 7-12 7z',1),pause:svg('M8 5h2v14H8zM14 5h2v14h-2z',1),ok:svg('M5 12l5 5 9-10'),eye:svg('M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6z'),x:svg('M6 6l12 12M18 6L6 18')};
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing)pace(dt);
- if(playing&&!$('skill').hidden&&!(voice&&!cmp&&now<speaking)){if(t>=sc.d){over+=dt;if(over>1.4){t=0;over=0}}else t=Math.min(sc.d,t+dt*speed);render()}
+ if(playing&&!$('skill').hidden&&!(voice&&!cmp&&now<speaking)){const w=cmp?prWin(cmp):[0,sc.d],end=t>w[1]+.01?sc.d:w[1];if(hold>0)hold-=dt;else if(t>=end-1e-6){over+=dt;if(over>1.4){t=w[0];over=0;if(cmp)hold=.9}}else t=Math.min(end,t+dt*speed);render()}
  requestAnimationFrame(tick)}
 
 // ---- schermate
 const RIDGE='<svg class="ridge" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path style="fill:#1d3a63" d="M0 56V34L60 8l52 34 66-28 70 30 58-36 94 40v8z"/><path style="fill:var(--wave)" d="M0 56V46c70-18 130 6 200-4s130-20 200-2v16z"/></svg>';
 const YT=v=>`<a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video vero</a>`;
-function show(which){['page','skill','ask'].forEach(n=>$(n).hidden=which!==n);up=null;cmp=null;$('skill').classList.remove('cmp');if(which!=='skill')setPlay(false);if(which!=='page')$('tabs').hidden=true;awake(which==='skill')}
+function show(which){['page','skill','ask'].forEach(n=>$(n).hidden=which!==n);up=null;cmp=null;atRoot=false;vbk='';$('vista').hidden=true;$('skill').classList.remove('cmp');if(which!=='skill')setPlay(false);if(which!=='page')$('tabs').hidden=true;awake(which==='skill')}
 let up=null,cmp=null; // up: dove porta Indietro dentro un esercizio
 let lock=null,wantLock=false,lockT=0;
 async function awake(on){wantLock=on;clearTimeout(lockT);
@@ -1826,7 +1962,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(wantLo
 function header(title,back,count){$('h').textContent=title;$('back').hidden=!back;$('count').hidden=!count;$('count').textContent=count||'';$('net').hidden=!!back;const h=$('h');h.style.cssText='';if(h.scrollWidth>h.clientWidth)h.style.cssText='white-space:normal;font-size:20px'}
 function page(html,title='Lamine'){show('page');header(title,false);$('sport').hidden=!st.sport;$('sport').textContent=ski()?'Sci ⇄':'Snow ⇄';$('page').innerHTML=html;$('page').scrollTop=0}
 const SKI_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40L34 6q3-3 5 0M20 42L44 8"/></svg>',SNOW_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 34q-3 6 3 8t9-3l18-25q3-6-3-8t-9 3zM17 27l8 6M23 19l8 6"/></svg>';
-function go(name){unpush();if(!st.sport)name='now';tab=name;if(quiz){Object.assign(st,quiz.prev);quiz=null}[...$('tabs').children].forEach(b=>b.setAttribute('aria-current',b.dataset.tab===name));$('tabs').hidden=false;({now:home,path:pathView,help:helpView})[name]()}
+function go(name){const u=undo;undo=null;if(!st.sport)name='now';tab=name;if(quiz){Object.assign(st,quiz.prev);quiz=null}[...$('tabs').children].forEach(b=>b.setAttribute('aria-current',b.dataset.tab===name));$('tabs').hidden=false;({now:home,path:pathView,help:helpView})[name]();atRoot=true;level(name==='now'?0:1);if(u&&name==='now')undoBar(u)}
 function onclick(sel,fn){$('page').querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b))}
 function home(){
  if(!st.sport)return chooseSport();
@@ -1842,22 +1978,24 @@ function home(){
  <p class="note">Lamine non è un istruttore e non sostituisce un maestro. Casco sempre.</p>`);
  onclick('[data-k]',b=>openSkill(b.dataset.k));onclick('[data-skip]',b=>{st.skip[b.dataset.skip]=1;delete st.weak[b.dataset.skip];save();go('now')});onclick('[data-quiz]',()=>welcome());bindInstall();
 }
-const row=k=>{const d=st.done[k.id],r=ready(k);return `<button class="row ${d?'done':r?'':'lock'}" style="--c:${LC[k.lv]}" data-k="${k.id}"><i>${d?ICON.ok:r?'':ICON.lock}</i><b>${k.n}${!d&&!r?`<small>Prima: ${byId[k.req.find(x=>!st.done[x])].n}</small>`:!d&&k.extra?'<small>Facoltativo</small>':''}</b></button>`};
+const row=k=>{const d=st.done[k.id],r=ready(k);return `<button class="row ${d?'done':r?'':'lock'}" style="--c:${LC[k.lv]}" data-k="${k.id}"><i>${d?ICON.ok:r?'':ICON.eye}</i><b>${k.n}${!d&&!r?`<small>Anteprima. Ci arrivi dopo: ${byId[k.req.find(x=>!st.done[x])].n}</small>`:!d&&k.extra?'<small>Facoltativo</small>':''}</b></button>`};
 let prompt_=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;const c=$('icard');if(c){c.outerHTML=installCard();bindInstall()}});
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installed=()=>matchMedia('(display-mode:standalone)').matches||!!navigator.standalone;
+const CARD_DAYS=14; // chiusa con la X, può tornare dopo due settimane
 function installCard(){
- if(!window.PWA||installed())return'';
- return `<div class="card" id="icard"><h3 style="margin-top:0">Prima mettila sulla Home</h3><p>${IOS?'In Safari: tasto Condividi, poi “Aggiungi alla schermata Home”. I progressi fatti in Safari non passano all’icona.':'In Chrome: menu ⋮, poi “Installa app” o “Aggiungi a schermata Home”.'} Poi aprila dall’icona una volta con rete: dopo va anche senza.</p>${prompt_?'<button class="big go" id="inst">Installa ora</button>':''}</div>`;
+ if(!window.PWA||installed()||Math.abs(Date.now()-(st.noCard||0))<CARD_DAYS*864e5)return'';
+ return `<div class="card" id="icard"><button class="x" id="icx" aria-label="Chiudi questo avviso">${ICON.x}</button><h3 style="margin-top:0">Mettila sulla Home</h3><p>${IOS?'In Safari: tasto Condividi, poi “Aggiungi alla schermata Home”. I progressi di Safari non passano da soli all’icona: portali col codice, in Aiuto.':'In Chrome: menu ⋮, poi “Installa app” o “Aggiungi a schermata Home”.'} Poi aprila dall’icona una volta con rete: dopo va anche senza.</p>${prompt_?'<button class="big go" id="inst">Installa ora</button>':''}</div>`;
 }
-function bindInstall(){const b=$('inst');if(b)b.onclick=()=>{prompt_.prompt();prompt_=null;b.remove()}}
+function bindInstall(){const b=$('inst'),x=$('icx');if(b)b.onclick=()=>{if(prompt_)prompt_.prompt();prompt_=null;b.remove()};if(x)x.onclick=()=>{st.noCard=Date.now();save();$('icard').remove();toast('Chiuso. Le istruzioni restano in Aiuto.')}}
 function chooseSport(){
  page(`<div class="hero"><h2>Sci o snowboard?</h2><p>Un esercizio alla volta, con le animazioni. Puoi cambiare quando vuoi.</p>${RIDGE}</div>
  <button class="big sport" data-sp="ski">${SKI_ICON}<span>Sci<small>Due sci e due bastoncini</small></span></button>
  <button class="big sport" data-sp="snow">${SNOW_ICON}<span>Snowboard<small>Una tavola, di traverso</small></span></button>
  ${installCard()}
+ <details class="mv"><summary>Ho un codice dei progressi</summary><div><p>L’hai copiato da un altro telefono, o da Safari: incollalo qui.</p>${bkLoadHtml()}</div></details>
  <p class="note">Lamine non è un istruttore e non sostituisce un maestro. Casco sempre.</p>`);
- $('tabs').hidden=true;$('sport').hidden=true;bindInstall();
+ bkBind();$('tabs').hidden=true;$('sport').hidden=true;bindInstall();
  onclick('[data-sp]',b=>{st.sport=b.dataset.sp;save();useSport();go('now')});
 }
 function welcome(ask){
@@ -1871,8 +2009,9 @@ function welcome(ask){
  <button class="big lvl" data-s="${SP().START[0]}"><i class="pin" style="--c:${LC[2]}"></i><span>Uno o pochi giorni<small>${ski()?'Parto dallo spazzaneve':'Parto dalla scivolata sui talloni'}</small></span></button>
  <button class="big lvl" data-s="${SP().START[1]}"><i class="pin" style="--c:${LC[3]}"></i><span>Più uscite o stagioni<small>${ski()?'Parto dalla diagonale':'Parto dalle curve'}</small></span></button>
  ${installCard()}
+ ${started()?'':`<details class="mv"><summary>Ho un codice dei progressi</summary><div><p>L’hai copiato da un altro telefono, o da Safari: incollalo qui.</p>${bkLoadHtml()}</div></details>`}
  <p class="note">Lamine non è un istruttore e non sostituisce un maestro. Casco sempre.</p>`);
- if(started()){pushBack();$('back').hidden=false;$('net').hidden=true}
+ bkBind();if(started()){level(1);$('back').hidden=false;$('net').hidden=true}else level(0);
  onclick('[data-test]',()=>footTest(welcome));bindInstall();
  onclick('[data-st]',b=>{st.stance=b.dataset.st;save();$('page').querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('qfoot').textContent='Quale piede tieni davanti?';$('qfoot').style.color=''});
  let sure=0;
@@ -1894,7 +2033,7 @@ function answer(v){
  K.forEach(x=>{if(q.prev.done[x.id]&&!q.asked[x.id]&&ready(x))st.done[x.id]=1});
  quiz=null;save();go('now');
 }
-function setPane(i){pane=i;const k=cur;$('cv').setAttribute('aria-label','Animazione dell’esercizio. Tocca il riquadro piccolo per cambiare vista.');[...$('seg').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+function setPane(i){pane=i;const k=cur;$('cv').setAttribute('aria-label','Animazione dell’esercizio.');[...$('seg').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
  $('pane').innerHTML=[`<ol>${k.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${doveHtml(k.id)}`,`${probs(k.id).length?'<button class="why" id="why">Cosa è andato storto?<span>✗ e ✓ a confronto ›</span></button>':''}<p>${k.err}</p>`,`<p>${k.ok}</p>`,`<div class="vid">${k.v?YT(k.v):''}<a href="https://www.youtube.com/results?search_query=${encodeURIComponent((ski()?'sci ':'snowboard ')+k.n+' tutorial')}" target="_blank" rel="noopener">${k.v?'Cerca altri':'Cerca video su YouTube'}</a></div><p class="note" style="margin:4px 0 0">${k.v?'':'Qui basta l’animazione. '}Per i video serve rete.</p>`][i];if($('why'))$('why').onclick=()=>ask(k.id);$('pane').scrollTop=0;more();requestAnimationFrame(()=>{render();more()})}
 function more(){const p=$('pane');p.classList.remove('more');p.classList.toggle('more',p.scrollHeight-p.clientHeight-p.scrollTop>6)}
 $('pane').onscroll=more;
@@ -1902,8 +2041,8 @@ let opened=0,touched=0;
 function openSkill(id,tip){
  remember();opened=performance.now();
  $('sport').hidden=true;
- cur=byId[id];sc=scene(cur.sc);speed=1;$('slow').setAttribute('aria-pressed',false);pushBack();
- t=0;over=0;spoken='';swap=false;show('skill');
+ cur=byId[id];sc=scene(cur.sc);speed=1;$('slow').setAttribute('aria-pressed',false);level(base()+1);
+ t=0;over=0;hold=0;spoken='';swap=false;show('skill');
  header(cur.n,true,quiz?'':st.done[id]?'✓ fatto':'');
  $('seg').innerHTML=['Come fare','Errore','Ci riesci se','Video'].map((x,i)=>`<button>${x}</button>`).join('');
  [...$('seg').children].forEach((b,i)=>b.onclick=()=>setPane(i));setPane(quiz?2:0);if(tip&&!quiz){$('pane').insertAdjacentHTML('afterbegin',`<p class="tip"><strong>Pensa solo a questo:</strong> ${tip.fix}</p>`);more()}
@@ -1911,38 +2050,43 @@ function openSkill(id,tip){
  if(quiz){header('Ti riesce? '+cur.n,true);$('act').innerHTML='<button data-a="0">No</button><button data-a="1">A volte</button><button class="yes" data-a="2">Sì, sicuro</button>';[...$('act').children].forEach(b=>b.onclick=()=>answer(+b.dataset.a))}
  else{const miss=cur.req.filter(r=>!st.done[r]).map(r=>byId[r]);
   if(st.done[id]){$('act').innerHTML='<button id="a1">Segna da rifare</button><button class="yes" id="a2">Prossimo</button>';$('a1').onclick=()=>{unmark(id);st.weak[id]=1;save();openSkill(id)};$('a2').onclick=nextOrHome}
-  else if(miss.length){$('act').innerHTML=`<button id="a1">Prima: ${miss[0].n}</button>`;$('a1').onclick=()=>openSkill(miss[0].id)}
-  else{$('act').innerHTML='<button id="a1">Non ancora</button><button class="yes" id="a2">Ci riesco ✓</button>';$('a2').onclick=()=>{mark(id);nextOrHome()};
+  else if(miss.length){$('act').innerHTML=`<p class="pre">${ICON.eye}<span><b>Anteprima:</b> ci arrivi dopo <b>${miss[0].n}</b></span></p><button id="a1" aria-label="Portami a ${miss[0].n}">Portami lì</button>`;$('a1').onclick=()=>openSkill(miss[0].id)}
+  else{$('act').innerHTML='<button id="a1">Non ancora</button><button class="yes" id="a2">Ci riesco ✓</button>';$('a2').onclick=()=>{undo={s:JSON.stringify(st),tab,txt:`✓ Segnato: <b>${byId[id].n}</b>`,back:()=>openSkill(id)};mark(id);nextOrHome()};
    $('a1').onclick=()=>{st.weak[id]=1;save();probs(id).length?ask(id):slowly(id)}}
  }
  setPlay(!matchMedia('(prefers-reduced-motion:reduce)').matches);if(!playing)t=0;requestAnimationFrame(render);
 }
 function nextOrHome(){go('now')}
+// ---- Annulla: rimette i progressi com'erano, uguali
+let undo=null;
+function undoBar(u){$('page').insertAdjacentHTML('afterbegin',`<div class="undo" role="status"><span>${u.txt}</span><button id="undo">Annulla</button></div>`);$('undo').onclick=()=>{putBack(u.s);tab=u.tab;u.back?u.back():go(tab)}}
+function putBack(s){const o=JSON.parse(s);Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,o);save();useSport();theme()}
 // ---- "Cosa è andato storto?": il problema con parole tue, poi sbagliato e giusto a confronto
 const probs=id=>PAIRS[id]||[],tipOf=id=>probs(id)[st.why[id]];
 function slowly(id){ // nessuno di questi: si rivede piano, con l'errore tipico e il ripasso
  openSkill(id);if(quiz)return;speed=.5;$('slow').setAttribute('aria-pressed',true);const p=byId[cur.req[cur.req.length-1]];[...$('seg').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===1));
  $('pane').innerHTML=`<p><strong>Rallento.</strong> Errore tipico: ${cur.err}</p>${p?`<p><button id="rip">Ripassa: ${p.n}</button></p>`:''}`;if(p)$('rip').onclick=()=>openSkill(p.id);$('pane').scrollTop=0;more()}
 function ask(id){
- remember();cur=byId[id];pushBack();show('ask');$('sport').hidden=true;header('Cosa è andato storto?',true);up=()=>openSkill(id);opened=performance.now();
+ remember();cur=byId[id];level(base()+2);show('ask');$('sport').hidden=true;header('Cosa è andato storto?',true);up=()=>openSkill(id);opened=performance.now();
  $('ask').innerHTML=`<p class="askn">${cur.n}. Tocca quello che ti succede.</p>${probs(id).map((p,i)=>`<button class="pb" data-p="${i}"><canvas width="1" height="1" aria-hidden="true"></canvas><span><b>${p.q}</b><small>${p.bc}</small></span>${svg('M9 5l7 7-7 7')}</button>`).join('')}<button class="big" data-none>Nessuno di questi<small>Rivedi l’esercizio al rallentatore</small></button>`;$('ask').scrollTop=0;
- $('ask').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(quick())return;const i=+b.dataset.p;if(!quiz&&!st.done[id]){st.why[id]=i;save()}compare(id,i)});$('ask').querySelector('[data-none]').onclick=()=>{if(!quick())slowly(id)};thumbs()}
+ $('ask').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(quick())return;const i=+b.dataset.p;if(!quiz&&!st.done[id]&&ready(byId[id])){st.why[id]=i;save()}compare(id,i)});$('ask').querySelector('[data-none]').onclick=()=>{if(!quick())slowly(id)};thumbs()}
 const quick=()=>{const q=touched-opened;return q>0&&q<350}; // doppio tocco coi guanti
 function thumbs(){if($('ask').hidden||!cur)return;const ks=sc,kt=t;$('ask').querySelectorAll('canvas').forEach((cv,i)=>{const p=probs(cur.id)[i],r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!p||!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const g=cv.getContext('2d');sc=p.bad;t=sc.d*(sc.tt||.42);const s=skState(t),c=Object.assign({z:1.86,y:.87},sc.cam||{});c.z*=1.05;g.save();skFrame(g,0,0,cv.width,cv.height,c,s,0);g.restore()});sc=ks;t=kt}
+function prWin(p){const w=(typeof PR_T==='object'&&PR_T[p.id]||[])[PAIRS[p.id].indexOf(p)],d=p.sc.d;return w||[d*.35,d,d*.5]} // [da, a, momento in cui si vede di più]
 function compare(id,i,from){
- remember();opened=performance.now();const p=probs(id)[i];cur=byId[id];sc=p.sc;prMode=0;speed=1;$('slow').setAttribute('aria-pressed',false);pushBack();t=0;over=0;spoken='';swap=false;show('skill');cmp=p;$('skill').classList.add('cmp');$('sport').hidden=true;header(p.q,true);
+ remember();opened=performance.now();const p=probs(id)[i];cur=byId[id];sc=p.sc;prMode=0;speed=1;$('slow').setAttribute('aria-pressed',false);level(base()+(from?1:3));t=prWin(p)[0];over=0;hold=.9;spoken='';swap=false;show('skill');cmp=p;$('skill').classList.add('cmp');$('sport').hidden=true;header(p.q,true);
  up=from?()=>go(from):()=>ask(id);
  $('seg').innerHTML=['Insieme','✗ Sbagliato','✓ Giusto'].map(x=>`<button>${x}</button>`).join('');const m=n=>{prMode=n;[...$('seg').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===n));$('cv').setAttribute('aria-label',`${n!==2?'Sbagliato: '+p.bc+'. ':''}${n!==1?'Giusto: '+p.gc+'. ':''}Tocca un riquadro per ingrandirlo.`);render()};p.mode=m;[...$('seg').children].forEach((b,n)=>b.onclick=()=>m(n));
  $('pane').innerHTML=`<p><strong>Perché:</strong> ${p.why}</p><p class="fix"><strong>Fai così:</strong> ${p.fix}</p>`;$('pane').scrollTop=0;
  $('act').innerHTML=`<button id="a1">${from?'Vai all’esercizio':'Altri problemi'}</button><button class="yes" id="a2">${quiz?'Torna alla domanda':'Riprovo'}</button>`;$('a1').onclick=()=>from?openSkill(id):ask(id);$('a2').onclick=()=>openSkill(id,p);
- const still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)t=sc.d*.45;setPlay(!still);m(0);requestAnimationFrame(()=>{render();more()})}
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)t=prWin(p)[2];setPlay(!still);m(0);requestAnimationFrame(()=>{render();more()})}
 // torna dov'eri: sezioni aperte e scorrimento di Percorso e Aiuto
 let mem=null;
 function remember(){if(!$('page').hidden&&tab!=='now'&&$('page').querySelector('details'))mem={tab,s:$('page').scrollTop,o:[...$('page').querySelectorAll('details')].map(d=>d.open)}}
 function restore(){if(!mem||mem.tab!==tab)return;const d=$('page').querySelectorAll('details');if(d.length===mem.o.length)d.forEach((x,i)=>x.open=mem.o[i]);$('page').scrollTop=mem.s;mem=null}
 function pathView(){
  const nx=nextSkill();
- page(LV.map((n,l)=>{const ks=K.filter(k=>k.lv===l),d=ks.filter(k=>st.done[k.id]).length;
+ page(`<p class="look">${ICON.eye}<span>Puoi guardare tutto. Si segna un passo alla volta.</span></p>`+LV.map((n,l)=>{const ks=K.filter(k=>k.lv===l),d=ks.filter(k=>st.done[k.id]).length;
   return `<details ${nx&&nx.lv===l?'open':''}><summary><i class="pin" style="--c:${LC[l]}"></i>${n}<small class="note">${d}/${ks.length}</small></summary><div class="trail">${ks.map(row).join('')}</div></details>`}).join(''),'Il percorso');
  onclick('[data-k]',b=>openSkill(b.dataset.k));restore();
 }
@@ -1965,10 +2109,13 @@ function helpView(){
  ${d('Ho paura','<p>È normale. Non forzare.</p><ul><li>Torna dove ti senti sicuro</li><li>Fermati, respira, guarda la pista libera</li><li>Guarda dove vuoi andare, non i tuoi piedi</li><li>Meglio una discesa facile fatta bene</li></ul>')}
  ${d('La giornata giusta','<ul><li>Riscaldati prima della prima discesa</li><li>Inizia da un esercizio che già ti riesce</li><li>Pause e acqua spesso</li><li>Stanco o infreddolito: fermati. L’ultima discesa “per forza” è da evitare</li></ul>')}
  <h3 style="margin:14px 0 6px">Come si usa l’app</h3>
- ${d('Da dove parto','<ul><li><strong>Adesso</strong>: il prossimo esercizio per te. Tocca “Fammi vedere”</li><li><strong>Rifai il controllo del livello</strong>: se sai già fare qualcosa</li><li><strong>Percorso</strong>: tutti gli esercizi. Col lucchetto, prima serve quello indicato</li><li>Il tasto in alto cambia tra sci e snowboard</li></ul>')}
- ${d('I comandi del video','<ul><li>Pausa, passo avanti e indietro, barra per scorrere</li><li><strong>Lento</strong>: al rallentatore</li><li><strong>Voce</strong>: legge le frasi (dipende dal telefono)</li><li>Se c’è un riquadro piccolo, toccalo per cambiare vista</li><li>Sotto: Come fare, Errore, Ci riesci se, Video</li></ul>')}
- ${d('Ci riesco e Non ancora','<ul><li><strong>Ci riesco</strong>: salva e passa avanti</li><li><strong>Non ancora</strong>: scegli il problema e confronta ✗ sbagliato e ✓ giusto</li><li>Tocca un riquadro per ingrandirlo, poi <strong>Riprovo</strong></li></ul>')}
- ${d('Senza rete e sul telefono','<ul><li><strong>✓ Rete</strong>: connesso, cerca aggiornamenti da solo</li><li><strong>✓ senza rete</strong>: funziona lo stesso. I video no</li><li>Mettila sulla Home: su iPhone da Safari, Condividi, “Aggiungi alla schermata Home”. Su Android da Chrome, menu ⋮</li><li>I progressi restano solo su questo telefono. Se cancelli i dati, si perdono</li><li>In pista guarda il telefono solo da fermo, al bordo</li></ul>')}
+ ${d('Da dove parto','<ul><li><strong>Adesso</strong>: il prossimo esercizio per te. Tocca “Fammi vedere”</li><li><strong>Rifai il controllo del livello</strong>: se sai già fare qualcosa</li><li><strong>Percorso</strong>: tutti gli esercizi, in ordine</li><li>Il tasto in alto cambia tra sci e snowboard</li><li><strong>Indietro</strong> del telefono: torna alla schermata di prima. Da Percorso e Aiuto torna ad Adesso</li></ul>')}
+ ${d('Guardare gli esercizi più avanti','<ul><li>In Percorso puoi aprire <strong>tutto</strong>: video, errori e consigli</li><li>Con l’occhio è un’<strong>anteprima</strong>: dice dopo quale esercizio ci arrivi. <strong>Portami lì</strong> te lo apre</li><li>Si segna un passo alla volta: “Ci riesco” ti porta sempre al prossimo consigliato</li></ul>')}
+ ${d('I comandi del video','<ul><li>Pausa, passo avanti e indietro, barra per scorrere</li><li><strong>Cambia vista</strong>: guardi lo stesso gesto da un altro punto. Va bene anche toccare il riquadro piccolo. Dove manca, basta una vista</li><li><strong>Lento</strong>: al rallentatore</li><li><strong>Voce</strong>: legge le frasi in italiano. Se il telefono non ha la voce italiana, l’app te lo dice e ti spiega dove aggiungerla</li><li>Sotto: Come fare, Errore, Ci riesci se, Video</li></ul>')}
+ ${d('Ci riesco e Non ancora','<ul><li><strong>Ci riesco</strong>: salva e passa avanti. Premuto per sbaglio? Tocca subito <strong>Annulla</strong>, in alto</li><li><strong>Non ancora</strong>: scegli il problema e confronta ✗ sbagliato e ✓ giusto</li><li>Il confronto parte dove l’errore si vede già e ripete quel pezzo. Per vedere come nasce, porta la barra all’inizio</li><li>Tocca un riquadro per ingrandirlo, poi <strong>Riprovo</strong></li></ul>')}
+ ${d('Mettila sulla Home',`<ul><li><strong>iPhone</strong>: apri in Safari, tasto Condividi, “Aggiungi alla schermata Home”</li><li><strong>Android</strong>: apri in Chrome, menu ⋮, “Installa app” o “Aggiungi a schermata Home”</li><li>Poi aprila dall’icona una volta con rete: dopo va anche senza</li><li>Su iPhone i progressi di Safari non passano da soli all’icona: usa il codice qui sotto</li></ul>${prompt_?'<div class="set" style="margin-top:10px"><button class="go" id="inst">Installa ora</button></div>':''}`)}
+ <details id="dbk"><summary>Salva i progressi, cambia telefono</summary><div><p>I progressi restano solo su questo telefono. Con un <strong>codice</strong> li porti su un altro, o da Safari all’icona sulla Home.</p><h4>1. Salva: il tuo codice</h4>${bkSaveHtml()}<h4>2. Riprendi: incolla un codice</h4>${bkLoadHtml()}</div></details>
+ ${d('Senza rete','<ul><li><strong>✓ Rete</strong>: connesso, cerca aggiornamenti da solo</li><li><strong>✓ senza rete</strong>: funziona lo stesso. I video no</li><li>Se cancelli i dati del browser, i progressi si perdono: salva prima il codice</li><li>In pista guarda il telefono solo da fermo, al bordo</li></ul>')}
  <h3 style="margin:14px 0 6px">Da sapere</h3>
  ${d('Emergenza in pista','<a class="call" href="tel:112">Chiama il 112</a><p>Poi: segnala il punto piantando tavola o sci a X più a monte. Aiuta, resta, lascia i tuoi dati. Polso dolorante o colpo in testa: fermati e fatti vedere.</p>')}
  ${d('Regole in pista (FIS)','<ul><li>Rispetta gli altri e controlla la velocità</li><li>Chi è davanti e a valle ha precedenza</li><li>Sorpassa con spazio</li><li>Prima di partire o risalire guarda a monte e a valle</li><li>Fermati solo al bordo, dove ti vedono. Se cadi, libera subito la pista</li><li>Non fermarti in strettoie o dietro un dosso</li><li>Incidente: soccorso e dati personali sono obbligatori</li><li>Vietato sciare ubriachi o drogati</li><li>A piedi solo ai bordi</li><li>Rispetta i cartelli</li></ul>')}
@@ -1982,7 +2129,8 @@ function helpView(){
  onclick('[data-k]',b=>openSkill(b.dataset.k));onclick('[data-cmp]',b=>{const[a,i]=b.dataset.cmp.split(':');compare(a,+i,'help')});
  $('page').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{st.chk[c.dataset.c]=c.checked;save()});
  onclick('[data-th]',b=>{st.theme=b.dataset.th;save();theme();$('page').querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- if($('ftest'))$('ftest').onclick=()=>footTest(helpView);
+ bindInstall();bkBind();
+ if($('ftest'))$('ftest').onclick=()=>footTest(()=>go('help'));
  if($('stance'))$('stance').onclick=()=>{st.stance=goofy()?'regular':'goofy';save();$('stx').textContent='Piede davanti: '+stTxt()};
  let armed=0;$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='Tocca ancora per azzerare';return}['done','weak','why','skip'].forEach(n=>st[n]=clearSport(st[n]));st[SP().key]=0;save();go('now')};
  restore();
@@ -2011,20 +2159,24 @@ function drawFeet(g,n,u){
  if(n===0&&phase<2){const y=398-26*Math.max(0,Math.sin(u*4)),a=[[300,y+8],[300,y-44]];line(g,a,pal.panel,22);line(g,[[284,y-26],[300,y-46],[316,y-26]],pal.panel,22);line(g,a,pal.go,12);line(g,[[284,y-26],[300,y-46],[316,y-26]],pal.go,12)}
  pill(g,'avanti',12,30,24,{al:'left',arrow:1});pill(g,side?'Se va il DESTRO: goofy':'Se va il SINISTRO: regular',588,30,24,{al:'right'});
 }
-// tasto indietro del telefono: una sola voce in cronologia, tolta quando si esce dai pulsanti dell'app
-let wantBack=false,skipPop=false;
-function pushBack(){wantBack=true;try{if(!history.state)history.pushState({s:1},'')}catch(e){}}
-function unpush(){wantBack=false;try{if(history.state&&!skipPop){skipPop=true;history.back()}}catch(e){}}
+// tasto indietro del telefono: ogni schermata ha un livello (0 Adesso, 1 Percorso e Aiuto, poi esercizio, elenco, confronto) e la cronologia lo segue
+let have=0,want=0,moving=false,movT=0,atRoot=false;
+const base=()=>tab==='now'?0:1;
+function syncBack(){if(moving)return;try{
+ while(have<want)history.pushState({d:++have},'');
+ if(have>want){moving=true;clearTimeout(movT);movT=setTimeout(()=>{if(moving){moving=false;have=stateD();syncBack()}},900);history.go(want-have)}}catch(e){moving=false;have=want}}
+const stateD=()=>{try{return history.state&&history.state.d|0||0}catch(e){return 0}};
+function level(n){want=n;syncBack()}
 function footTest(ret){
- remember();pushBack();
+ remember();const lv=base()||started()?2:1;
  let n=0,left=0,t0=performance.now();
- const exit=()=>{unpush();ret()};
+ const exit=()=>ret();
  const step=()=>{t0=performance.now();const T=TESTS[n];
   page(`<div class="ft"><h2>Prova ${n+1} di 3: ${T[0]}</h2><p>${T[1]}</p>
   <canvas id="feet" width="1200" height="840" role="img" aria-label="${T[2].join(' ')}" style="display:block;width:100%;max-width:420px;max-height:36vh;object-fit:contain;margin:0 auto;border-radius:14px;touch-action:auto"></canvas>
   <p id="fsay" style="min-height:2.8em;font-weight:600"></p>
   <div class="act"><button data-f="1">Sinistro</button><button data-f="0">Destro</button></div>
-  <button class="big" data-x style="margin-top:8px;text-align:center">Indietro</button></div>`,'Quale piede?');
+  <button class="big" data-x style="margin-top:8px;text-align:center">Indietro</button></div>`,'Quale piede?');up=exit;level(lv);
   onclick('[data-x]',exit);
   onclick('[data-f]',b=>{left+=+b.dataset.f;if(++n<3)step();else done()});
   const cv=$('feet'),g=cv.getContext('2d');g.scale(2,2);
@@ -2036,28 +2188,29 @@ function footTest(ret){
   page(`<h2>${reg?'Prova regular: sinistro davanti':'Prova goofy: destro davanti'}</h2>
   <p>${sure?'Tre prove su tre d’accordo.':'Due prove su tre: non è sicuro.'} È un indizio, non una sentenza.</p>
   <p><strong>Conferma sulla neve:</strong> al noleggio chiedi attacchi “duck” (+15° e -15°): vanno bene nei due versi. In piano prova a spingerti e scivolare con un piede, poi con l’altro. Tieni quello più naturale.</p>
-  <button class="big yes" data-ok>Uso ${reg?'regular':'goofy'}</button><button class="big" data-again style="text-align:center">Rifai le prove</button><button class="big" data-x style="text-align:center">Indietro</button>`,'Quale piede?');
+  <button class="big yes" data-ok>Uso ${reg?'regular':'goofy'}</button><button class="big" data-again style="text-align:center">Rifai le prove</button><button class="big" data-x style="text-align:center">Indietro</button>`,'Quale piede?');up=exit;
   onclick('[data-ok]',()=>{st.stance=reg?'regular':'goofy';save();exit()});
   onclick('[data-again]',()=>footTest(ret));onclick('[data-x]',exit);
  };
  step();
 }
 // ---- comandi
-const goUp=()=>{const f=up;if(!f)return go(tab);up=null;f()};
+const goUp=()=>{const f=up;if(!f)return go(atRoot?'now':tab);up=null;f()}; // da Percorso e Aiuto si torna ad Adesso
 $('back').onclick=goUp;
 $('sport').onclick=()=>{if(quiz){Object.assign(st,quiz.prev);quiz=null}st.sport=ski()?'snow':'ski';save();useSport();go('now')};
-addEventListener('popstate',()=>{if(skipPop){skipPop=false;if(wantBack)pushBack();return}goUp()});
+addEventListener('popstate',()=>{have=stateD();if(moving){moving=false;clearTimeout(movT);return syncBack()}if(have<want)goUp();else syncBack()});
 // coi guanti il doppio tocco è facile: il secondo non deve rispondere alla schermata appena aperta
 document.addEventListener('touchstart',()=>{touched=performance.now()},{passive:true,capture:true});
 $('act').addEventListener('click',e=>{const q=touched-opened;if(q>0&&q<350){e.stopPropagation();e.preventDefault()}},true);
 [...$('tabs').children].forEach(b=>b.onclick=()=>{mem=null;go(b.dataset.tab)});
 $('play').onclick=()=>{setPlay(!playing);render()};
-function step(d){const k=sc.ski?sc.times:sc.front?sc.k.map(f=>f.t):sc.r[sc.side||0].k.map(f=>f[0]);setPlay(false);const n=d>0?k.find(x=>x>t+.05):[...k].reverse().find(x=>x<t-.05);t=n===undefined?(d>0?sc.d:0):n;over=0;render()}
+function step(d){hold=0;const k=sc.ski?sc.times:sc.front?sc.k.map(f=>f.t):sc.r[sc.side||0].k.map(f=>f[0]);setPlay(false);const n=d>0?k.find(x=>x>t+.05):[...k].reverse().find(x=>x<t-.05);t=n===undefined?(d>0?sc.d:0):n;over=0;render()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('slow').onclick=()=>{speed=speed===1?.5:1;$('slow').setAttribute('aria-pressed',speed<1)};
-if(!('speechSynthesis'in window))$('voice').hidden=true;
-$('voice').onclick=()=>{voice=!voice;spoken='';speaking=0;$('voice').setAttribute('aria-pressed',voice);try{if(!voice)speechSynthesis.cancel()}catch(e){}render();if(voice&&!playing)talk(cmp?cmp.q+'. '+cmp.why+' '+cmp.fix:$('say').textContent)};
-$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(cmp){if(quick())return;return cmp.mode(prMode?0:prHit&&(prHit.st?y>prHit.h:x>prHit.w)?2:1)}if(hit&&x>=hit[0]&&x<=hit[0]+hit[2]&&y>=hit[1]&&y<=hit[1]+hit[2]){swap=!swap;render()}};
+$('voice').onclick=()=>{if(voice)return voiceOff();if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance)return toast(VOICE_NO.none());
+ voice=true;heard=false;spoken='';speaking=0;$('voice').setAttribute('aria-pressed',true);render();talk(cmp?cmp.q+'. '+cmp.why+' '+cmp.fix:$('say').textContent);voiceCheck()};
+const turn=()=>{if(!hit||cmp)return;swap=!swap;vbk='';render()};$('vista').onclick=turn;
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(cmp){if(quick())return;return cmp.mode(prMode?0:prHit&&(prHit.st?y>prHit.h:x>prHit.w)?2:1)}if(hit&&x>=hit[0]&&x<=hit[0]+hit[2]&&y>=hit[1]&&y<=hit[1]+hit[2])turn()};
 addEventListener('resize',()=>{palette();render();thumbs();if(!$('skill').hidden)more()});
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{palette();render();thumbs()});
 function renderSkiView(){
@@ -2066,19 +2219,19 @@ function renderSkiView(){
  if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
  const g=cv.getContext('2d',{alpha:false});g.setTransform(1,0,0,1,0,0);if(sc.pair){g.fillStyle=pal.bg;g.fillRect(0,0,W,H)}
  $('seek').value=Math.round(t/sc.d*1000);
- if(sc.pair){hit=null;g.save();renderPair(g,W,H,d);g.restore();const x=sc.pair.q+'. '+sc.pair.why+' '+sc.pair.fix;if(voice&&playing&&x!==spoken)talk(x);return}
- g.save();const o=renderSki(g,W,H,d);g.restore();hit=o.hit?o.hit.map(v=>v/d):null;
+ if(sc.pair){hit=null;vista(0,0);g.save();renderPair(g,W,H,d);g.restore();const x=sc.pair.q+'. '+sc.pair.why+' '+sc.pair.fix;if(voice&&playing&&x!==spoken)talk(x);return}
+ g.save();const o=renderSki(g,W,H,d);g.restore();hit=o.hit?o.hit.map(v=>v/d):null;hitBtn=o.btn?o.btn.map(v=>v/d):null;vista(W/d,H/d);
  if($('say').textContent!==o.text){$('say').textContent=o.text;$('say').scrollTop=0}
  if(voice&&playing&&o.text!==spoken)talk(o.text);
 }
 function theme(){const h=document.documentElement;if(st.theme)h.dataset.theme=st.theme;else h.removeAttribute('data-theme');palette()}
-$('seek').oninput=()=>{setPlay(false);t=$('seek').value/1000*sc.d;over=0;render()};
+$('seek').oninput=()=>{setPlay(false);hold=0;t=$('seek').value/1000*sc.d;over=0;render()};
 if(window.PWA&&'serviceWorker'in navigator){let n=0;
 const net=async()=>{const me=++n;let on=false;if(navigator.onLine!==false){try{const c=window.AbortController?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),5000);on=(await fetch('sw.js?ping='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined})).ok;clearTimeout(tm)}catch(e){}}
  if(me!==n)return;if(on){$('net').textContent='✓ Rete';navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}else caches.match('index.html').then(r=>{if(r&&me===n)$('net').textContent='✓ senza rete'})};
 net();addEventListener('online',net);addEventListener('offline',net);document.addEventListener('visibilitychange',()=>{if(!document.hidden)net()})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-try{if(history.state)history.replaceState(null,'')}catch(e){}
+have=stateD();
 theme();setPlay(false);go('now');requestAnimationFrame(tick);
 
 </script>
