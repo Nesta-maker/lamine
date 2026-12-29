@@ -350,7 +350,9 @@ function welcome(){
  <button class="big" data-s="slip-t">Uno o pochi giorni<small>Parto dalla scivolata sui talloni</small></button>
  <button class="big" data-s="j-t">Più uscite o stagioni<small>Parto dalle curve</small></button>
  <h3 style="margin-top:14px">Quale piede tieni davanti?</h3>
- <div class="seg"><button data-st="regular" aria-pressed="${!goofy()}">Sinistro (regular)</button><button data-st="goofy" aria-pressed="${goofy()}">Destro (goofy)</button></div>`);
+ <div class="seg"><button data-st="regular" aria-pressed="${!goofy()}">Sinistro (regular)</button><button data-st="goofy" aria-pressed="${goofy()}">Destro (goofy)</button></div>
+ <button class="big" data-test style="margin-top:8px">Non lo so<small>Tre prove animate per capirlo</small></button>`);
+ onclick('[data-test]',()=>footTest(welcome));
  onclick('[data-st]',b=>{st.stance=b.dataset.st;save();welcome()});
  let sure=0;
  onclick('[data-s]',b=>{const s=b.dataset.s;
@@ -412,12 +414,56 @@ function helpView(){
  ${d('Prima di salire',chk('casco','Casco (obbligatorio anche da adulto)')+chk('rc','Assicurazione danni a terzi (obbligatoria)')+chk('polsi','Polsiere')+chk('imb','Pantaloncini imbottiti, ginocchiere')+chk('abb','Guanti, maschera, crema, acqua')+chk('warm','Riscaldamento 8 minuti'))}
  ${d('Al noleggio','<ul><li>Attacchi: circa +15° davanti e -12° dietro (o +12/-9)</li><li>Distanza: circa la larghezza delle spalle</li><li>Scarponi stretti, tallone fermo</li><li>Di’ quale piede va davanti</li></ul>')}
  ${d('Snowpark: etichetta',"<ul><li>Guarda la struttura prima di provarla</li><li>Parti dal piccolo</li><li>Aspetta il turno e annuncia la partenza</li><li>Mai fermo su stacco o atterraggio</li></ul>")}
- ${d('Impostazioni',`<p>Piede davanti: ${goofy()?'destro (goofy)':'sinistro (regular)'}</p><button id="stance">Cambia piede</button> <button id="reset">Azzera i progressi</button>`)}
+ ${d('Impostazioni',`<p>Piede davanti: ${goofy()?'destro (goofy)':'sinistro (regular)'}</p><button id="stance">Cambia piede</button> <button id="ftest">Non lo so: fai le prove</button> <button id="reset">Azzera i progressi</button>`)}
  <p style="color:var(--mute)">Questa guida non sostituisce un maestro. Per trick e salti chiedine uno.</p>`,'Aiuto');
  onclick('[data-k]',b=>openSkill(b.dataset.k));
  $('page').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{st.chk[c.dataset.c]=c.checked;save()});
+ $('ftest').onclick=()=>footTest(helpView);
  $('stance').onclick=()=>{st.stance=goofy()?'regular':'goofy';save();helpView()};
  let armed=0;$('reset').onclick=()=>{if(!armed){armed=1;$('reset').textContent='Tocca ancora per azzerare';return}st.done={};st.weak={};st.started=0;save();go('now')};
+}
+// ---- quale piede davanti: tre prove viste dall'alto
+const TESTS=[
+ ['La spinta','Piedi uniti, spazio libero. Un amico ti spinge piano da dietro. Quale piede parte per primo?',['Stai dritto, piedi uniti.','Spinta leggera da dietro.','Un piede va avanti da solo: guarda quale.']],
+ ['Il gradino','Fermati davanti a una scala. Sali senza pensarci. Con quale piede parti?',['Davanti al gradino, piedi pari.','Sali senza pensare.','Il primo piede che sale: quello conta.']],
+ ['La scivolata','In calzini, pavimento liscio, niente spigoli vicino. Due passi e scivola piano. Quale piede va avanti?',['Spazio libero, due passi piccoli.','Scivola piano, ginocchia morbide.','Guarda quale piede è davanti.']]];
+function drawFeet(g,n,u){
+ g.clearRect(0,0,600,420);g.fillStyle=pal.snow;g.fillRect(0,0,600,420);
+ const phase=u<1.6?0:u<3.2?1:2,side=Math.floor(u/4.8)%2,m=Math.min(1,Math.max(0,(u%4.8-1.9)/1.2)),e=m*m*(3-2*m);
+ if(n===1){g.fillStyle=pal.line;g.fillRect(90,60,420,120);line(g,[[90,180],[510,180]],pal.mute,6)}
+ [0,1].forEach(i=>{const lead=i===side,x=i?370:230;let y=290;
+  if(n===2)y-=lead?150*e:70*e;else if(lead)y-=150*e;
+  const col=i?pal.toe:pal.heel,k=n===1&&lead?1+.12*Math.sin(Math.PI*e):1;
+  g.save();g.translate(x,y);g.scale(k,k);g.fillStyle=col;g.beginPath();g.ellipse(0,-18,34,52,0,0,7);g.fill();g.beginPath();g.ellipse(0,52,26,30,0,0,7);g.fill();g.restore();
+  txt(g,i?'DESTRO':'SINISTRO',x,y+116,col,28,'center')});
+ if(n===0&&phase<2){const y=410-30*Math.max(0,Math.sin(u*4));line(g,[[300,y+5],[300,y-45]],pal.ink,12);line(g,[[288,y-28],[300,y-46],[312,y-28]],pal.ink,12)}
+ txt(g,'↑ avanti',14,34);txt(g,side?'Se va il DESTRO: goofy':'Se va il SINISTRO: regular',586,34,pal.ink,26,'right');
+}
+function footTest(ret){
+ let n=0,left=0,t0=performance.now();
+ const exit=()=>ret();
+ const step=()=>{t0=performance.now();const T=TESTS[n];
+  page(`<h2>Prova ${n+1} di 3: ${T[0]}</h2><p>${T[1]}</p>
+  <canvas id="feet" width="600" height="420" role="img" aria-label="${T[2].join(' ')}" style="display:block;width:100%;max-width:420px;max-height:36vh;object-fit:contain;margin:0 auto;border-radius:10px;touch-action:auto"></canvas>
+  <p id="fsay" style="min-height:2.8em;font-weight:600"></p>
+  <div class="seg"><button data-f="1">Sinistro</button><button data-f="0">Destro</button></div>
+  <button class="big" data-x style="margin-top:8px">Indietro</button>`,'Quale piede?');
+  onclick('[data-x]',exit);
+  onclick('[data-f]',b=>{left+=+b.dataset.f;if(++n<3)step();else done()});
+  const cv=$('feet'),g=cv.getContext('2d');
+  const loop=now=>{if(!cv.isConnected||$('page').hidden)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches,u=still?3.4:Math.max(0,(now-t0)/1000);
+   drawFeet(g,n>2?2:n,u);const s=T[2][u%4.8<1.6?0:u%4.8<3.2?1:2],p=$('fsay');if(p&&p.textContent!==s)p.textContent=s;requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+ };
+ const done=()=>{const reg=left>=2,sure=left===0||left===3;
+  page(`<h2>${reg?'Prova regular: sinistro davanti':'Prova goofy: destro davanti'}</h2>
+  <p>${sure?'Tre prove su tre d’accordo.':'Due prove su tre: non è sicuro.'} È un indizio, non una sentenza.</p>
+  <p><strong>Conferma sulla neve:</strong> al noleggio chiedi attacchi “duck” (+15° e -15°): vanno bene nei due versi. In piano prova a spingerti e scivolare con un piede, poi con l’altro. Tieni quello più naturale.</p>
+  <button class="big yes" data-ok>Uso ${reg?'regular':'goofy'}</button><button class="big" data-again>Rifai le prove</button><button class="big" data-x>Indietro</button>`,'Quale piede?');
+  onclick('[data-ok]',()=>{st.stance=reg?'regular':'goofy';save();exit()});
+  onclick('[data-again]',()=>footTest(ret));onclick('[data-x]',exit);
+ };
+ step();
 }
 // ---- comandi
 $('back').onclick=()=>go(tab);
